@@ -1,0 +1,60 @@
+* Explorer pin cell (pull-high capable pin) against measured loads
+.include models.lib
+V5 v5hdr 0 5
+V33 v33 0 3.3
+* MCP23017 outputs (3.3V logic), driven by PWL: 0-1ms all off, 1-2ms pull-low on, 3-4ms pull-high on, 5-6ms both on (fault case)
+VPL pl 0 PWL(0 0 1m 0 1.001m 3.3 2m 3.3 2.001m 0 5m 0 5.001m 3.3 6m 3.3 6.001m 0)
+VPH ph 0 PWL(0 0 3m 0 3.001m 3.3 4m 3.3 4.001m 0 5m 0 5.001m 3.3 6m 3.3 6.001m 0)
+* pull-low leg: 2N7002 + 100R
+M1 pld pl 0 0 N7002
+R1 pld pin 100
+* pull-high leg: 2N7002 pulls AO3401A gate low, 100k gate pull-up to 5V, 2.2k + 1N4148 to pin
+M2 phg ph 0 0 N7002
+R2 v5hdr phg 100k
+M3 phd phg v5hdr v5hdr PAO3401
+R3 phd phr 2.2k
+D1 phr pin D1N4148
+* readback: 1M into mux input clamped to 0/3.3V, 82k at ADC (channel selected)
+R4 pin rb 1Meg
+Dc1 rb v33 DCLAMP
+Dc2 0 rb DCLAMP
+Ron rb adc 150
+R5 adc 0 82k
+* LOAD (selected with .param)
+.param load=1
+.if (load == 1)
+RL pin v5 1.3k
+V5b v5 0 5
+.elseif (load == 2)
+RL pin 0 8.8k
+.elseif (load == 3)
+RL pin v14 100
+V14b v14 0 14
+.else
+RL pin 0 100Meg
+.endif
+.tran 2u 7m
+.control
+foreach L 1 2 3 4
+  alterparam load = $L
+  reset
+  run
+  meas tran vpin_off FIND v(pin) AT=0.5m
+  meas tran vpin_low FIND v(pin) AT=1.5m
+  meas tran vpin_high FIND v(pin) AT=3.5m
+  meas tran vpin_both FIND v(pin) AT=5.5m
+  meas tran adc_off FIND v(adc) AT=0.5m
+  meas tran adc_high FIND v(adc) AT=3.5m
+  meas tran i_m1_low FIND @m1[id] AT=1.5m
+  meas tran i_m1_both FIND @m1[id] AT=5.5m
+  meas tran i_m3_high FIND @m3[id] AT=3.5m
+  meas tran i_d1_high FIND @d1[id] AT=3.5m
+  meas tran pr1_low FIND par('(v(pld)-v(pin))^2/100') AT=1.5m
+  meas tran pr3_high FIND par('(v(phd)-v(phr))^2/2200') AT=3.5m
+  meas tran vds_m1_low FIND v(pld) AT=1.5m
+  meas tran i_clamp_hi FIND @dc1[id] AT=0.5m
+  meas tran vd1_rev FIND par('v(pin)-v(phr)') AT=0.5m
+  echo "---- load $L done"
+end
+.endc
+.end

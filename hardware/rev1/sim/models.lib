@@ -1,0 +1,9 @@
+* Generic models (well-known public parameter sets; approximations of vendor parts)
+.model D1N4148 D(Is=2.52n Rs=0.568 N=1.752 Cjo=4p M=0.4 tt=20n Iave=200m Vpk=75 bv=100)
+.model DBAT54 D(Is=2.5u Rs=0.6 N=1.25 Cjo=10p bv=30)
+.model DSS14 D(Is=30u Rs=0.05 N=1.2 Cjo=110p bv=40)
+.model DCLAMP D(Is=1e-14 N=1 Rs=10)
+* 2N7002: Vth ~2.1V, Rds(on) ~2-3 ohm @ 4.5V (logic drive at 3.3V gives ~4-6 ohm)
+.model N7002 NMOS(Level=1 Vto=1.9 Kp=0.25 Lambda=0.01 Rd=0.5 Rs=0.5 Cgso=20p Cgdo=5p)
+* AO3401A: P-ch, Vth ~-0.9V, Rds(on) ~50 mohm @ -4.5V
+.model PAO3401 PMOS(Level=1 Vto=-0.9 Kp=12 Lambda=0.01 Rd=0.02 Rs=0.02 Cgso=500p Cgdo=100p)

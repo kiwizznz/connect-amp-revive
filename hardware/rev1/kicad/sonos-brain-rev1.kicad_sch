@@ -1,0 +1,310 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid "eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1")
+  (paper "A3")
+  (title_block
+    (title "Sonos ZP120 explorer brain, rev 1")
+    (rev "1")
+    (company "Sonos ZP120 replacement brain"))
+  (lib_symbols)
+  (sheet
+    (at 25.4 40.64)
+    (size 60.96 12.7)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "5a53b295-f72a-4221-99a2-c9c1a515ce72")
+    (property
+      "Sheetname"
+      "Power, header and USB"
+      (at 25.4 39.94 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property
+      "Sheetfile"
+      "power.kicad_sch"
+      (at 25.4 53.94 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1"
+          (page "2")))))
+  (sheet
+    (at 25.4 60.96)
+    (size 60.96 12.7)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "df21526f-855d-49a3-9ead-f7cd7fc7c1cc")
+    (property
+      "Sheetname"
+      "ESP32-S3, DAC and front panel"
+      (at 25.4 60.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property
+      "Sheetfile"
+      "mcu.kicad_sch"
+      (at 25.4 74.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1"
+          (page "3")))))
+  (sheet
+    (at 25.4 81.28)
+    (size 60.96 12.7)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "fb16124f-2146-4ab9-9a8e-e83c4d365e5d")
+    (property
+      "Sheetname"
+      "ESP32-S3, DAC and front panel (2)"
+      (at 25.4 80.58 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property
+      "Sheetfile"
+      "mcu_2.kicad_sch"
+      (at 25.4 94.58 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1"
+          (page "4")))))
+  (sheet
+    (at 25.4 101.6)
+    (size 60.96 12.7)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "d82c5a5f-520a-4767-b75b-7d7e32d1af48")
+    (property
+      "Sheetname"
+      "I/O expanders"
+      (at 25.4 100.9 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property
+      "Sheetfile"
+      "expanders.kicad_sch"
+      (at 25.4 114.9 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1"
+          (page "5")))))
+  (sheet
+    (at 25.4 121.92)
+    (size 60.96 12.7)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "7bb3863c-4ca9-45b1-bdf9-2c883e99911a")
+    (property
+      "Sheetname"
+      "Explorer channels"
+      (at 25.4 121.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property
+      "Sheetfile"
+      "explorer.kicad_sch"
+      (at 25.4 135.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1"
+          (page "6")))))
+  (sheet
+    (at 25.4 142.24)
+    (size 60.96 12.7)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "dcefa894-c60e-44b6-8787-a43b000a986f")
+    (property
+      "Sheetname"
+      "Explorer channels (2)"
+      (at 25.4 141.54 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property
+      "Sheetfile"
+      "explorer_2.kicad_sch"
+      (at 25.4 155.54 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1"
+          (page "7")))))
+  (sheet
+    (at 25.4 162.56)
+    (size 60.96 12.7)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "62359a0c-7f35-420e-ada1-f8931bf6644c")
+    (property
+      "Sheetname"
+      "Readback (voltage of every header pin)"
+      (at 25.4 161.86 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property
+      "Sheetfile"
+      "readback.kicad_sch"
+      (at 25.4 175.86 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1"
+          (page "8")))))
+  (sheet
+    (at 25.4 182.88)
+    (size 60.96 12.7)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "2e7026a9-e496-4d6a-a65f-77d11f2afdab")
+    (property
+      "Sheetname"
+      "Audio switches"
+      (at 25.4 182.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property
+      "Sheetfile"
+      "audio.kicad_sch"
+      (at 25.4 196.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1"
+          (page "9")))))
+  (sheet
+    (at 25.4 203.2)
+    (size 60.96 12.7)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "de685e4e-07f4-4ec6-a5bf-07c2af2404fa")
+    (property
+      "Sheetname"
+      "Audio switches (2)"
+      (at 25.4 202.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property
+      "Sheetfile"
+      "audio_2.kicad_sch"
+      (at 25.4 216.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1"
+          (page "10")))))
+  (text
+    "Rev 1 \"explorer\" brain for the Sonos ZP120 / Connect:Amp.\nPlugs onto the middle board's 32-pin header in place of the old CPU board.\n\nSafe by default: at power-up every header switch is OFF,\nthe audio switches are disabled and the DAC is muted.\nFirmware then maps the unknown pins (pull low / pull high /\nread voltage / send a test tone) from a web page.\n\nRatings: every part touching a header pin is rated >= 30 V\n(2N7002 60 V, 1N4148WS 75 V, 1M readback resistors, 50 V caps).\nThe pull-high path is diode-blocked so a higher voltage on a pin\ncan never reach our 5V rail.\n\nOne explorer channel (x23 unknown pins):\n  pull low  = 2N7002 + 100R to ground\n  pull high (only pins 3,6,12,14,17,18,21,22,30,32, the ones with\n             no pull-up of their own) = AO3401A + 2.2k + 1N4148 from header 5V\n  read      = 1M into a 16-way switch, then the ESP32 ADC\nAudio candidates (x15) also get 2.2k + 1uF 50V from the\nleft/right audio switches.\n\nExpanders: MCP23017 at 0x20-0x22. DAC: PCM5102A (no I2C)."
+    (at 180 40.64 0)
+    (effects
+      (font
+        (size 1.8 1.8))
+      (justify left top))
+    (uuid "46e7e974-2ccf-45df-bac3-da0a07b42323"))
+  (sheet_instances
+    (path
+      "/"
+      (page "1"))))

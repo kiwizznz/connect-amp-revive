@@ -1,0 +1,23 @@
+* fixed-duty power stage: ripple + inductor peak current at 1.5A and 0.15A
+.param iload=1.5
+Vin vin 0 4.5
+Vsw sw 0 PULSE(0 4.5 0 2n 2n 491n 666.7n)
+L1 sw lx 2.2u IC={iload}
+Rl lx out 0.039
+Co1 out co 24u IC=3.25
+Rco co 0 2.5m
+Rdamp out 0 1e6
+Iload out 0 {iload}
+.tran 5n 60u 40u UIC
+.control
+foreach il 1.5 0.15
+alterparam iload=$il
+reset
+run
+meas tran vavg AVG v(out) FROM=50u TO=60u
+meas tran vpp PP v(out) FROM=50u TO=60u
+meas tran ilmax MAX i(L1) FROM=50u TO=60u
+meas tran ilmin MIN i(L1) FROM=50u TO=60u
+end
+.endc
+.end

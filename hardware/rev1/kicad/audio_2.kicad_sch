@@ -1,0 +1,634 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid "f0a324e0-b839-4e23-98d0-001ca34f1e47")
+  (paper "A3")
+  (title_block
+    (title "Sonos ZP120 explorer brain, rev 1 - Audio switches (2)")
+    (rev "1")
+    (company "Sonos ZP120 replacement brain"))
+  (lib_symbols
+    (symbol
+      "Device:C"
+      (pin_numbers hide)
+      (pin_names
+        (offset 0.254))
+      (in_bom yes)
+      (on_board yes)
+      (property
+        "Reference"
+        "C"
+        (at 0.635 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property
+        "Value"
+        "C"
+        (at 0.635 -2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property
+        "Footprint"
+        ""
+        (at 0.9652 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "Datasheet"
+        "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "ki_keywords"
+        "cap capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "ki_description"
+        "Unpolarized capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "ki_fp_filters"
+        "C_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (symbol
+        "C_0_1"
+        (polyline
+          (pts
+            (xy -2.032 -0.762)
+            (xy 2.032 -0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.032 0.762)
+            (xy 2.032 0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none))))
+      (symbol
+        "C_1_1"
+        (pin
+          passive
+          line
+          (at 0 3.81 270)
+          (length 2.794)
+          (name
+            "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at 0 -3.81 90)
+          (length 2.794)
+          (name
+            "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol
+      "Device:R"
+      (pin_numbers hide)
+      (pin_names
+        (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property
+        "Reference"
+        "R"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property
+        "Value"
+        "R"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property
+        "Footprint"
+        ""
+        (at -1.778 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "Datasheet"
+        "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "ki_keywords"
+        "R res resistor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "ki_description"
+        "Resistor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "ki_fp_filters"
+        "R_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (symbol
+        "R_0_1"
+        (rectangle
+          (start -1.016 -2.54)
+          (end 1.016 2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none))))
+      (symbol
+        "R_1_1"
+        (pin
+          passive
+          line
+          (at 0 3.81 270)
+          (length 1.27)
+          (name
+            "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at 0 -3.81 90)
+          (length 1.27)
+          (name
+            "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))))
+  (text
+    "Audio path to header pin 31: 2.2k, 1uF 50V coupling capacitor"
+    (at 15.24 25.4 0)
+    (effects
+      (font
+        (size 1.6 1.6)
+        italic)
+      (justify left bottom))
+    (uuid "ad29003f-6b9e-46e1-acf4-2bfbc8254c42"))
+  (symbol
+    (lib_id "Device:R")
+    (at 19.05 41.91 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "36d3f2f3-7be1-475e-a244-38994965a369")
+    (property
+      "Reference"
+      "R119"
+      (at 21.25 41.11 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property
+      "Value"
+      "2.2k"
+      (at 21.25 43.11 0)
+      (effects
+        (font
+          (size 1 1))
+        (justify left)))
+    (property
+      "Footprint"
+      "Resistor_SMD:R_0603_1608Metric"
+      (at 19.05 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 19.05 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "LCSC"
+      "C4190"
+      (at 19.05 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "e765271f-b816-4bf8-a708-44e15816581e"))
+    (pin
+      "2"
+      (uuid "940ecf68-2fd9-4656-8165-e059057c5f2a"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/de685e4e-07f4-4ec6-a5bf-07c2af2404fa"
+          (reference "R119")
+          (unit 1)))))
+  (global_label
+    "AU_31"
+    (shape passive)
+    (at 19.05 38.1 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "8a6ad393-ee1e-41c7-affc-9a20f85f7157")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 19.05 38.1 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "AUC_31"
+    (shape passive)
+    (at 19.05 45.72 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "331609d6-cfa4-4f92-9259-59996e2360df")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 19.05 45.72 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (symbol
+    (lib_id "Device:C")
+    (at 33.02 43.18 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "655883e7-f60b-425f-944f-96e94b7bc692")
+    (property
+      "Reference"
+      "C42"
+      (at 35.22 42.38 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property
+      "Value"
+      "1uF 50V"
+      (at 35.22 44.38 0)
+      (effects
+        (font
+          (size 1 1))
+        (justify left)))
+    (property
+      "Footprint"
+      "Capacitor_SMD:C_0805_2012Metric"
+      (at 33.02 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 33.02 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "LCSC"
+      "C28323"
+      (at 33.02 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "3341965c-3658-4799-94ec-d3e48b8c7f85"))
+    (pin
+      "2"
+      (uuid "aa77ebaa-277b-4e05-bcfb-c89ec211662f"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/de685e4e-07f4-4ec6-a5bf-07c2af2404fa"
+          (reference "C42")
+          (unit 1)))))
+  (global_label
+    "AUC_31"
+    (shape passive)
+    (at 33.02 39.37 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "67fd8024-f240-4eb3-afea-d09cd30664fc")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 33.02 39.37 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "HP31"
+    (shape passive)
+    (at 33.02 46.99 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "f9d40ec2-c498-4f59-b691-cb7996662c77")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 33.02 46.99 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (text
+    "Audio path to header pin 32: 2.2k, 1uF 50V coupling capacitor"
+    (at 139.7 25.4 0)
+    (effects
+      (font
+        (size 1.6 1.6)
+        italic)
+      (justify left bottom))
+    (uuid "697619e6-380a-4589-89ae-d4fac75d0de8"))
+  (symbol
+    (lib_id "Device:R")
+    (at 143.51 41.91 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e9a43f3d-6167-492c-99af-f20e8ac95e68")
+    (property
+      "Reference"
+      "R120"
+      (at 145.71 41.11 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property
+      "Value"
+      "2.2k"
+      (at 145.71 43.11 0)
+      (effects
+        (font
+          (size 1 1))
+        (justify left)))
+    (property
+      "Footprint"
+      "Resistor_SMD:R_0603_1608Metric"
+      (at 143.51 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 143.51 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "LCSC"
+      "C4190"
+      (at 143.51 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "5a45113f-0c76-438d-8b60-5f425e98cde7"))
+    (pin
+      "2"
+      (uuid "9423cdd4-1f24-41e5-9846-7b54cffd9809"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/de685e4e-07f4-4ec6-a5bf-07c2af2404fa"
+          (reference "R120")
+          (unit 1)))))
+  (global_label
+    "AU_32"
+    (shape passive)
+    (at 143.51 38.1 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "e6a8d4f4-9813-45db-9fba-c90dfe3996bd")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 143.51 38.1 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "AUC_32"
+    (shape passive)
+    (at 143.51 45.72 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "2a358e1e-38b1-4e79-b487-61388a698dee")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 143.51 45.72 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (symbol
+    (lib_id "Device:C")
+    (at 156.21 43.18 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "52886745-b726-4055-92e3-e66bf52d9710")
+    (property
+      "Reference"
+      "C43"
+      (at 158.41 42.38 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property
+      "Value"
+      "1uF 50V"
+      (at 158.41 44.38 0)
+      (effects
+        (font
+          (size 1 1))
+        (justify left)))
+    (property
+      "Footprint"
+      "Capacitor_SMD:C_0805_2012Metric"
+      (at 156.21 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 156.21 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "LCSC"
+      "C28323"
+      (at 156.21 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "343fc74e-12ee-4df0-9859-c17513ad9ad6"))
+    (pin
+      "2"
+      (uuid "1ff730a1-1e3f-491f-88a7-7bbf61e6009d"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/de685e4e-07f4-4ec6-a5bf-07c2af2404fa"
+          (reference "C43")
+          (unit 1)))))
+  (global_label
+    "AUC_32"
+    (shape passive)
+    (at 156.21 39.37 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "b73af164-89ec-4d37-bef6-cbe754e6f721")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 156.21 39.37 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "HP32"
+    (shape passive)
+    (at 156.21 46.99 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "446866f7-403c-4b76-a8ec-683261e922cc")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 156.21 46.99 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))))

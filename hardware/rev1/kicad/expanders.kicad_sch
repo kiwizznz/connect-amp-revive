@@ -1,0 +1,7415 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid "50caa57f-7352-431c-9885-4d558fd417f7")
+  (paper "A3")
+  (title_block
+    (title "Sonos ZP120 explorer brain, rev 1 - I/O expanders")
+    (rev "1")
+    (company "Sonos ZP120 replacement brain"))
+  (lib_symbols
+    (symbol
+      "Device:C"
+      (pin_numbers hide)
+      (pin_names
+        (offset 0.254))
+      (in_bom yes)
+      (on_board yes)
+      (property
+        "Reference"
+        "C"
+        (at 0.635 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property
+        "Value"
+        "C"
+        (at 0.635 -2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property
+        "Footprint"
+        ""
+        (at 0.9652 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "Datasheet"
+        "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "ki_keywords"
+        "cap capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "ki_description"
+        "Unpolarized capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "ki_fp_filters"
+        "C_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (symbol
+        "C_0_1"
+        (polyline
+          (pts
+            (xy -2.032 -0.762)
+            (xy 2.032 -0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.032 0.762)
+            (xy 2.032 0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none))))
+      (symbol
+        "C_1_1"
+        (pin
+          passive
+          line
+          (at 0 3.81 270)
+          (length 2.794)
+          (name
+            "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at 0 -3.81 90)
+          (length 2.794)
+          (name
+            "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol
+      "Device:R_Pack04"
+      (pin_names
+        (offset 0)
+        hide)
+      (in_bom yes)
+      (on_board yes)
+      (property
+        "Reference"
+        "RN"
+        (at -7.62 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property
+        "Value"
+        "R_Pack04"
+        (at 5.08 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property
+        "Footprint"
+        ""
+        (at 6.985 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "Datasheet"
+        "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "ki_keywords"
+        "R network parallel topology isolated"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "ki_description"
+        "4 resistor network, parallel topology"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "ki_fp_filters"
+        "DIP* SOIC* R*Array*Concave* R*Array*Convex*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (symbol
+        "R_Pack04_0_1"
+        (rectangle
+          (start -6.35 -2.413)
+          (end 3.81 2.413)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (rectangle
+          (start -5.715 1.905)
+          (end -4.445 -1.905)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -3.175 1.905)
+          (end -1.905 -1.905)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -0.635 1.905)
+          (end 0.635 -1.905)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -5.08 -2.54)
+            (xy -5.08 -1.905))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -5.08 1.905)
+            (xy -5.08 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.54 -2.54)
+            (xy -2.54 -1.905))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.54 1.905)
+            (xy -2.54 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 -2.54)
+            (xy 0 -1.905))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 1.905)
+            (xy 0 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.54 -2.54)
+            (xy 2.54 -1.905))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.54 1.905)
+            (xy 2.54 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start 1.905 1.905)
+          (end 3.175 -1.905)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none))))
+      (symbol
+        "R_Pack04_1_1"
+        (pin
+          passive
+          line
+          (at -5.08 -5.08 90)
+          (length 2.54)
+          (name
+            "R1.1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at -2.54 -5.08 90)
+          (length 2.54)
+          (name
+            "R2.1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at 0 -5.08 90)
+          (length 2.54)
+          (name
+            "R3.1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at 2.54 -5.08 90)
+          (length 2.54)
+          (name
+            "R4.1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at 2.54 5.08 270)
+          (length 2.54)
+          (name
+            "R4.2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at 0 5.08 270)
+          (length 2.54)
+          (name
+            "R3.2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "6"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at -2.54 5.08 270)
+          (length 2.54)
+          (name
+            "R2.2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "7"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          passive
+          line
+          (at -5.08 5.08 270)
+          (length 2.54)
+          (name
+            "R1.2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "8"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol
+      "Interface_Expansion:MCP23017_SS"
+      (pin_names
+        (offset 1.016))
+      (in_bom yes)
+      (on_board yes)
+      (property
+        "Reference"
+        "U"
+        (at -11.43 24.13 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property
+        "Value"
+        "MCP23017_SS"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property
+        "Footprint"
+        "Package_SO:SSOP-28_5.3x10.2mm_P0.65mm"
+        (at 5.08 -25.4 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)
+          hide))
+      (property
+        "Datasheet"
+        "http://ww1.microchip.com/downloads/en/DeviceDoc/20001952C.pdf"
+        (at 5.08 -27.94 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)
+          hide))
+      (property
+        "ki_keywords"
+        "I2C parallel port expander"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "ki_description"
+        "16-bit I/O expander, I2C, interrupts, w pull-ups, SSOP-28"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "ki_fp_filters"
+        "SSOP*5.3x10.2mm*P0.65mm*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (symbol
+        "MCP23017_SS_0_1"
+        (rectangle
+          (start -12.7 22.86)
+          (end 12.7 -22.86)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol
+        "MCP23017_SS_1_1"
+        (pin
+          bidirectional
+          line
+          (at 17.78 20.32 180)
+          (length 5.08)
+          (name
+            "GPB0"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          power_in
+          line
+          (at 0 -27.94 90)
+          (length 5.08)
+          (name
+            "VSS"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "10"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          no_connect
+          line
+          (at -12.7 15.24 0)
+          (length 5.08)
+          hide
+          (name
+            "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "11"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          input
+          line
+          (at -17.78 17.78 0)
+          (length 5.08)
+          (name
+            "SCK"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "12"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          bidirectional
+          line
+          (at -17.78 20.32 0)
+          (length 5.08)
+          (name
+            "SDA"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "13"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          no_connect
+          line
+          (at -12.7 12.7 0)
+          (length 5.08)
+          hide
+          (name
+            "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "14"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          input
+          line
+          (at -17.78 -20.32 0)
+          (length 5.08)
+          (name
+            "A0"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "15"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          input
+          line
+          (at -17.78 -17.78 0)
+          (length 5.08)
+          (name
+            "A1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "16"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          input
+          line
+          (at -17.78 -15.24 0)
+          (length 5.08)
+          (name
+            "A2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "17"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          input
+          line
+          (at -17.78 -2.54 0)
+          (length 5.08)
+          (name
+            "~{RESET}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "18"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          tri_state
+          line
+          (at -17.78 5.08 0)
+          (length 5.08)
+          (name
+            "INTB"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "19"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          bidirectional
+          line
+          (at 17.78 17.78 180)
+          (length 5.08)
+          (name
+            "GPB1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          tri_state
+          line
+          (at -17.78 2.54 0)
+          (length 5.08)
+          (name
+            "INTA"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "20"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          bidirectional
+          line
+          (at 17.78 -2.54 180)
+          (length 5.08)
+          (name
+            "GPA0"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "21"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          bidirectional
+          line
+          (at 17.78 -5.08 180)
+          (length 5.08)
+          (name
+            "GPA1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "22"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          bidirectional
+          line
+          (at 17.78 -7.62 180)
+          (length 5.08)
+          (name
+            "GPA2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "23"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          bidirectional
+          line
+          (at 17.78 -10.16 180)
+          (length 5.08)
+          (name
+            "GPA3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "24"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          bidirectional
+          line
+          (at 17.78 -12.7 180)
+          (length 5.08)
+          (name
+            "GPA4"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "25"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          bidirectional
+          line
+          (at 17.78 -15.24 180)
+          (length 5.08)
+          (name
+            "GPA5"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "26"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          bidirectional
+          line
+          (at 17.78 -17.78 180)
+          (length 5.08)
+          (name
+            "GPA6"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "27"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          bidirectional
+          line
+          (at 17.78 -20.32 180)
+          (length 5.08)
+          (name
+            "GPA7"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "28"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          bidirectional
+          line
+          (at 17.78 15.24 180)
+          (length 5.08)
+          (name
+            "GPB2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          bidirectional
+          line
+          (at 17.78 12.7 180)
+          (length 5.08)
+          (name
+            "GPB3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          bidirectional
+          line
+          (at 17.78 10.16 180)
+          (length 5.08)
+          (name
+            "GPB4"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          bidirectional
+          line
+          (at 17.78 7.62 180)
+          (length 5.08)
+          (name
+            "GPB5"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "6"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          bidirectional
+          line
+          (at 17.78 5.08 180)
+          (length 5.08)
+          (name
+            "GPB6"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "7"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          bidirectional
+          line
+          (at 17.78 2.54 180)
+          (length 5.08)
+          (name
+            "GPB7"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "8"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin
+          power_in
+          line
+          (at 0 27.94 270)
+          (length 5.08)
+          (name
+            "VDD"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "9"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol
+      "power:+3V3"
+      (power)
+      (pin_names
+        (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property
+        "Reference"
+        "#PWR"
+        (at 0 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "Value"
+        "+3V3"
+        (at 0 3.556 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "ki_keywords"
+        "global power"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "ki_description"
+        "Power symbol creates a global label with name \"+3V3\""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (symbol
+        "+3V3_0_1"
+        (polyline
+          (pts
+            (xy -0.762 1.27)
+            (xy 0 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 2.54)
+            (xy 0.762 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol
+        "+3V3_1_1"
+        (pin
+          power_in
+          line
+          (at 0 0 90)
+          (length 0)
+          hide
+          (name
+            "+3V3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol
+      "power:GND"
+      (power)
+      (pin_names
+        (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property
+        "Reference"
+        "#PWR"
+        (at 0 -6.35 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "Value"
+        "GND"
+        (at 0 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property
+        "Footprint"
+        ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "Datasheet"
+        ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "ki_keywords"
+        "global power"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (property
+        "ki_description"
+        "Power symbol creates a global label with name \"GND\" , ground"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          hide))
+      (symbol
+        "GND_0_1"
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 -1.27)
+            (xy 1.27 -1.27)
+            (xy 0 -2.54)
+            (xy -1.27 -1.27)
+            (xy 0 -1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol
+        "GND_1_1"
+        (pin
+          power_in
+          line
+          (at 0 0 270)
+          (length 0)
+          hide
+          (name
+            "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number
+            "1"
+            (effects
+              (font
+                (size 1.27 1.27))))))))
+  (text
+    "3x MCP23017 (I2C 0x20-0x22), 48 outputs. In reset all pins float and the resistor packs hold every switch OFF."
+    (at 15.24 25.4 0)
+    (effects
+      (font
+        (size 2.2 2.2)
+        bold)
+      (justify left bottom))
+    (uuid "d14850de-e917-4421-9542-63ae72c8e669"))
+  (text
+    "PL_n = pull header pin n low, PH_n = pull header pin n high, AL/AR = left/right audio switch, RB = readback switches."
+    (at 15.24 29.21 0)
+    (effects
+      (font
+        (size 1.5 1.5)
+        italic)
+      (justify left bottom))
+    (uuid "ba9d785c-1f21-4f45-b44e-8b3732b258de"))
+  (symbol
+    (lib_id "Interface_Expansion:MCP23017_SS")
+    (at 48.26 72.39 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "b9902785-8059-4d50-8a77-91ac0716f67b")
+    (property
+      "Reference"
+      "U5"
+      (at 15.93 35.25 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property
+      "Value"
+      "MCP23017-E/SS (0x20)"
+      (at 15.93 37.25 0)
+      (effects
+        (font
+          (size 1 1))
+        (justify left)))
+    (property
+      "Footprint"
+      "Package_SO:SSOP-28_5.3x10.2mm_P0.65mm"
+      (at 48.26 72.39 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 48.26 72.39 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "LCSC"
+      "C506653"
+      (at 48.26 72.39 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "277571a0-6372-44fe-8058-3cb87d854b1e"))
+    (pin
+      "10"
+      (uuid "616df371-ac62-4e65-8a1b-cd971039e353"))
+    (pin
+      "11"
+      (uuid "900f3066-0354-4038-98ac-7322f0c213b2"))
+    (pin
+      "12"
+      (uuid "37ec8086-e148-4dc3-b583-dcff263d9f49"))
+    (pin
+      "13"
+      (uuid "acf9b05d-8a2b-4c3a-afc2-1c1a0bc1a204"))
+    (pin
+      "14"
+      (uuid "99cf0275-eb25-4bd2-9a69-df92283b06d2"))
+    (pin
+      "15"
+      (uuid "5229d904-25f9-45f2-ad0e-72847cb9fbb7"))
+    (pin
+      "16"
+      (uuid "7405f633-1d42-4071-8768-c8b91173e5d2"))
+    (pin
+      "17"
+      (uuid "8b1b6f1b-01d4-4fb5-b85d-297900427f97"))
+    (pin
+      "18"
+      (uuid "7623d8e9-a3bd-48d4-93a8-258c04f4b90c"))
+    (pin
+      "19"
+      (uuid "4dccf7ac-f892-445d-a017-3effd846ea14"))
+    (pin
+      "2"
+      (uuid "ff6f2166-db00-45a2-aacc-da3ebcd92c1b"))
+    (pin
+      "20"
+      (uuid "242d5551-38b8-41f7-bb34-9c7047035126"))
+    (pin
+      "21"
+      (uuid "bcbf55df-cfa6-4764-8d87-c1fbb17f9d24"))
+    (pin
+      "22"
+      (uuid "88c0a1ca-3e91-4360-a521-9e9d75fb6e43"))
+    (pin
+      "23"
+      (uuid "21e081af-b86e-46b8-8ddf-2ac0cb4c3553"))
+    (pin
+      "24"
+      (uuid "379ee202-97dd-495a-8642-6b4a89e2e230"))
+    (pin
+      "25"
+      (uuid "a4e5f299-f1eb-454a-9d63-b1365aadf827"))
+    (pin
+      "26"
+      (uuid "8a5cac2a-0226-4286-9ee7-ca3eb63fd19b"))
+    (pin
+      "27"
+      (uuid "f49f33c4-4334-43e9-87ba-095ed923c94a"))
+    (pin
+      "28"
+      (uuid "5cc37f4e-f29b-4312-90b6-0c4cd6564663"))
+    (pin
+      "3"
+      (uuid "28285d2e-eb51-40ab-ba1f-9e667f696e4b"))
+    (pin
+      "4"
+      (uuid "ebb853ee-0d52-471e-9a0c-ddb3ef393d9e"))
+    (pin
+      "5"
+      (uuid "c9226f1e-c026-4808-8ad0-b1bff514f011"))
+    (pin
+      "6"
+      (uuid "cffce966-8588-413d-b693-337f44924e7d"))
+    (pin
+      "7"
+      (uuid "196da5af-a510-4e36-874e-c506598cf246"))
+    (pin
+      "8"
+      (uuid "bd3ed415-d6e6-4e4e-96b4-5472a2e88b7c"))
+    (pin
+      "9"
+      (uuid "0b038656-25c3-4204-99a6-166b5ecbd846"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "U5")
+          (unit 1)))))
+  (global_label
+    "PL_11"
+    (shape passive)
+    (at 66.04 52.07 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "27264e72-6553-4bc5-9669-9ea213cc5070")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 66.04 52.07 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (symbol
+    (lib_id "power:GND")
+    (at 48.26 100.33 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "4f117d51-8ae8-4db7-816e-554bbc9f99c5")
+    (property
+      "Reference"
+      "#PWR0094"
+      (at 48.26 100.33 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 48.26 103.33 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 48.26 100.33 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 48.26 100.33 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "7ba5531d-50ae-4691-b61b-fb5677c97825"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0094")
+          (unit 1)))))
+  (global_label
+    "I2C_SCL"
+    (shape passive)
+    (at 30.48 54.61 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "7ab63528-22b5-43e4-bd94-7ce62e4cebc8")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 30.48 54.61 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "I2C_SDA"
+    (shape passive)
+    (at 30.48 52.07 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "4d0da49e-a6b7-4f37-87d0-eb38ddb49a6d")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 30.48 52.07 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (symbol
+    (lib_id "power:GND")
+    (at 30.48 92.71 270)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "22f05876-a846-4762-99e3-1ec22ddcfafd")
+    (property
+      "Reference"
+      "#PWR0095"
+      (at 30.48 92.71 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 30.48 95.71 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 30.48 92.71 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 30.48 92.71 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "a381a075-1e54-4fe7-91fb-9cb6f0c8211d"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0095")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 30.48 90.17 270)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "3a6cdb19-8a55-4838-98a0-bd1461060b83")
+    (property
+      "Reference"
+      "#PWR0096"
+      (at 30.48 90.17 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 30.48 93.17 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 30.48 90.17 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 30.48 90.17 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "5747faba-2b12-4e58-8b8b-9ee9cb178329"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0096")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 30.48 87.63 270)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "d04284be-3f6d-496e-a0a7-429a2e7343dd")
+    (property
+      "Reference"
+      "#PWR0097"
+      (at 30.48 87.63 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 30.48 90.63 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 30.48 87.63 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 30.48 87.63 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "e5f0b0af-5cb9-4517-8173-6d87b7f539c9"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0097")
+          (unit 1)))))
+  (global_label
+    "EXP_RESET_N"
+    (shape passive)
+    (at 30.48 74.93 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "43370c51-947f-49fb-a51c-a82c9cc89ea8")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 30.48 74.93 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "EXP_INT_N"
+    (shape passive)
+    (at 30.48 67.31 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "23212434-1099-415a-9121-08063f8ebcca")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 30.48 67.31 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_12"
+    (shape passive)
+    (at 66.04 54.61 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "879a2eca-f3ef-43c5-a306-9e27daa4574d")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 66.04 54.61 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "EXP_INT_N"
+    (shape passive)
+    (at 30.48 69.85 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "bb4d04e3-3658-4031-b960-f6ed176b233a")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 30.48 69.85 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_1"
+    (shape passive)
+    (at 66.04 74.93 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "8f83d5e8-2c1a-47c8-ad4d-b7bee620a6e6")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 66.04 74.93 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_2"
+    (shape passive)
+    (at 66.04 77.47 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "ed8da024-8b79-4e0c-881a-904770db77df")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 66.04 77.47 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_3"
+    (shape passive)
+    (at 66.04 80.01 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "1bee151c-1e36-46cf-8ff1-b58cc62bf9d3")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 66.04 80.01 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_4"
+    (shape passive)
+    (at 66.04 82.55 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "14e1f3a8-636b-4e1f-81df-b6a7904ec734")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 66.04 82.55 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_5"
+    (shape passive)
+    (at 66.04 85.09 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "fc995eb9-8775-434e-9ed1-a2f20641bf5c")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 66.04 85.09 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_6"
+    (shape passive)
+    (at 66.04 87.63 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "6a192f71-b924-405a-a8b9-cb4c8ff424a1")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 66.04 87.63 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_9"
+    (shape passive)
+    (at 66.04 90.17 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "0bf80c17-2f90-404f-8e11-c58fa69419e0")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 66.04 90.17 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_10"
+    (shape passive)
+    (at 66.04 92.71 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "f7228173-3aa1-435e-9889-06801d761d01")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 66.04 92.71 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_13"
+    (shape passive)
+    (at 66.04 57.15 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "95d5bb69-bc9d-4dbb-99c2-672dc8d3d432")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 66.04 57.15 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_14"
+    (shape passive)
+    (at 66.04 59.69 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "569b0015-6271-48da-b829-db14b2d47d4a")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 66.04 59.69 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_15"
+    (shape passive)
+    (at 66.04 62.23 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "380aa389-6104-4c94-9c1f-4a0cfe6fe50e")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 66.04 62.23 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_16"
+    (shape passive)
+    (at 66.04 64.77 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "0d2aed11-4527-48b4-ab07-3c5926ab9a8f")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 66.04 64.77 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_17"
+    (shape passive)
+    (at 66.04 67.31 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "81accfac-5111-4e0e-b00a-4fd533b9e649")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 66.04 67.31 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_18"
+    (shape passive)
+    (at 66.04 69.85 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "43277fe1-2702-40cc-b635-8e228cebe02c")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 66.04 69.85 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 48.26 44.45 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "c8154ad0-c428-4949-afdd-360fd8a4e3c6")
+    (property
+      "Reference"
+      "#PWR0098"
+      (at 48.26 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "+3V3"
+      (at 48.26 41.45 0)
+      (effects
+        (font
+          (size 1 1))))
+    (property
+      "Footprint"
+      ""
+      (at 48.26 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 48.26 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "2cc229ec-6cd1-45e3-98d1-c85105a40f64"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0098")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C")
+    (at 82.55 43.18 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "ebfc2ed5-afa1-4631-bb79-fe20ae271db1")
+    (property
+      "Reference"
+      "C18"
+      (at 84.75 42.38 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property
+      "Value"
+      "100nF"
+      (at 84.75 44.38 0)
+      (effects
+        (font
+          (size 1 1))
+        (justify left)))
+    (property
+      "Footprint"
+      "Capacitor_SMD:C_0603_1608Metric"
+      (at 82.55 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 82.55 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "LCSC"
+      "C14663"
+      (at 82.55 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "c4f5132d-1ae9-4bfe-acc9-79258ebebec5"))
+    (pin
+      "2"
+      (uuid "414b739b-a090-4713-afe8-90a99e3a89df"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "C18")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 82.55 39.37 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "325ea17d-38b3-40dc-b021-3ccf0fed2d9e")
+    (property
+      "Reference"
+      "#PWR0099"
+      (at 82.55 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "+3V3"
+      (at 82.55 36.37 0)
+      (effects
+        (font
+          (size 1 1))))
+    (property
+      "Footprint"
+      ""
+      (at 82.55 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 82.55 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "ed975464-7faa-4e04-8d22-567b7955f5ef"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0099")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 82.55 46.99 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "f8eccad4-cad2-4dd2-9857-0f49e33d9bdc")
+    (property
+      "Reference"
+      "#PWR0100"
+      (at 82.55 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 82.55 49.99 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 82.55 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 82.55 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "bf2c6073-a5df-4444-8a99-1c7f0653a487"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0100")
+          (unit 1)))))
+  (symbol
+    (lib_id "Interface_Expansion:MCP23017_SS")
+    (at 127 72.39 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "7af14adc-18d7-4243-a849-ffb9048c929d")
+    (property
+      "Reference"
+      "U6"
+      (at 94.67 35.25 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property
+      "Value"
+      "MCP23017-E/SS (0x21)"
+      (at 94.67 37.25 0)
+      (effects
+        (font
+          (size 1 1))
+        (justify left)))
+    (property
+      "Footprint"
+      "Package_SO:SSOP-28_5.3x10.2mm_P0.65mm"
+      (at 127 72.39 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 127 72.39 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "LCSC"
+      "C506653"
+      (at 127 72.39 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "28dc47da-23ab-4a3b-ac9d-8b55aafa91ba"))
+    (pin
+      "10"
+      (uuid "13043fac-c586-4370-9773-91be136b86f3"))
+    (pin
+      "11"
+      (uuid "349b41eb-2541-4f5c-9d37-425fc6ce9d4c"))
+    (pin
+      "12"
+      (uuid "a82370c9-4bfc-4923-bc8b-a27dd656d113"))
+    (pin
+      "13"
+      (uuid "647c10a3-57ea-4428-90ea-02118c43775b"))
+    (pin
+      "14"
+      (uuid "de3ab818-6e07-4b20-92cb-0171a6048526"))
+    (pin
+      "15"
+      (uuid "2f75cac5-4213-45cd-b0b4-892747b855e8"))
+    (pin
+      "16"
+      (uuid "bd30bed9-312e-4f7d-9475-36ebc384333c"))
+    (pin
+      "17"
+      (uuid "4ec5a8de-43d7-4a83-bdc5-57a99ad218da"))
+    (pin
+      "18"
+      (uuid "420c0ac5-90a2-4840-95c1-da13f23cf6b3"))
+    (pin
+      "19"
+      (uuid "aa897245-d6c2-4d21-82e5-f0f7e5ad2c8d"))
+    (pin
+      "2"
+      (uuid "cd074f96-7f70-4bcd-81fe-17767f640592"))
+    (pin
+      "20"
+      (uuid "229a535a-1e52-4dfa-97d2-1612aaf5a6ef"))
+    (pin
+      "21"
+      (uuid "43588c21-adbc-4aad-8412-2d7bb9e55f93"))
+    (pin
+      "22"
+      (uuid "24baaffa-3daa-4607-ba3d-54b5c75c8973"))
+    (pin
+      "23"
+      (uuid "9e202ef9-efb4-4a11-82d7-9f35cd2a2e6f"))
+    (pin
+      "24"
+      (uuid "0c92c3f7-eef5-487e-ad80-45ff8b92c71b"))
+    (pin
+      "25"
+      (uuid "d5eea380-1206-4344-af51-4709262acef9"))
+    (pin
+      "26"
+      (uuid "e2abeaf3-48f6-48e1-9a60-34f3613bb2ea"))
+    (pin
+      "27"
+      (uuid "b84a1e3e-4393-4ef8-b8f2-88a2edca93b2"))
+    (pin
+      "28"
+      (uuid "b032f554-c2ba-46e7-b44c-2e4de7b4dad1"))
+    (pin
+      "3"
+      (uuid "fc1810c0-a5c8-4d2d-961c-ad20c95c3c3f"))
+    (pin
+      "4"
+      (uuid "ce4501ff-92d7-4e33-8d85-5e57a38a0dca"))
+    (pin
+      "5"
+      (uuid "95fed98f-a59f-46ce-a3ca-0017288e7d41"))
+    (pin
+      "6"
+      (uuid "5d9e9fd3-51df-4ba2-837b-0657be88eb77"))
+    (pin
+      "7"
+      (uuid "55829080-ed25-43fa-a11f-0fbf3269513f"))
+    (pin
+      "8"
+      (uuid "2846fb70-beed-4de9-9ec6-13959e154514"))
+    (pin
+      "9"
+      (uuid "eecc9a64-da3a-4586-9360-a350ae5dbdda"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "U6")
+          (unit 1)))))
+  (global_label
+    "PH_6"
+    (shape passive)
+    (at 144.78 52.07 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "f14d872e-9a70-4535-8d81-6780cdb3ade5")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 144.78 52.07 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (symbol
+    (lib_id "power:GND")
+    (at 127 100.33 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "260bc764-5d55-4616-a436-1c6b7e10e92d")
+    (property
+      "Reference"
+      "#PWR0101"
+      (at 127 100.33 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 127 103.33 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 127 100.33 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 127 100.33 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "9e4efd28-1177-4b78-9508-6a66d5cd61a5"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0101")
+          (unit 1)))))
+  (global_label
+    "I2C_SCL"
+    (shape passive)
+    (at 109.22 54.61 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "2356fbac-d21e-4f3f-b955-b7f4f9d39203")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 109.22 54.61 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "I2C_SDA"
+    (shape passive)
+    (at 109.22 52.07 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "3ad2123e-135b-4c77-a76b-ed944afb008d")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 109.22 52.07 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 109.22 92.71 90)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "2489c3b0-fc72-4246-98e9-69b47df34c29")
+    (property
+      "Reference"
+      "#PWR0102"
+      (at 109.22 92.71 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "+3V3"
+      (at 109.22 89.71 0)
+      (effects
+        (font
+          (size 1 1))))
+    (property
+      "Footprint"
+      ""
+      (at 109.22 92.71 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 109.22 92.71 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "5ca50717-fde7-4a6f-8f86-aefc7caba917"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0102")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 109.22 90.17 270)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "5bbafa17-cec3-4862-9f35-0ec745d88b46")
+    (property
+      "Reference"
+      "#PWR0103"
+      (at 109.22 90.17 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 109.22 93.17 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 109.22 90.17 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 109.22 90.17 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "41e3b64a-6a31-4762-bf70-1e4602c20323"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0103")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 109.22 87.63 270)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "2cf1b22a-04a4-44ea-81b0-2cb7ad1e61cb")
+    (property
+      "Reference"
+      "#PWR0104"
+      (at 109.22 87.63 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 109.22 90.63 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 109.22 87.63 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 109.22 87.63 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "72e300ed-9e6b-4a28-9912-9d14f9587d53"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0104")
+          (unit 1)))))
+  (global_label
+    "EXP_RESET_N"
+    (shape passive)
+    (at 109.22 74.93 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "4b9a6d6a-18d3-419c-8754-80350fd13b9b")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 109.22 74.93 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "EXP_INT_N"
+    (shape passive)
+    (at 109.22 67.31 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "2f2f4303-a947-4345-ba7c-0549fce3a86b")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 109.22 67.31 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PH_12"
+    (shape passive)
+    (at 144.78 54.61 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "4a887c53-2545-4249-b057-36f40f6dafac")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 144.78 54.61 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "EXP_INT_N"
+    (shape passive)
+    (at 109.22 69.85 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "97110dec-68f0-4d0d-b13c-667afbf699d7")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 109.22 69.85 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_20"
+    (shape passive)
+    (at 144.78 74.93 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "06628fd9-7f27-4a43-9f8f-8f98c40d2aa6")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 144.78 74.93 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_21"
+    (shape passive)
+    (at 144.78 77.47 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "fa2aa871-8114-4e45-8037-ccb940e611a1")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 144.78 77.47 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_22"
+    (shape passive)
+    (at 144.78 80.01 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "09079186-1e94-443e-a985-2651a15435f2")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 144.78 80.01 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_29"
+    (shape passive)
+    (at 144.78 82.55 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "6a819f38-414e-49b9-9ad9-d900b3cb1455")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 144.78 82.55 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_30"
+    (shape passive)
+    (at 144.78 85.09 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "af50906d-f2f2-40c6-9041-ea213d9f9724")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 144.78 85.09 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_31"
+    (shape passive)
+    (at 144.78 87.63 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "4508c3ed-b00a-43c9-b6ee-f93079832456")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 144.78 87.63 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_32"
+    (shape passive)
+    (at 144.78 90.17 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "a5dd39b6-3cee-4e4d-a062-56d463f30a2b")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 144.78 90.17 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PH_3"
+    (shape passive)
+    (at 144.78 92.71 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "d259f0d9-c72e-4858-940c-7e0b9814a30a")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 144.78 92.71 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PH_14"
+    (shape passive)
+    (at 144.78 57.15 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "c1d42b34-cde5-4453-b49d-01bf08e2f32c")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 144.78 57.15 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PH_17"
+    (shape passive)
+    (at 144.78 59.69 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "c849c0d0-4af4-44c5-aa79-8afa41f41307")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 144.78 59.69 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PH_18"
+    (shape passive)
+    (at 144.78 62.23 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "d0d58337-8099-41fd-ba20-a17be80433b0")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 144.78 62.23 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PH_21"
+    (shape passive)
+    (at 144.78 64.77 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "bad4af18-4603-423c-aef3-f4ac0928bd67")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 144.78 64.77 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PH_22"
+    (shape passive)
+    (at 144.78 67.31 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "ae7c4449-10bd-41a6-b3ba-10e6cdb7ff82")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 144.78 67.31 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PH_30"
+    (shape passive)
+    (at 144.78 69.85 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "e1a422e8-ed57-489c-9c51-cce13fbd9bb0")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 144.78 69.85 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 127 44.45 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "d5978c31-0dc4-4cfd-8202-f3ce22e94c07")
+    (property
+      "Reference"
+      "#PWR0105"
+      (at 127 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "+3V3"
+      (at 127 41.45 0)
+      (effects
+        (font
+          (size 1 1))))
+    (property
+      "Footprint"
+      ""
+      (at 127 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 127 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "4c50c5c4-44ac-438e-bddc-c27bd895dc95"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0105")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C")
+    (at 160.02 43.18 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "1bc20305-366b-4ad6-b46e-d7993ec27116")
+    (property
+      "Reference"
+      "C19"
+      (at 162.22 42.38 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property
+      "Value"
+      "100nF"
+      (at 162.22 44.38 0)
+      (effects
+        (font
+          (size 1 1))
+        (justify left)))
+    (property
+      "Footprint"
+      "Capacitor_SMD:C_0603_1608Metric"
+      (at 160.02 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 160.02 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "LCSC"
+      "C14663"
+      (at 160.02 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "e5c8b76f-3a3f-4cf2-adb9-f4c33effcf13"))
+    (pin
+      "2"
+      (uuid "d18fdd6a-a19b-4ff7-9106-779c0c1c3100"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "C19")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 160.02 39.37 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "8453c840-0ef4-4e59-baec-3ece203077d0")
+    (property
+      "Reference"
+      "#PWR0106"
+      (at 160.02 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "+3V3"
+      (at 160.02 36.37 0)
+      (effects
+        (font
+          (size 1 1))))
+    (property
+      "Footprint"
+      ""
+      (at 160.02 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 160.02 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "329d3e4c-a802-4967-bd09-6613c33b2423"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0106")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 160.02 46.99 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "17793b73-84e8-4cbb-9dcc-ad77ae154e52")
+    (property
+      "Reference"
+      "#PWR0107"
+      (at 160.02 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 160.02 49.99 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 160.02 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 160.02 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "1ab2de1a-27c1-44cd-9c81-a0d2fcb4ad9e"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0107")
+          (unit 1)))))
+  (symbol
+    (lib_id "Interface_Expansion:MCP23017_SS")
+    (at 204.47 72.39 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "c78154f4-b68b-4e07-9178-b4ac330e0bda")
+    (property
+      "Reference"
+      "U7"
+      (at 172.14 35.25 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property
+      "Value"
+      "MCP23017-E/SS (0x22)"
+      (at 172.14 37.25 0)
+      (effects
+        (font
+          (size 1 1))
+        (justify left)))
+    (property
+      "Footprint"
+      "Package_SO:SSOP-28_5.3x10.2mm_P0.65mm"
+      (at 204.47 72.39 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 204.47 72.39 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "LCSC"
+      "C506653"
+      (at 204.47 72.39 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "fd749bc5-a6b0-4b34-ac68-50dfd6666a07"))
+    (pin
+      "10"
+      (uuid "d0584d0e-78d6-4044-8277-94ef9af55e17"))
+    (pin
+      "11"
+      (uuid "528a0143-b4aa-4150-aca2-12c0f4eae64a"))
+    (pin
+      "12"
+      (uuid "9a7ca6ae-f088-43a7-8816-67266a593752"))
+    (pin
+      "13"
+      (uuid "dcfb5e54-eebd-4957-a988-6063a67919e4"))
+    (pin
+      "14"
+      (uuid "c220e80a-cd4d-491b-a1d1-af6d8ef28b88"))
+    (pin
+      "15"
+      (uuid "a420ad09-4073-436d-a8d2-3d3100df55c1"))
+    (pin
+      "16"
+      (uuid "68bcd07a-45f0-4f76-a070-e365929cf727"))
+    (pin
+      "17"
+      (uuid "34d484ca-2c84-47d8-910b-632ad0634ac0"))
+    (pin
+      "18"
+      (uuid "440b6fd2-349a-4df7-b20d-98231f91951f"))
+    (pin
+      "19"
+      (uuid "4aacaef5-3412-4541-ad38-465668c96944"))
+    (pin
+      "2"
+      (uuid "f29e8013-441c-4ae2-ae22-735b8e67067b"))
+    (pin
+      "20"
+      (uuid "20ee59fb-da9c-4cb7-91ea-0aec950b62f8"))
+    (pin
+      "21"
+      (uuid "eff665dd-2cb8-40bb-9e11-238d2e6d279c"))
+    (pin
+      "22"
+      (uuid "85e4d647-4e72-4042-9b83-e36b08697fc4"))
+    (pin
+      "23"
+      (uuid "9a0c95ff-b04c-4037-8b76-65794d7e1535"))
+    (pin
+      "24"
+      (uuid "8e6a35cc-f868-4112-a277-576f93fea10a"))
+    (pin
+      "25"
+      (uuid "9ac9bd1e-9428-47fd-9710-bba24a5ba861"))
+    (pin
+      "26"
+      (uuid "e591002d-9660-4729-99c6-26396ef839c4"))
+    (pin
+      "27"
+      (uuid "2236fd0e-21f3-46df-a2a8-467508de9725"))
+    (pin
+      "28"
+      (uuid "602882c5-a472-4634-8332-8208a7cf7ec4"))
+    (pin
+      "3"
+      (uuid "003986fc-9932-466c-a097-13ce078bacb2"))
+    (pin
+      "4"
+      (uuid "32ada847-afb4-4564-ad86-6e33cae11e2c"))
+    (pin
+      "5"
+      (uuid "211a06c7-40aa-4e46-8f57-d5eb1c6b9d8c"))
+    (pin
+      "6"
+      (uuid "292a39ae-667a-474b-884c-785a9cd8fdd8"))
+    (pin
+      "7"
+      (uuid "29f3c530-0301-4b76-9e4c-04bd7be6d983"))
+    (pin
+      "8"
+      (uuid "ef0f2372-e195-4fc3-9d60-7ae1fce99e89"))
+    (pin
+      "9"
+      (uuid "ece82816-d9d2-4404-a794-ee80473a6fa3"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "U7")
+          (unit 1)))))
+  (global_label
+    "AR_S2"
+    (shape passive)
+    (at 222.25 52.07 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "7ac65af5-bfd7-4af5-8ffd-10be02343399")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 222.25 52.07 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (symbol
+    (lib_id "power:GND")
+    (at 204.47 100.33 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "1f2eb510-d060-428e-a241-18df978c1c58")
+    (property
+      "Reference"
+      "#PWR0108"
+      (at 204.47 100.33 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 204.47 103.33 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 204.47 100.33 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 204.47 100.33 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "56f16a23-3063-4ec6-b3f2-f711c7bed4d9"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0108")
+          (unit 1)))))
+  (global_label
+    "I2C_SCL"
+    (shape passive)
+    (at 186.69 54.61 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "a17ef141-5fba-4b3d-aff1-56bbef05638e")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 186.69 54.61 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "I2C_SDA"
+    (shape passive)
+    (at 186.69 52.07 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "506262e1-1c65-4760-9bf7-15fa389dc3de")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 186.69 52.07 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (symbol
+    (lib_id "power:GND")
+    (at 186.69 92.71 270)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "2ca99df5-493f-4105-8a11-89fa46ddbc94")
+    (property
+      "Reference"
+      "#PWR0109"
+      (at 186.69 92.71 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 186.69 95.71 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 186.69 92.71 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 186.69 92.71 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "48e5cd8b-4e51-4e4c-b5a3-6f7c3f7f805a"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0109")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 186.69 90.17 90)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "d36e0430-f6d6-47a1-8d55-e4ef91345165")
+    (property
+      "Reference"
+      "#PWR0110"
+      (at 186.69 90.17 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "+3V3"
+      (at 186.69 87.17 0)
+      (effects
+        (font
+          (size 1 1))))
+    (property
+      "Footprint"
+      ""
+      (at 186.69 90.17 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 186.69 90.17 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "863b3768-a023-4443-9bc0-f8b789bf4c49"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0110")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 186.69 87.63 270)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "fd702fa0-679e-46f1-92bf-95cb32470c63")
+    (property
+      "Reference"
+      "#PWR0111"
+      (at 186.69 87.63 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 186.69 90.63 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 186.69 87.63 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 186.69 87.63 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "c94c7102-20d0-4923-9ff4-7ef9d46b0417"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0111")
+          (unit 1)))))
+  (global_label
+    "EXP_RESET_N"
+    (shape passive)
+    (at 186.69 74.93 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "79b0f0ab-e93f-4bb3-b05c-b9a3490f0d8f")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 186.69 74.93 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "EXP_INT_N"
+    (shape passive)
+    (at 186.69 67.31 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "4b089f06-dcce-4f9a-86d4-5270bb1de6ab")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 186.69 67.31 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "AR_S3"
+    (shape passive)
+    (at 222.25 54.61 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "ab422d8e-fc01-4fb1-9fd5-16aee86fbe39")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 222.25 54.61 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "EXP_INT_N"
+    (shape passive)
+    (at 186.69 69.85 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "d6a4053f-cf46-467f-b63c-b96b0f0f5a9b")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 186.69 69.85 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PH_32"
+    (shape passive)
+    (at 222.25 74.93 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "0b2b220b-1928-4fef-979c-51394b74fa19")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 222.25 74.93 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "AL_S0"
+    (shape passive)
+    (at 222.25 77.47 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "fdcda9be-d892-4be0-919d-eb1f6090ba4a")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 222.25 77.47 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "AL_S1"
+    (shape passive)
+    (at 222.25 80.01 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "f9251177-c2ff-4b22-8f00-e7fb6145f173")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 222.25 80.01 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "AL_S2"
+    (shape passive)
+    (at 222.25 82.55 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "6f1b15d7-6bb0-4cb2-a8b1-41bb6e57c82a")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 222.25 82.55 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "AL_S3"
+    (shape passive)
+    (at 222.25 85.09 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "83230bac-5077-436b-b0d2-dccf1d9d9792")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 222.25 85.09 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "AL_EN_N"
+    (shape passive)
+    (at 222.25 87.63 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "336574f4-ec16-422f-b0ea-19d3aa5cd307")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 222.25 87.63 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "AR_S0"
+    (shape passive)
+    (at 222.25 90.17 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "79c3619f-3897-4531-95b1-89f11019af3c")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 222.25 90.17 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "AR_S1"
+    (shape passive)
+    (at 222.25 92.71 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "fec7cbf1-a817-4dd4-90af-3f1d4e271587")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 222.25 92.71 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "AR_EN_N"
+    (shape passive)
+    (at 222.25 57.15 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "a1c56909-6304-4931-91b6-db76d05db291")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 222.25 57.15 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "RB_S0"
+    (shape passive)
+    (at 222.25 59.69 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "e03a528e-73e7-4150-8252-49f35c1f0be6")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 222.25 59.69 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "RB_S1"
+    (shape passive)
+    (at 222.25 62.23 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "debe7940-3346-4fa4-8730-47405a9f1b3c")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 222.25 62.23 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "RB_S2"
+    (shape passive)
+    (at 222.25 64.77 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "6dc7acea-e228-4b2a-b560-36fac6858f43")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 222.25 64.77 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "RB_S3"
+    (shape passive)
+    (at 222.25 67.31 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "30286afb-6474-415d-9032-d65c0567a44c")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 222.25 67.31 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "X_SPARE1"
+    (shape passive)
+    (at 222.25 69.85 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify left))
+    (uuid "dbabfa8f-0a37-4fe0-a2ad-a2e39f71037a")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 222.25 69.85 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 204.47 44.45 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "c03a0752-ee9d-4e42-a67f-e7baa8b5ed94")
+    (property
+      "Reference"
+      "#PWR0112"
+      (at 204.47 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "+3V3"
+      (at 204.47 41.45 0)
+      (effects
+        (font
+          (size 1 1))))
+    (property
+      "Footprint"
+      ""
+      (at 204.47 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 204.47 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "685c867f-5892-44f4-984e-27aa9170776f"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0112")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C")
+    (at 241.3 43.18 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "d7dcce09-5998-441d-91ef-138bfbe6de09")
+    (property
+      "Reference"
+      "C20"
+      (at 243.5 42.38 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property
+      "Value"
+      "100nF"
+      (at 243.5 44.38 0)
+      (effects
+        (font
+          (size 1 1))
+        (justify left)))
+    (property
+      "Footprint"
+      "Capacitor_SMD:C_0603_1608Metric"
+      (at 241.3 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 241.3 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "LCSC"
+      "C14663"
+      (at 241.3 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "18988558-d0d6-4770-a047-4ba268c99745"))
+    (pin
+      "2"
+      (uuid "6a9b58ea-6634-487a-aa39-1612c72a7256"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "C20")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 241.3 39.37 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "7196362a-3b64-4769-8a37-0769446cf5a1")
+    (property
+      "Reference"
+      "#PWR0113"
+      (at 241.3 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "+3V3"
+      (at 241.3 36.37 0)
+      (effects
+        (font
+          (size 1 1))))
+    (property
+      "Footprint"
+      ""
+      (at 241.3 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 241.3 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "f5947021-953d-4ef0-a73e-90bb26ff87b4"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0113")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 241.3 46.99 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "571d0ed0-26ed-40f0-b87c-42ed9ecf0ae8")
+    (property
+      "Reference"
+      "#PWR0114"
+      (at 241.3 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 241.3 49.99 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 241.3 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 241.3 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "a101a788-2492-4ad6-ae31-64110936edef"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0114")
+          (unit 1)))))
+  (text
+    "Default-off resistor packs: 10k pull-downs on every switch gate, 10k pull-ups on the four multiplexer enables (active low)"
+    (at 15.24 114.3 0)
+    (effects
+      (font
+        (size 2.2 2.2)
+        bold)
+      (justify left bottom))
+    (uuid "c77d7eaa-3228-4f77-bab2-08e09d5c4d7a"))
+  (symbol
+    (lib_id "Device:R_Pack04")
+    (at 20.32 128.27 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "511ff957-036f-490a-89a3-880ca8d3d1c5")
+    (property
+      "Reference"
+      "RN1"
+      (at 25.06 127.47 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property
+      "Value"
+      "4x10k"
+      (at 25.06 129.47 0)
+      (effects
+        (font
+          (size 1 1))
+        (justify left)))
+    (property
+      "Footprint"
+      "Resistor_SMD:R_Array_Convex_4x0603"
+      (at 20.32 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 20.32 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "LCSC"
+      "C29718"
+      (at 20.32 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "015c8503-c619-46af-a76d-c4339227f15d"))
+    (pin
+      "2"
+      (uuid "8c5a0a9d-b2e5-40a7-81d8-fd9ebe0aca87"))
+    (pin
+      "3"
+      (uuid "e8bbe7df-d24f-40a2-932b-b2ad6d748b49"))
+    (pin
+      "4"
+      (uuid "92cc3b63-345f-4745-b35d-e5e44a5ae7e1"))
+    (pin
+      "5"
+      (uuid "c24acb6e-38fa-43bb-a3d6-afb9e3576aaf"))
+    (pin
+      "6"
+      (uuid "783a8052-6e95-4d99-9a43-644643717d09"))
+    (pin
+      "7"
+      (uuid "5f0d4fdd-b168-4f11-900d-153528823168"))
+    (pin
+      "8"
+      (uuid "c0c487ce-5708-49d2-845c-05e068d4e94f"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "RN1")
+          (unit 1)))))
+  (global_label
+    "PL_1"
+    (shape passive)
+    (at 15.24 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "554275e6-7fbf-4941-a0ac-03ade93638cf")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 15.24 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_2"
+    (shape passive)
+    (at 17.78 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "9da87ff5-6c9a-4370-b620-26373a2e3ac5")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 17.78 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_3"
+    (shape passive)
+    (at 20.32 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "72e5a2e0-8aab-47fa-ad43-ff90acadde9e")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 20.32 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_4"
+    (shape passive)
+    (at 22.86 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "033d49c0-0405-4216-92f5-e3aeadc43f11")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 22.86 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (symbol
+    (lib_id "power:GND")
+    (at 22.86 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "d5405160-343b-41e8-8a4c-283b35aa0179")
+    (property
+      "Reference"
+      "#PWR0115"
+      (at 22.86 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 22.86 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 22.86 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 22.86 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "7924fab2-830e-4d84-b308-58db64ce06fc"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0115")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 20.32 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "8e53bb0c-3eb6-42a1-babb-6e3b321dccd5")
+    (property
+      "Reference"
+      "#PWR0116"
+      (at 20.32 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 20.32 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 20.32 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 20.32 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "a5459204-1b4f-4c89-b773-d7e725ab68e8"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0116")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 17.78 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "1dbb5bdf-7d90-4c74-b517-f37348adf83a")
+    (property
+      "Reference"
+      "#PWR0117"
+      (at 17.78 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 17.78 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 17.78 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 17.78 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "1668547b-e9ab-42fc-a4bc-f9eae25fe9f5"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0117")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 15.24 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "10e09f2b-52bf-4b40-8e62-7b782335b488")
+    (property
+      "Reference"
+      "#PWR0118"
+      (at 15.24 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 15.24 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 15.24 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 15.24 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "06e4a60a-5f87-42b1-b849-04030cca75dc"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0118")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R_Pack04")
+    (at 38.1 128.27 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "7df0ce50-96c5-4946-b6f3-29c205217a35")
+    (property
+      "Reference"
+      "RN2"
+      (at 42.84 127.47 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property
+      "Value"
+      "4x10k"
+      (at 42.84 129.47 0)
+      (effects
+        (font
+          (size 1 1))
+        (justify left)))
+    (property
+      "Footprint"
+      "Resistor_SMD:R_Array_Convex_4x0603"
+      (at 38.1 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 38.1 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "LCSC"
+      "C29718"
+      (at 38.1 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "742f86d0-4323-4117-a89a-2cf4a2fcabaa"))
+    (pin
+      "2"
+      (uuid "842d2940-f4e1-4cb5-88bd-0f56e8bafd5c"))
+    (pin
+      "3"
+      (uuid "86ffbb3a-09c1-4d3f-a5e2-643cfe78c868"))
+    (pin
+      "4"
+      (uuid "e0c15ab8-05be-48f0-88b0-c1f94403ef8d"))
+    (pin
+      "5"
+      (uuid "7d601ba1-f414-4dc9-b392-acce8d32e308"))
+    (pin
+      "6"
+      (uuid "fb89dbde-1f0c-4510-9401-1d4e5622b0eb"))
+    (pin
+      "7"
+      (uuid "1a931e92-2b76-49ac-b1bc-d837ba5ec918"))
+    (pin
+      "8"
+      (uuid "0222e316-9a73-41ba-abcc-174631a7a345"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "RN2")
+          (unit 1)))))
+  (global_label
+    "PL_5"
+    (shape passive)
+    (at 33.02 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "9081d6ba-098e-460d-a3f6-8ee8fdd2fc24")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 33.02 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_6"
+    (shape passive)
+    (at 35.56 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "a8d7f8ee-176d-4eca-b91c-ae8634575836")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 35.56 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_9"
+    (shape passive)
+    (at 38.1 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "902c4977-e8b5-418e-a2e4-aa874263d309")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 38.1 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_10"
+    (shape passive)
+    (at 40.64 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "7229fd1e-38ac-4410-a9a3-fa45867d1cb4")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 40.64 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (symbol
+    (lib_id "power:GND")
+    (at 40.64 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "6a78e7fa-ba9c-4365-9738-0dc1f1dc3e2f")
+    (property
+      "Reference"
+      "#PWR0119"
+      (at 40.64 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 40.64 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 40.64 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 40.64 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "d9f33657-ca73-437e-9230-9c9a5f9a6993"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0119")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 38.1 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "e49adfb3-31f8-4b8c-8ca3-d7a423462c6a")
+    (property
+      "Reference"
+      "#PWR0120"
+      (at 38.1 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 38.1 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 38.1 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 38.1 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "dbe90e23-16ce-4849-938d-f71cb22e3ca3"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0120")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 35.56 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "aee5beaa-b9c3-47ee-812e-fab32f5d6dc6")
+    (property
+      "Reference"
+      "#PWR0121"
+      (at 35.56 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 35.56 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 35.56 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 35.56 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "3a48bf33-b445-447a-a13f-76cdb0c00ef8"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0121")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 33.02 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "5fb39c8a-e427-4dd6-ab10-2728f23cb098")
+    (property
+      "Reference"
+      "#PWR0122"
+      (at 33.02 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 33.02 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 33.02 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 33.02 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "f9aa2b49-7530-4b5a-834e-5aad325e72fc"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0122")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R_Pack04")
+    (at 55.88 128.27 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "fe471f67-6dd8-49bf-8f70-90654b8fbb7b")
+    (property
+      "Reference"
+      "RN3"
+      (at 60.62 127.47 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property
+      "Value"
+      "4x10k"
+      (at 60.62 129.47 0)
+      (effects
+        (font
+          (size 1 1))
+        (justify left)))
+    (property
+      "Footprint"
+      "Resistor_SMD:R_Array_Convex_4x0603"
+      (at 55.88 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 55.88 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "LCSC"
+      "C29718"
+      (at 55.88 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "663fa142-e512-4012-ad4b-4762fdf8daab"))
+    (pin
+      "2"
+      (uuid "d8a7e6b6-4632-486e-afd3-fe8da858a588"))
+    (pin
+      "3"
+      (uuid "8c8a17d5-4781-4ef3-81a3-dbac5b89be91"))
+    (pin
+      "4"
+      (uuid "c3ceb37f-6671-46e2-812b-00be8a27de72"))
+    (pin
+      "5"
+      (uuid "85320dea-e129-4220-93ad-ab7638aa2250"))
+    (pin
+      "6"
+      (uuid "13b91795-3b68-4b50-bf84-b16ba5e0eb1e"))
+    (pin
+      "7"
+      (uuid "39b6a03d-6472-4096-9d0f-28155bc18ab8"))
+    (pin
+      "8"
+      (uuid "857a8bfd-cafa-4a95-bc41-7f9a365d5440"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "RN3")
+          (unit 1)))))
+  (global_label
+    "PL_11"
+    (shape passive)
+    (at 50.8 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "807e50b3-5d1c-4316-a455-ab404fc9a4d0")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 50.8 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_12"
+    (shape passive)
+    (at 53.34 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "67340251-0a17-41ad-aa4c-fc384ccf22a1")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 53.34 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_13"
+    (shape passive)
+    (at 55.88 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "72420b22-d660-4b0b-856e-231e97d4a504")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 55.88 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_14"
+    (shape passive)
+    (at 58.42 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "719db55a-ace7-4a59-a57b-46df145e3a39")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 58.42 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (symbol
+    (lib_id "power:GND")
+    (at 58.42 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "df04f58b-4cd4-4e25-bf44-222a009fdeb1")
+    (property
+      "Reference"
+      "#PWR0123"
+      (at 58.42 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 58.42 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 58.42 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 58.42 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "db4864ce-f7a5-4ec1-a545-d13394b1d373"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0123")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 55.88 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "c1b61b90-106e-41e6-8933-12232c70ebcc")
+    (property
+      "Reference"
+      "#PWR0124"
+      (at 55.88 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 55.88 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 55.88 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 55.88 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "bf8fa449-008f-42b3-b909-8f5a6b53ae3a"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0124")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 53.34 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "896ae809-d8ef-42b5-8656-0d672eef4758")
+    (property
+      "Reference"
+      "#PWR0125"
+      (at 53.34 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 53.34 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 53.34 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 53.34 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "946a1509-895f-44aa-9f20-c32c30c351b6"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0125")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 50.8 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "ee8dbc8e-103f-4b74-8d35-fcafb7eb0884")
+    (property
+      "Reference"
+      "#PWR0126"
+      (at 50.8 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 50.8 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 50.8 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 50.8 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "ea26ffc7-b89a-46c9-8c2d-b865eb428a76"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0126")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R_Pack04")
+    (at 74.93 128.27 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e50588d3-8384-4b08-bd6f-f6b6c1d5240d")
+    (property
+      "Reference"
+      "RN4"
+      (at 79.67 127.47 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property
+      "Value"
+      "4x10k"
+      (at 79.67 129.47 0)
+      (effects
+        (font
+          (size 1 1))
+        (justify left)))
+    (property
+      "Footprint"
+      "Resistor_SMD:R_Array_Convex_4x0603"
+      (at 74.93 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 74.93 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "LCSC"
+      "C29718"
+      (at 74.93 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "c1473b3b-9f85-491d-9f29-34c3a92eb4f6"))
+    (pin
+      "2"
+      (uuid "4a857e94-0017-4cc8-ba1e-1ef3bf45a3d6"))
+    (pin
+      "3"
+      (uuid "b740ea5f-7dee-41a1-980e-e87ee286e9e8"))
+    (pin
+      "4"
+      (uuid "6962217b-5227-461e-8490-2514dabeefd9"))
+    (pin
+      "5"
+      (uuid "658ec2cf-43d2-4e33-bfa3-ab00bda03acc"))
+    (pin
+      "6"
+      (uuid "f2a045f0-931a-4c5e-8994-1f89835e09e9"))
+    (pin
+      "7"
+      (uuid "a9d53e52-f0d8-43c8-8afc-e27789df8f6e"))
+    (pin
+      "8"
+      (uuid "2821a73e-8601-47ad-830d-1a8a1eb9652f"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "RN4")
+          (unit 1)))))
+  (global_label
+    "PL_15"
+    (shape passive)
+    (at 69.85 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "fb5d4c20-94b6-4f33-8981-555343da77a9")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 69.85 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_16"
+    (shape passive)
+    (at 72.39 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "dbea4c4f-470f-4850-bd57-e73508987d20")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 72.39 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_17"
+    (shape passive)
+    (at 74.93 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "11f042e2-af2d-40ee-92b1-c89920ea6244")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 74.93 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_18"
+    (shape passive)
+    (at 77.47 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "a78bc27a-d3ab-4116-8e2a-5477c0682dc6")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 77.47 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (symbol
+    (lib_id "power:GND")
+    (at 77.47 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "ef620276-8e65-4df1-830c-e0025d9d2eec")
+    (property
+      "Reference"
+      "#PWR0127"
+      (at 77.47 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 77.47 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 77.47 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 77.47 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "9a573f9f-cd35-4b7a-b411-447dcabf4001"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0127")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 74.93 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "d06b7f5a-40a5-413d-9848-83fd6b34f5b6")
+    (property
+      "Reference"
+      "#PWR0128"
+      (at 74.93 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 74.93 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 74.93 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 74.93 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "62c17b80-82af-42a2-84e2-13f560d4c2f5"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0128")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 72.39 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "f9fd2fb4-81e2-4f7b-bf62-9469a6a333b5")
+    (property
+      "Reference"
+      "#PWR0129"
+      (at 72.39 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 72.39 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 72.39 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 72.39 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "3997985e-5f9b-4e09-99d4-a68daff889a0"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0129")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 69.85 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "a5254853-1b2d-4729-b326-578f534d8a8a")
+    (property
+      "Reference"
+      "#PWR0130"
+      (at 69.85 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 69.85 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 69.85 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 69.85 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "8a220b75-0876-4765-ae37-59240809b0f7"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0130")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R_Pack04")
+    (at 92.71 128.27 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "ebaed56a-9dfa-4e74-babb-0834247fbb8b")
+    (property
+      "Reference"
+      "RN5"
+      (at 97.45 127.47 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property
+      "Value"
+      "4x10k"
+      (at 97.45 129.47 0)
+      (effects
+        (font
+          (size 1 1))
+        (justify left)))
+    (property
+      "Footprint"
+      "Resistor_SMD:R_Array_Convex_4x0603"
+      (at 92.71 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 92.71 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "LCSC"
+      "C29718"
+      (at 92.71 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "9c0ac7a3-053f-40b2-a412-8a118b6d361a"))
+    (pin
+      "2"
+      (uuid "7712ee4c-c4db-44f9-9484-44ce35d514a2"))
+    (pin
+      "3"
+      (uuid "3a3a4708-359f-455c-bc81-33926bf77371"))
+    (pin
+      "4"
+      (uuid "27eaa951-af21-48ed-82d7-a6d8a29093d3"))
+    (pin
+      "5"
+      (uuid "3d9e6b35-e0df-427d-bcde-72d30f192d89"))
+    (pin
+      "6"
+      (uuid "6436edde-156b-4ba4-bebc-490685f2df65"))
+    (pin
+      "7"
+      (uuid "cf71f833-43bf-483b-91da-b089b8d1312f"))
+    (pin
+      "8"
+      (uuid "83ed9a16-cd04-4a07-83e0-1cfd2f02135a"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "RN5")
+          (unit 1)))))
+  (global_label
+    "PL_20"
+    (shape passive)
+    (at 87.63 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "d6dd3555-7f67-4ebe-a128-0edabd01c4bc")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 87.63 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_21"
+    (shape passive)
+    (at 90.17 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "5d7caca5-5102-4a5e-8d22-7c3cd4070163")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 90.17 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_22"
+    (shape passive)
+    (at 92.71 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "0db6bc49-1738-417b-9cd7-89b3bf56f614")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 92.71 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_29"
+    (shape passive)
+    (at 95.25 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "c7da8e6f-cae7-496e-aa5e-9036f1d3265b")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 95.25 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (symbol
+    (lib_id "power:GND")
+    (at 95.25 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "fad071db-b799-4dcd-82a8-214a0d648f21")
+    (property
+      "Reference"
+      "#PWR0131"
+      (at 95.25 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 95.25 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 95.25 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 95.25 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "1affc41f-5c8f-4ce1-a183-3fe08974f61b"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0131")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 92.71 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "1540bdc4-9131-408d-939c-37cf57545676")
+    (property
+      "Reference"
+      "#PWR0132"
+      (at 92.71 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 92.71 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 92.71 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 92.71 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "3fdf1098-4feb-41b7-91db-fd62d1e77387"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0132")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 90.17 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "b155d86f-14b2-4645-a065-fba85339662b")
+    (property
+      "Reference"
+      "#PWR0133"
+      (at 90.17 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 90.17 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 90.17 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 90.17 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "7e5bcfa7-3b9c-4de0-be7e-d0accbe79224"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0133")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 87.63 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "485ed240-53ca-466a-bbe5-db67b22c4fd2")
+    (property
+      "Reference"
+      "#PWR0134"
+      (at 87.63 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 87.63 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 87.63 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 87.63 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "5d8600f7-dba5-4864-ac03-fdc9ed0c58eb"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0134")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R_Pack04")
+    (at 110.49 128.27 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "891c8613-06b9-48fd-a640-23cf5f3b65ee")
+    (property
+      "Reference"
+      "RN6"
+      (at 115.23 127.47 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property
+      "Value"
+      "4x10k"
+      (at 115.23 129.47 0)
+      (effects
+        (font
+          (size 1 1))
+        (justify left)))
+    (property
+      "Footprint"
+      "Resistor_SMD:R_Array_Convex_4x0603"
+      (at 110.49 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 110.49 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "LCSC"
+      "C29718"
+      (at 110.49 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "b533668d-363d-4ad1-b329-069e21c1906f"))
+    (pin
+      "2"
+      (uuid "556bc4ae-83f6-4bcc-9271-60e4be123167"))
+    (pin
+      "3"
+      (uuid "e343ae83-f8a1-4431-b663-5b6bd4eb125e"))
+    (pin
+      "4"
+      (uuid "0f28fb8f-9421-4d59-8970-15b7fa313fac"))
+    (pin
+      "5"
+      (uuid "ce9622f3-248e-43b2-8b9a-fc0728d8466c"))
+    (pin
+      "6"
+      (uuid "c338182c-ae95-4690-8eef-c8ed6e9017dc"))
+    (pin
+      "7"
+      (uuid "e3bc1372-f25a-43d4-ab41-7dabe9d3de4c"))
+    (pin
+      "8"
+      (uuid "20e2ae25-93fc-422c-a185-b500fa294d49"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "RN6")
+          (unit 1)))))
+  (global_label
+    "PL_30"
+    (shape passive)
+    (at 105.41 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "284925ea-2380-4a7f-a445-b5575219520b")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 105.41 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_31"
+    (shape passive)
+    (at 107.95 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "144ef4b5-b3a1-43cd-a6af-939acb44538c")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 107.95 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PL_32"
+    (shape passive)
+    (at 110.49 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "6fcb9ede-92c8-4e99-83b3-c8d9900151e1")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 110.49 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PH_3"
+    (shape passive)
+    (at 113.03 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "07316d08-a10b-409e-91eb-ec2d51cce4ad")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 113.03 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (symbol
+    (lib_id "power:GND")
+    (at 113.03 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "09f0992f-7e7d-4213-9347-cd617645cb35")
+    (property
+      "Reference"
+      "#PWR0135"
+      (at 113.03 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 113.03 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 113.03 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 113.03 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "88736cda-3e0a-4554-9ef9-46ee6376ecae"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0135")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 110.49 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "d7bddc99-898d-4e9f-95c1-64553f568c1c")
+    (property
+      "Reference"
+      "#PWR0136"
+      (at 110.49 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 110.49 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 110.49 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 110.49 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "f06fb99e-829a-46f3-9596-571d5dcee1a9"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0136")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 107.95 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "31709f9b-8154-4ff1-a1fc-917b56701f0d")
+    (property
+      "Reference"
+      "#PWR0137"
+      (at 107.95 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 107.95 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 107.95 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 107.95 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "408f762a-28b4-4418-adcf-4fabd4ad5ac1"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0137")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 105.41 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "489d068e-7658-4717-b572-20bfb3753ee6")
+    (property
+      "Reference"
+      "#PWR0138"
+      (at 105.41 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 105.41 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 105.41 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 105.41 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "f6850b0c-205d-43d8-8bc0-7e193e0d612b"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0138")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R_Pack04")
+    (at 128.27 128.27 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "15e7aaa4-8572-40a7-b506-c5270f000088")
+    (property
+      "Reference"
+      "RN7"
+      (at 133.01 127.47 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property
+      "Value"
+      "4x10k"
+      (at 133.01 129.47 0)
+      (effects
+        (font
+          (size 1 1))
+        (justify left)))
+    (property
+      "Footprint"
+      "Resistor_SMD:R_Array_Convex_4x0603"
+      (at 128.27 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 128.27 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "LCSC"
+      "C29718"
+      (at 128.27 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "8ed04569-e00d-48ac-aaa4-4a428fe45c2b"))
+    (pin
+      "2"
+      (uuid "2d27faf7-6204-45e9-abf2-e78e8f435258"))
+    (pin
+      "3"
+      (uuid "98fda03e-9dee-42d5-86b7-43bc4891a954"))
+    (pin
+      "4"
+      (uuid "321d2542-500f-4ef7-a9ac-78d1c8835354"))
+    (pin
+      "5"
+      (uuid "89e7d4ed-487e-4fa3-96e5-5c868582bd3a"))
+    (pin
+      "6"
+      (uuid "ac444509-dedb-46b9-8790-378d54af73b7"))
+    (pin
+      "7"
+      (uuid "2253906f-62ff-46c9-a29d-84d7cc608987"))
+    (pin
+      "8"
+      (uuid "89dd600d-7c17-41be-853e-5507ab5201b1"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "RN7")
+          (unit 1)))))
+  (global_label
+    "PH_6"
+    (shape passive)
+    (at 123.19 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "2ee30cba-d944-4191-9ee1-62d18836f080")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 123.19 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PH_12"
+    (shape passive)
+    (at 125.73 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "20e52336-4336-437f-82a6-6a754182f65c")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 125.73 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PH_14"
+    (shape passive)
+    (at 128.27 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "f67de8cd-a149-4237-93fb-f104da693805")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 128.27 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PH_17"
+    (shape passive)
+    (at 130.81 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "9d37d44b-7889-4c7f-8c7d-d664128a5343")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 130.81 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (symbol
+    (lib_id "power:GND")
+    (at 130.81 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "9f915f5c-7996-48bb-bd54-4b968315582d")
+    (property
+      "Reference"
+      "#PWR0139"
+      (at 130.81 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 130.81 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 130.81 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 130.81 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "7fc7122d-0911-4e53-9468-2184fb9d06ab"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0139")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 128.27 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "601b0476-f1c5-4411-9418-db231c836c1b")
+    (property
+      "Reference"
+      "#PWR0140"
+      (at 128.27 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 128.27 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 128.27 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 128.27 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "7e3a84c7-c5a6-4505-a0fa-1872e73823ea"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0140")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 125.73 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "6e7ee65a-2fa7-48fd-bbf4-12e6e8eb7f5c")
+    (property
+      "Reference"
+      "#PWR0141"
+      (at 125.73 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 125.73 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 125.73 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 125.73 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "4cee6c61-6ce0-48cb-a21b-65bdabcb0cde"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0141")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 123.19 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "1acdd79a-a7c1-4c45-ae63-78a13b1d17d0")
+    (property
+      "Reference"
+      "#PWR0142"
+      (at 123.19 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 123.19 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 123.19 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 123.19 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "037418fa-a5f8-454e-8dad-c7f434b99e82"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0142")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R_Pack04")
+    (at 147.32 128.27 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "fcc1e3ac-5fe2-4170-9cb9-130bf02fd557")
+    (property
+      "Reference"
+      "RN8"
+      (at 152.06 127.47 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property
+      "Value"
+      "4x10k"
+      (at 152.06 129.47 0)
+      (effects
+        (font
+          (size 1 1))
+        (justify left)))
+    (property
+      "Footprint"
+      "Resistor_SMD:R_Array_Convex_4x0603"
+      (at 147.32 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 147.32 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "LCSC"
+      "C29718"
+      (at 147.32 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "c39c1a6d-c82a-4b7f-8ff5-bc2d6252e940"))
+    (pin
+      "2"
+      (uuid "948a32aa-1a98-4df3-8442-5729a87889ec"))
+    (pin
+      "3"
+      (uuid "ebe5283f-f861-4fa7-96e4-a7e3723af388"))
+    (pin
+      "4"
+      (uuid "370554bf-7784-4914-8aaf-940b6af0448f"))
+    (pin
+      "5"
+      (uuid "39de20a3-cd0b-4bb5-a8e0-2b4ee74f1452"))
+    (pin
+      "6"
+      (uuid "d5ee7088-072c-4d0e-a7ab-d2ba8ab7b5b8"))
+    (pin
+      "7"
+      (uuid "e7775fce-ce4c-42d9-a15f-d37c93770690"))
+    (pin
+      "8"
+      (uuid "fc804c6f-17a2-4ffc-bb67-341b57db89f0"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "RN8")
+          (unit 1)))))
+  (global_label
+    "PH_18"
+    (shape passive)
+    (at 142.24 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "72e80f8f-ff8f-47f9-95b4-59ee15444a00")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 142.24 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PH_21"
+    (shape passive)
+    (at 144.78 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "d34c74f1-9063-4dbd-935b-081af8740b68")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 144.78 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PH_22"
+    (shape passive)
+    (at 147.32 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "11ea858a-9df7-4c74-8065-160d762b5427")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 147.32 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "PH_30"
+    (shape passive)
+    (at 149.86 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "a840ddc8-99d6-4ebc-80bb-058c071765e0")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 149.86 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (symbol
+    (lib_id "power:GND")
+    (at 149.86 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "2a7fe752-d48a-423c-add5-4452f5a12358")
+    (property
+      "Reference"
+      "#PWR0143"
+      (at 149.86 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 149.86 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 149.86 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 149.86 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "efd05509-d8bc-4d4e-b470-a731cf4133fb"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0143")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 147.32 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "79641099-3daf-4291-bd64-3924638cdab3")
+    (property
+      "Reference"
+      "#PWR0144"
+      (at 147.32 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 147.32 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 147.32 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 147.32 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "5fe9c699-7816-4f80-a3b9-04d1b0541527"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0144")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 144.78 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "3ca0f30e-148c-4f8b-b651-60d772bdf569")
+    (property
+      "Reference"
+      "#PWR0145"
+      (at 144.78 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 144.78 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 144.78 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 144.78 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "f99e7b7c-2f5d-423a-8f13-f7842a529298"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0145")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 142.24 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "5b3d0f36-b86a-48a0-94c5-2ab3f32dd0f1")
+    (property
+      "Reference"
+      "#PWR0146"
+      (at 142.24 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 142.24 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 142.24 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 142.24 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "25586e9e-02d5-4c7e-96ca-0df8b7c59e0d"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0146")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R_Pack04")
+    (at 165.1 128.27 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "ce3277b9-4be1-4742-a90c-02d5e9713671")
+    (property
+      "Reference"
+      "RN9"
+      (at 169.84 127.47 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property
+      "Value"
+      "4x10k"
+      (at 169.84 129.47 0)
+      (effects
+        (font
+          (size 1 1))
+        (justify left)))
+    (property
+      "Footprint"
+      "Resistor_SMD:R_Array_Convex_4x0603"
+      (at 165.1 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 165.1 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "LCSC"
+      "C29718"
+      (at 165.1 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "c64fbacc-fb74-43aa-bc36-07f16d62af10"))
+    (pin
+      "2"
+      (uuid "05b82373-ec39-444b-a8db-50861402f96b"))
+    (pin
+      "3"
+      (uuid "4f118a9b-0c60-41a6-af47-98680a8c4ea3"))
+    (pin
+      "4"
+      (uuid "e0036763-279d-40ef-8cfb-ffc8e7bc6b99"))
+    (pin
+      "5"
+      (uuid "bd349212-50ac-4c31-9af2-d27df438ef11"))
+    (pin
+      "6"
+      (uuid "6cbca79f-9ffc-472c-b1c1-04918dbad755"))
+    (pin
+      "7"
+      (uuid "6fa2ffa3-38fa-45a6-bf23-77053e002d82"))
+    (pin
+      "8"
+      (uuid "c3602df0-99c1-441e-92c6-cba4e54b16c4"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "RN9")
+          (unit 1)))))
+  (global_label
+    "PH_32"
+    (shape passive)
+    (at 160.02 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "99ecb8b5-5d77-4a25-8a81-0bfc5926c8b0")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 160.02 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "X_SPARE1"
+    (shape passive)
+    (at 162.56 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "9fc545d8-dea6-4c21-a651-2b295aebdf65")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 162.56 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "RB_S0"
+    (shape passive)
+    (at 165.1 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "4971b0c7-a2f9-4cc9-a618-40fa77b2dacd")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 165.1 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "RB_S1"
+    (shape passive)
+    (at 167.64 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "704d8f72-d9e0-42e8-8c57-4e618a62f16e")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 167.64 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (symbol
+    (lib_id "power:GND")
+    (at 167.64 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "e1c5637e-d330-4b7f-b9aa-6b3921f9adf2")
+    (property
+      "Reference"
+      "#PWR0147"
+      (at 167.64 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 167.64 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 167.64 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 167.64 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "ad9e9714-dcb6-4b67-859e-30184448bb21"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0147")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 165.1 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "9d0ce140-c598-4d62-8338-7fe51c0f5b63")
+    (property
+      "Reference"
+      "#PWR0148"
+      (at 165.1 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 165.1 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 165.1 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 165.1 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "7f191fa4-a5b4-45f0-9083-26896de3a148"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0148")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 162.56 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "6b673e41-0dd0-4a04-bcf6-b2f19272b04e")
+    (property
+      "Reference"
+      "#PWR0149"
+      (at 162.56 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 162.56 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 162.56 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 162.56 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "d50bd7ee-480b-41ec-b171-5e949e53db1f"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0149")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 160.02 123.19 180)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "eddf2861-1e20-48bf-b2d8-2beaa14eb9e0")
+    (property
+      "Reference"
+      "#PWR0150"
+      (at 160.02 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "GND"
+      (at 160.02 126.19 0)
+      (effects
+        (font
+          (size 1 1))
+        hide))
+    (property
+      "Footprint"
+      ""
+      (at 160.02 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 160.02 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "233ad726-c39d-4d04-8f8f-f7a799fcbbcf"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0150")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R_Pack04")
+    (at 182.88 128.27 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f0fced18-7451-468e-9192-716fd35b323d")
+    (property
+      "Reference"
+      "RN10"
+      (at 187.62 127.47 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property
+      "Value"
+      "4x10k"
+      (at 187.62 129.47 0)
+      (effects
+        (font
+          (size 1 1))
+        (justify left)))
+    (property
+      "Footprint"
+      "Resistor_SMD:R_Array_Convex_4x0603"
+      (at 182.88 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 182.88 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "LCSC"
+      "C29718"
+      (at 182.88 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "be47b655-943e-4538-b689-7b035f723854"))
+    (pin
+      "2"
+      (uuid "35541b0b-ff39-4931-b8b7-061101323a63"))
+    (pin
+      "3"
+      (uuid "df93296c-441d-4aa8-86eb-6d86409e28b3"))
+    (pin
+      "4"
+      (uuid "a937d8f6-bf18-44bc-845e-5e0896e12799"))
+    (pin
+      "5"
+      (uuid "08c2fc59-1fa9-4a9b-a67f-79b291603e68"))
+    (pin
+      "6"
+      (uuid "2831e520-47f9-4b01-8590-6f0b5f6659ae"))
+    (pin
+      "7"
+      (uuid "3e8c053e-721a-4380-a7e7-c69ad33c2bb0"))
+    (pin
+      "8"
+      (uuid "d8c09785-5bd9-4a1d-b853-1cd7f05ce15f"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "RN10")
+          (unit 1)))))
+  (global_label
+    "AL_EN_N"
+    (shape passive)
+    (at 177.8 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "78b5c473-8b11-40b2-8067-345828f1542e")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 177.8 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "AR_EN_N"
+    (shape passive)
+    (at 180.34 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "9ef544d0-6672-4ddb-9fae-10cd7b840d10")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 180.34 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "RBA_EN_N"
+    (shape passive)
+    (at 182.88 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "51f9fc0a-650d-4ef2-b5a2-5210ec98cb50")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 182.88 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (global_label
+    "RBB_EN_N"
+    (shape passive)
+    (at 185.42 133.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1 1))
+      (justify right))
+    (uuid "1c81fab6-7e7e-4a96-9ff3-7dc2c86ad2c4")
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 185.42 133.35 0)
+      (effects
+        (font
+          (size 1 1))
+        hide)))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 185.42 123.19 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "843671e5-b319-4a8f-96e0-6120dd2f89a6")
+    (property
+      "Reference"
+      "#PWR0151"
+      (at 185.42 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "+3V3"
+      (at 185.42 120.19 0)
+      (effects
+        (font
+          (size 1 1))))
+    (property
+      "Footprint"
+      ""
+      (at 185.42 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 185.42 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "2871adbf-fca2-4e65-b724-e4c445a61a8c"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0151")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 182.88 123.19 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "dd8c0a5a-7a47-43a7-b935-1014c06c733d")
+    (property
+      "Reference"
+      "#PWR0152"
+      (at 182.88 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "+3V3"
+      (at 182.88 120.19 0)
+      (effects
+        (font
+          (size 1 1))))
+    (property
+      "Footprint"
+      ""
+      (at 182.88 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 182.88 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "9066c98c-6b5e-4ab3-a734-c34470349ca3"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0152")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 180.34 123.19 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "1fdca079-465f-43e0-bb7f-4ef8de2b3cba")
+    (property
+      "Reference"
+      "#PWR0153"
+      (at 180.34 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "+3V3"
+      (at 180.34 120.19 0)
+      (effects
+        (font
+          (size 1 1))))
+    (property
+      "Footprint"
+      ""
+      (at 180.34 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 180.34 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "e0a44704-4732-4962-bce3-2beb1f034f9c"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0153")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 177.8 123.19 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "c6d33b4e-cc6b-4d93-9bca-af3c2b204116")
+    (property
+      "Reference"
+      "#PWR0154"
+      (at 177.8 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Value"
+      "+3V3"
+      (at 177.8 120.19 0)
+      (effects
+        (font
+          (size 1 1))))
+    (property
+      "Footprint"
+      ""
+      (at 177.8 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (property
+      "Datasheet"
+      ""
+      (at 177.8 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        hide))
+    (pin
+      "1"
+      (uuid "217e84b6-c977-4ab2-8796-0f0625977fc2"))
+    (instances
+      (project
+        "sonos-brain"
+        (path
+          "/eabdc8f2-c7a0-466c-8d90-dfc6a397fbc1/d82c5a5f-520a-4767-b75b-7d7e32d1af48"
+          (reference "#PWR0154")
+          (unit 1))))))

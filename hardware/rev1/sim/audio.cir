@@ -1,0 +1,42 @@
+* PCM5102A output -> 470R/2.2nF -> 2.2uF -> mux COM (100k/100k bias to 1.65V) -> mux (Ron 150, clamps) -> 2.2k -> 1uF 50V -> amp input (assumed 10k to 2.4V bias)
+.include models.lib
+.param amp=2.97
+V33 v33 0 3.3
+VDAC dac 0 DC 0 AC 1 SIN(0 {amp} 1k)
+Rdo dac outl 1
+R1 outl dacl 470
+C1 dacl 0 2.2n
+C2 dacl com 2.2u
+R2 v33 com 100k
+R3 com 0 100k
+* mux channel: clamp diodes at its COM/IO pins to rails
+Dc1 com v33 DCLAMP
+Dc2 0 com DCLAMP
+Ron com au 150
+Dc3 au v33 DCLAMP
+Dc4 0 au DCLAMP
+R4 au auc 2.2k
+C3 auc pin 1u
+Rin pin vb 10k
+Vb vb 0 2.4
+.control
+ac dec 20 5 100k
+meas ac g20 FIND vdb(pin) AT=20
+meas ac g1k FIND vdb(pin) AT=1k
+meas ac g20k FIND vdb(pin) AT=20k
+meas ac f3lo WHEN vdb(pin)=-3 CROSS=1
+tran 5u 400m 300m
+meas tran vpp_full PP v(pin)
+meas tran com_max MAX v(com)
+meas tran com_min MIN v(com)
+meas tran iclamp_max MAX par('-i(Vdac)')
+fourier 1k v(pin)
+alterparam amp=0.743
+reset
+tran 5u 400m 300m
+meas tran vpp_m12 PP v(pin)
+meas tran com_max12 MAX v(com)
+meas tran com_min12 MIN v(com)
+fourier 1k v(pin)
+.endc
+.end

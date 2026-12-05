@@ -1,0 +1,37 @@
+* TLV62569 power stage, open loop at steady duty, 1.5 MHz, to check ripple and inductor current
+* input: header 5V -> polyfuse (0.25R) -> SS14 -> 10uF ; L 2.2uH (FNR4030S, DCR 39m) ; Cout 2x22uF 0805 derated to ~12uF each at 3.3V (ESR 5m)
+.include models.lib
+.param iload=1.0
+Vh vh 0 5
+Rf vh vf 0.25
+Ds vf vin DSS14
+Cin vin 0 10u
+Rcin vin 0 1e9
+* ideal synchronous switch node: duty adjusts via behavioural feedback (slow integrator) to hold 3.33V
+Bsw sw 0 V = v(vin) * (v(ramp) < v(duty) ? 1 : 0)
+Vramp ramp 0 PULSE(0 1 0 666n 1n 1n 666.7n)
+Bduty duty 0 V = max(0, min(1, v(ctl)))
+* integrator control (stand-in for TI's internal loop, ~20 kHz crossover)
+Gi 0 ctl value = { (3.33 - v(out)) * 2e-3 }
+Cctl ctl 0 10n IC=0.66
+Rctl ctl 0 1e8
+L1 sw lx 2.2u IC=0
+Rl lx out 0.039
+Co1 out co 24u
+Rco co 0 2.5m
+Rbleed out 0 1e6
+* load: 0.15A base, step to iload at 3ms, back at 4ms; ESP32 Wi-Fi burst
+Iload out 0 PWL(0 0.15 3m 0.15 3.001m {iload} 4m {iload} 4.001m 0.15)
+.tran 10n 5m 0 10n UIC
+.control
+run
+meas tran vout_ss AVG v(out) FROM=2.5m TO=2.9m
+meas tran ripple PP v(out) FROM=2.8m TO=2.9m
+meas tran ripple_hi PP v(out) FROM=3.8m TO=3.9m
+meas tran dip MIN v(out) FROM=3m TO=3.2m
+meas tran over MAX v(out) FROM=4m TO=4.2m
+meas tran ilpk MAX i(L1) FROM=3.5m TO=4m
+meas tran vin_min MIN v(vin) FROM=3.5m TO=4m
+meas tran ovs MAX v(out) FROM=0 TO=2.5m
+.endc
+.end
