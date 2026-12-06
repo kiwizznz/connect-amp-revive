@@ -14,6 +14,7 @@ NET = '/tmp/hw/kicad/sonos-brain.net'
 X_L, X_R = -4.9, 79.4          # board left/right edge (back width 84.92 minus margin)
 Y_FRONT, Y_BACK, Y_TAB = -124.2, 3.9, 9.6
 X_TAB = 22.2                   # J15007 tab right edge
+SLOT = (X_R - 7.8, X_R - 1.95, Y_BACK - 5.9, Y_BACK - 2.0)  # middle-board tab cutout (x0, x1, y0, y1)
 HOLES = {  # name: (x, y, slot_len_y)  hole 1 and 3 positions still to be confirmed by Chris
     'H1': (38.12, -120.09, 0.75), 'H2': (0.0, 0.0, 0.0), 'H3': (70.76, -10.24, 0.75)}  # from Chris's caliper distances 126 / 71.5 / 114.6
 HOLE_D = 4.5
@@ -35,6 +36,14 @@ def outline():
         a, b = pts[i], pts[(i + 1) % len(pts)]
         s = pcbnew.PCB_SHAPE(board); s.SetShape(pcbnew.SHAPE_T_SEGMENT)
         s.SetStart(P(*a)); s.SetEnd(P(*b)); s.SetLayer(pcbnew.Edge_Cuts); s.SetWidth(MM(0.1))
+        board.Add(s)
+    # H-shaped cutout of the old CPU board, so the middle board's tab passes through.
+    # Chris (board face down): 2.2-7.55 mm from the side edge, 2.3-5.57 mm from the back edge; cut as a rectangle with ~0.3 mm slack.
+    x0, x1, y0, y1 = SLOT
+    sl = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    for i in range(4):
+        s = pcbnew.PCB_SHAPE(board); s.SetShape(pcbnew.SHAPE_T_SEGMENT)
+        s.SetStart(P(*sl[i])); s.SetEnd(P(*sl[(i + 1) % 4])); s.SetLayer(pcbnew.Edge_Cuts); s.SetWidth(MM(0.1))
         board.Add(s)
     return pts
 OUTLINE = outline()

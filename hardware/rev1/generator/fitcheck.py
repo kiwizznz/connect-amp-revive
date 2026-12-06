@@ -12,6 +12,9 @@ pts = [(ol.CPoint(i).x / 1e6, ol.CPoint(i).y / 1e6) for i in range(ol.PointCount
 xs = [p[0] for p in pts]; ys = [p[1] for p in pts]; X0, Y1 = min(xs), max(ys)
 def tx(x, y): return (x - X0, Y1 - y)       # keep the top-view orientation, origin at board corner
 board = Polygon([tx(*p) for p in pts])
+for hi in range(ps.HoleCount(0)):           # inner cutouts (e.g. the middle-board tab slot)
+    h = ps.Hole(0, hi)
+    board = board.difference(Polygon([tx(h.CPoint(i).x / 1e6, h.CPoint(i).y / 1e6) for i in range(h.PointCount())]))
 # mounting holes (NPTH pads, possibly slotted)
 for m in b.GetFootprints():
     for p in m.Pads():

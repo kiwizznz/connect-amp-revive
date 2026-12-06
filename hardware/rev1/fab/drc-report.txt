@@ -1,5 +1,5 @@
-** Drc report for final3.kicad_pcb **
-** Created on 2026-12-05 22:48:26 **
+** Drc report for final4.kicad_pcb **
+** Created on 2026-12-06 01:19:24 **
 
 ** Found 444 DRC violations **
 [silk_overlap]: Silkscreen overlap
