@@ -33,6 +33,7 @@ hardware/rev1/
   generator/    Python scripts that generate the schematic, PCB placement, routing clean-up and fab files
   sim/          ngspice simulations and RESULTS.md
   fitcheck/     3D-printable fit-check model (STL/3MF), with real-position part blocks and socket pin holes
+  review/       per-layer PNGs for reviewing the layout
   sonos-brain-rev1-schematic.pdf
 docs/           header pin measurements and notes
 firmware/       explorer firmware (to come)
