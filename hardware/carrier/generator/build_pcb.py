@@ -124,6 +124,12 @@ for pad in fps["U1"].Pads():
     if pad.GetDrillSize().x and pad.GetDrillSize().x < MM(0.3):
         pad.SetDrillSize(pcbnew.VECTOR2I(MM(0.3), MM(0.3)))
 
+# solid (not thermal) pour connection for the module's ground pad and the USB shell
+for ref, num in (("U1", "41"), ("J3", "S1"), ("J4", "3")):
+    for pad in fps[ref].Pads():
+        if pad.GetNumber() == num:
+            pad.SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+
 # mounting holes: NPTH, slotted on H1/H3 as rev 1
 for ref, (hx, hy, slot) in HOLES.items():
     m = pcbnew.FOOTPRINT(board); m.SetReference(ref); m.SetValue("M3 slotted" if slot else "M3")
@@ -147,7 +153,7 @@ for ref, (hx, hy, slot) in HOLES.items():
 occupied = []   # (x0, y0, x1, y1) in board mm
 
 
-def rect_of(m, grow=0.35):
+def rect_of(m, grow=0.5):
     bb = m.GetBoundingBox(False, False)
     return (pcbnew.ToMM(bb.GetX()) - OX - grow, pcbnew.ToMM(bb.GetY()) - OY - grow,
             pcbnew.ToMM(bb.GetRight()) - OX + grow, pcbnew.ToMM(bb.GetBottom()) - OY + grow)
@@ -181,6 +187,7 @@ def pad_xy(pad):
 for ref, (fx, fy, fr) in FIXED.items():
     place(ref, fx, fy, fr)
     occupied.append(rect_of(fps[ref]))
+occupied.append(rect_of(fps["J3"], grow=4.0))   # room for the USB-C fan-out behind the pads
 placed = list(FIXED)
 
 
@@ -254,6 +261,150 @@ while todo:
     occupied.append(rect_of(m))
     placed.append(ref)
 
+# ------------------------------------------------------------------ USB-C pre-routes
+# The receptacle splits VBUS (A4/B9 and A9/B4) and GND (A1/B12 and B1/A12) across the pad row;
+# the router can't reach the outer ones, so join them here: GND to the shell, VBUS by a bottom bridge.
+def j3_preroute():
+    m = fps["J3"]
+    cx0, cy0 = pcbnew.ToMM(m.GetPosition().x) - OX, pcbnew.ToMM(m.GetPosition().y) - OY
+    th = math.radians(m.GetOrientationDegrees())
+    ref = [p for p in m.Pads() if p.GetNumber() == "A4"][0]
+    want = pad_xy(ref)
+    # find the local->board mapping that puts A4 (local -2.45, -4.045) where KiCad has it
+    for sgn in (1, -1):
+        c, s_ = math.cos(sgn * th), math.sin(sgn * th)
+        f = lambda lx, ly: (cx0 + lx * c + ly * s_, cy0 - lx * s_ + ly * c)
+        if math.hypot(f(-2.45, -4.045)[0] - want[0], f(-2.45, -4.045)[1] - want[1]) < 0.01:
+            W = f
+            break
+    else:
+        raise SystemExit("J3 transform not found")
+    PY = -4.045          # pad row centre (local y); the board interior is toward -y
+
+    def D(lx, d):        # local x, depth behind the pad row
+        return W(lx, PY - d)
+
+    def trk(pts, net, layer=pcbnew.F_Cu, w=0.15):
+        for a_, b_ in zip(pts, pts[1:]):
+            t = pcbnew.PCB_TRACK(board); t.SetStart(P(*a_)); t.SetEnd(P(*b_)); t.SetWidth(MM(w))
+            t.SetLayer(layer); t.SetNet(netinfo[net]); board.Add(t)
+
+    def via(pt, net):
+        v = pcbnew.PCB_VIA(board); v.SetPosition(P(*pt)); v.SetWidth(MM(0.6)); v.SetDrill(MM(0.3))
+        v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu); v.SetNet(netinfo[net]); board.Add(v)
+
+    net = {p.GetNumber(): p.GetNetname() for p in m.Pads()}
+    # GND pads at both ends of the row -> the nearest shell tab
+    trk([D(-3.25, 0), W(-4.32, -3.13)], "GND", w=0.35)
+    trk([D(3.25, 0), W(4.32, -3.13)], "GND", w=0.35)
+    # D- (B7, A7): a via behind each pad, joined on the bottom layer
+    dm = net["A7"]
+    trk([D(-0.75, 0), D(-0.85, 1.45)], dm); via(D(-0.85, 1.45), dm)
+    trk([D(0.25, 0), D(0.35, 1.45)], dm); via(D(0.35, 1.45), dm)
+    trk([D(-0.85, 1.45), D(0.35, 1.45)], dm, layer=pcbnew.B_Cu, w=0.2)
+    # D+ (A6, B6): on top, between the D- vias, joined behind them
+    dp = net["A6"]
+    trk([D(-0.25, 0), D(-0.25, 2.35), D(1.05, 2.35), D(1.05, 1.25), D(0.75, 0.95), D(0.75, 0)], dp)
+    # CC1 / CC2 stubs out of the pad row
+    trk([D(-1.25, 0), D(-1.25, 0.95), D(-1.6, 1.3), D(-1.6, 2.3)], net["A5"])
+    trk([D(1.75, 0), D(1.75, 2.3)], net["B5"])
+    # VBUS: both pad pairs down to vias, bridged on the bottom layer
+    vb = net["A4"]
+    trk([D(-2.45, 0), D(-2.45, 3.1)], vb, w=0.4); via(D(-2.45, 3.1), vb)
+    trk([D(2.45, 0), D(2.45, 3.1)], vb, w=0.4); via(D(2.45, 3.1), vb)
+    trk([D(-2.45, 3.1), D(2.45, 3.1)], vb, layer=pcbnew.B_Cu, w=0.4)
+
+
+j3_preroute()
+
+# ------------------------------------------------------------------ GND fan-out vias
+# Every GND pad gets a short stub to a via into the bottom pour, so the autorouter never has
+# to route GND (the pours on both sides do it).
+def fanout():
+    obst = []   # (x, y, radius) of pads and vias, board mm
+    for m in board.GetFootprints():
+        for pad in m.Pads():
+            bb = pad.GetBoundingBox()
+            obst.append(((pcbnew.ToMM(bb.GetX()) - OX, pcbnew.ToMM(bb.GetY()) - OY,
+                          pcbnew.ToMM(bb.GetRight()) - OX, pcbnew.ToMM(bb.GetBottom()) - OY),
+                         (m.GetReference(), pad.GetNumber(), pad.GetPosition().x, pad.GetPosition().y)))
+    for t in board.GetTracks():     # pre-routes (USB-C) as obstacles too
+        a0, b0 = t.GetStart(), t.GetEnd()
+        w = pcbnew.ToMM(t.GetWidth()) / 2 if t.GetClass() == "PCB_TRACK" else 0.3
+        xa, ya = pcbnew.ToMM(a0.x) - OX, pcbnew.ToMM(a0.y) - OY
+        xb, yb = pcbnew.ToMM(b0.x) - OX, pcbnew.ToMM(b0.y) - OY
+        for k in range(0, 11):
+            x_ = xa + (xb - xa) * k / 10; y_ = ya + (yb - ya) * k / 10
+            obst.append(((x_ - w, y_ - w, x_ + w, y_ + w), ("trk", k, x_, y_)))
+    vias = []
+    VR = 0.3 + 0.25    # via radius + clearance
+    n = 0
+    for m in board.GetFootprints():
+        for pad in m.Pads():
+            if pad.GetNetname() != "GND" or pad.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH):
+                continue
+            px, py = pad_xy(pad)
+            bb = pad.GetBoundingBox()
+            hw = pcbnew.ToMM(bb.GetWidth()) / 2; hh = pcbnew.ToMM(bb.GetHeight()) / 2
+            done = False
+            for d in (0.95, 1.3, 1.8):
+                for ang in range(0, 360, 30):
+                    a = math.radians(ang)
+                    vx = px + math.cos(a) * (hw + d * 0.5 + 0.3) if abs(math.cos(a)) > 0.01 else px
+                    vy = py + math.sin(a) * (hh + d * 0.5 + 0.3) if abs(math.sin(a)) > 0.01 else py
+                    ok = True
+                    # via body, and the stub (0.4 mm wide) sampled along its length
+                    samples = [(vx, vy, VR)] + [(px + (vx - px) * k / 6, py + (vy - py) * k / 6, 0.2 + 0.22)
+                                                for k in range(1, 6)]
+                    me = (m.GetReference(), pad.GetNumber(), pad.GetPosition().x, pad.GetPosition().y)
+                    for (a0, b0, c0, d0), q in obst:
+                        if q == me:
+                            continue
+                        for sx, sy, rad in samples:
+                            cx = min(max(sx, a0), c0); cy = min(max(sy, b0), d0)
+                            if math.hypot(sx - cx, sy - cy) < rad:
+                                ok = False; break
+                        if not ok:
+                            break
+                    if ok:
+                        ok = all(math.hypot(vx - x2, vy - y2) > 1.0 for x2, y2 in vias)
+                    if ok:
+                        ok = X_L + 0.8 < vx < X_R - 0.8 and Y_FRONT + 0.8 < vy
+                    if not ok:
+                        continue
+                    v = pcbnew.PCB_VIA(board); v.SetPosition(P(vx, vy)); v.SetWidth(MM(0.6)); v.SetDrill(MM(0.3))
+                    v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu); v.SetNet(netinfo["GND"]); board.Add(v)
+                    t = pcbnew.PCB_TRACK(board); t.SetStart(P(px, py)); t.SetEnd(P(vx, vy)); t.SetWidth(MM(0.4))
+                    t.SetLayer(pcbnew.F_Cu); t.SetNet(netinfo["GND"]); board.Add(t)
+                    vias.append((vx, vy)); n += 1; done = True
+                    break
+                if done:
+                    break
+            if not done:
+                print("no GND via for", m.GetReference(), pad.GetNumber())
+    print("GND fan-out vias:", n)
+
+
+fanout()
+
+# ------------------------------------------------------------------ edge keep-outs (the router ignores edge clearance)
+def keepout(x0, y0, x1, y1):
+    z = pcbnew.ZONE(board); z.SetIsRuleArea(True); z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True)
+    z.SetDoNotAllowCopperPour(False); z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
+    ls = pcbnew.LSET(); ls.AddLayer(pcbnew.F_Cu); ls.AddLayer(pcbnew.B_Cu)
+    z.SetLayerSet(ls)
+    ol = z.Outline(); ol.NewOutline()
+    for px, py in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+        ol.Append(MM(px + OX), MM(py + OY))
+    board.Add(z)
+
+
+K = 0.7
+segs = [(OUTLINE[i], OUTLINE[(i + 1) % len(OUTLINE)]) for i in range(len(OUTLINE))]
+segs += [(sl[i], sl[(i + 1) % 4]) for i in range(4)]
+for (xa, ya), (xb, yb) in segs:
+    keepout(min(xa, xb) - K, min(ya, yb) - K, max(xa, xb) + K, max(ya, yb) + K)
+
 # ------------------------------------------------------------------ rules, net classes, pours
 ds.m_CopperEdgeClearance = MM(0.3)
 ds.m_TrackMinWidth = MM(0.15)
@@ -263,7 +414,7 @@ ds.m_HoleClearance = MM(0.25)
 nset = ds.m_NetSettings
 default = nset.m_DefaultNetClass
 default.SetTrackWidth(MM(0.25)); default.SetClearance(MM(0.2)); default.SetViaDiameter(MM(0.6)); default.SetViaDrill(MM(0.3))
-pwr = pcbnew.NETCLASS("Power"); pwr.SetTrackWidth(MM(0.6)); pwr.SetClearance(MM(0.25))
+pwr = pcbnew.NETCLASS("Power"); pwr.SetTrackWidth(MM(0.4)); pwr.SetClearance(MM(0.2))
 pwr.SetViaDiameter(MM(0.8)); pwr.SetViaDrill(MM(0.4))
 nset.m_NetClasses["Power"] = pwr
 power_like = ["+5V", "+5V_HDR", "+3V3"] + [n for n in netinfo if n.startswith("Net-(D3") or n.startswith("Net-(D1") or n.startswith("Net-(F1")]
@@ -275,6 +426,7 @@ def pour(layer, net):
     z = pcbnew.ZONE(board); z.SetLayer(layer); z.SetNet(netinfo[net])
     z.SetMinThickness(MM(0.25)); z.SetLocalClearance(MM(0.3)); z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
     z.SetThermalReliefGap(MM(0.3)); z.SetThermalReliefSpokeWidth(MM(0.4))
+    z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
     ol = z.Outline(); ol.NewOutline()
     for (px, py) in OUTLINE:
         ol.Append(MM(px + OX), MM(py + OY))

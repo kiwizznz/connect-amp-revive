@@ -143,8 +143,8 @@ svg text{font-family:"Chakra Petch",sans-serif}
    <ol class="tl" id="tl"></ol>
   </div>
   <div class="shot">
-   <img src="img/placement.jpg" alt="Draft placement of the new carrier board: the ESP32 DevKit, DAC module, two buffers and passives inside the old board outline">
-   <p>The new carrier board, placed but not yet routed. It uses the same outline, holes and connector positions as a 3D-printed fit check that seated in the unit.</p>
+   <img src="img/placement.jpg" alt="The routed carrier board: ESP32-S3 module, DAC chip, two buffers and passives inside the old board outline">
+   <p>The new carrier board, routed on 2 layers with everything soldered on, ready for factory assembly. It uses the same outline, holes and connector positions as a 3D-printed fit check that seated in the unit.</p>
   </div>
  </div>
 </section>
@@ -152,7 +152,7 @@ svg text{font-family:"Chakra Petch",sans-serif}
 <section class="band" style="background:var(--panel)">
  <div class="wrap">
   <h2>The new board: two modules and a handful of parts</h2>
-  <div class="shot"><img src="img/block.jpg" alt="Block diagram: 5V input, ESP32-S3 DevKit, PCM5102A DAC, open-drain drivers, 74LVC244 buffers and the front-panel connector, wired to the existing amp, power supply and front panel"></div>
+  <div class="shot"><img src="img/block.jpg" alt="Block diagram: 5V input, ESP32-S3 module, PCM5102A DAC, open-drain drivers, 74LVC244 buffers and the front-panel connector, wired to the existing amp, power supply and front panel"></div>
   <div class="links">
    <a href="https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2Fkiwizznz%2Fconnect-amp-revive%2Ftree%2Fmain%2Fhardware%2Fcarrier%2Fkicad">Open the KiCad design in your browser</a>
    <a class="alt" href="https://github.com/kiwizznz/connect-amp-revive">Repository on GitHub</a>
@@ -259,7 +259,8 @@ const TL=[["4 Dec","Photos and chip hunt","Every chip on all three boards identi
 ["5 Dec","First measurements","Unpowered resistance readings on all 32 pins, and a complex 'explorer' board designed to map them in software."],
 ["6 Dec","A useful reality check","An electrical-engineer friend called the explorer board overkill and hard to read. Back to basics: trace the pins by hand, then build something simple.",1],
 ["7 Dec","Audio found","Datasheets read in full. Beep tests on the middle board proved pins 12 and 14 carry the audio, through two film caps."],
-["8 Dec","Outputs, inputs, and a surprise","The 74LVC06 traces found the control outputs (4, 5) and status inputs (1, 6). Five pins we'd labelled +14V turned out to be ground. The carrier schematic and KiCad project followed."]];
+["8 Dec","Outputs, inputs, and a surprise","The 74LVC06 traces found the control outputs (4, 5) and status inputs (1, 6). Five pins we'd labelled +14V turned out to be ground. The carrier schematic and KiCad project followed."],
+["8 Dec","All on one board","The ESP32 and DAC moved onto the board itself, so JLCPCB can build it complete. Routed on 2 layers and design-rule clean."]];
 $("tl").innerHTML=TL.map(([d,t,p,f])=>`<li class="${f?"flip":""}"><time>${d}</time><span class="rail"></span><div><h3>${t}</h3><p>${p}</p></div></li>`).join("");
 legend();card();
 }

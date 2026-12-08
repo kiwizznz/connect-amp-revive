@@ -6,8 +6,9 @@ import os
 import sys
 
 from svgsch import Sheet, NOTE
-from design import (J1, PULLUP_3V3, OUTPUTS, INPUTS, PANEL, DEVKIT_J1, DEVKIT_J3,
+from design import (J1, PULLUP_3V3, OUTPUTS, INPUTS, PANEL,
                     LVC244, gpio_nets, check)
+DEVKIT_J1 = DEVKIT_J3 = []   # the old per-sheet drawings below are no longer written (see main)
 
 check()
 NETS = gpio_nets()
@@ -387,7 +388,7 @@ def sheet_panel():
 def block_diagram():
     s = Sheet(w=1700, h=1000, title="Block diagram", sheet="0 / 5")
     s.text(40, 50, "Carrier rev A: block diagram", 24, weight="bold")
-    s.text(40, 78, "Two ready-made modules plus a few common parts on a plain 2-layer board. Arrows show signal direction.", 14, color="#555")
+    s.text(40, 78, "ESP32 module, DAC chip and common parts, all soldered on a 2-layer board. Arrows show signal direction.", 14, color="#555")
 
     def blk(x, y, w, h, title, rows, fill):
         s.box(x, y, w, h, fill=fill, sw=2, rx=8)
@@ -428,15 +429,15 @@ def block_diagram():
     s.box(420, 110, 1250, 750, color="#0b5394", sw=2, rx=10)
     s.text(1045, 140, "New carrier board (this design)", 15, "middle", "bold", color="#0b5394")
 
-    blk(460, 170, 270, 130, "5V input", ["PTC fuse F1", "TVS D2", "Schottky D1 (no back-feed)",
-                                          "100uF + 100nF"], "#fdecea")
-    blk(830, 330, 330, 300, "U1  ESP32-S3 DevKitC-1U", [
-        "Wi-Fi 2.4 GHz, u.FL antenna", "On-board 3.3V LDO (from 5V)",
-        "USB-C for flashing + console", "", "I2S out: 3 GPIO", "Control out: 4 GPIO",
-        "Status in: 12 GPIO", "Front panel: 10 GPIO", "Spare: GPIO46"], "#e8f0fe")
-    blk(1300, 170, 330, 140, "U2  PCM5102A DAC module", [
-        "I2S in, line out 2.1 Vrms", "Volume capped at -6 dB", "1k series out (+ spare pads",
-        "  for a fixed -6 dB pad)"], "#e6f4ea")
+    blk(460, 170, 270, 130, "5V input + 3.3V", ["PTC fuse F1, TVS D2", "Schottky D1 / D3: amp 5V or USB",
+                                          "AP2112K-3.3 regulator U5", "22uF + 10uF + 100nF"], "#fdecea")
+    blk(830, 330, 330, 300, "U1  ESP32-S3-WROOM-1U", [
+        "Wi-Fi 2.4 GHz, u.FL antenna", "Runs from U5's 3.3V",
+        "USB-C J3 for flashing + console", "BOOT / RESET buttons", "I2S out: 3 GPIO", "Control out: 4 GPIO",
+        "Status in: 12 GPIO", "Front panel: 10 GPIO", "DAC mute: GPIO46"], "#e8f0fe")
+    blk(1300, 170, 330, 140, "U2  PCM5102A DAC chip", [
+        "I2S in, line out 2.1 Vrms", "TI reference circuit", "Volume capped at -6 dB",
+        "470R + 2.2nF out (+ -6 dB pad)"], "#e6f4ea")
     blk(460, 360, 270, 130, "Q1-Q4  open-drain drivers", [
         "2N7002 + 100R + 100k", "Off at boot and reset", "Same as old 74LVC06 outputs",
         "No 5V reaches the ESP32"], "#fff4e5")
@@ -447,8 +448,8 @@ def block_diagram():
 
     # arrows: amp -> carrier
     arrow(335, 230, 460, 230, "5V", "#c00000")
-    arrow(730, 230, 830, 380, "+5V", "#c00000", lx=800, ly=290)
-    arrow(730, 200, 1300, 200, "+5V", "#c00000")
+    arrow(730, 230, 830, 380, "+3.3V", "#c00000", lx=800, ly=290)
+    arrow(730, 200, 1300, 200, "+3.3V", "#c00000")
     arrow(1160, 400, 1300, 290, "", "#0b5394")
     s.text(1240, 370, "I2S (3 wires)", 12, color="#0b5394")
     # audio back to amp: route along top
@@ -475,8 +476,8 @@ def block_diagram():
 
     s.note(860, 680, [
         "Mechanics: same outline, mounting holes and tab cutout as rev 1.",
-        "J1 socket on the bottom (as on the old board); modules on top,",
-        "on headers, so either can be swapped. 2 layers, ground pour both sides.",
+        "All parts on one side (faces down in the unit, like the old board).",
+        "Every part from JLCPCB's catalogue: factory-assembled. 2 layers.",
         "Startup: outputs off (muted) -> 36V on -> wait >= 200 ms -> unmute.",
     ], w=760)
     return s
@@ -484,9 +485,9 @@ def block_diagram():
 
 def main(out):
     os.makedirs(out, exist_ok=True)
-    pages = [("0-block-diagram", block_diagram()), ("1-interconnect-power", sheet_power()),
-             ("2-esp32-dac", sheet_mcu()), ("3-control-outputs", sheet_outputs()),
-             ("4-status-inputs", sheet_inputs()), ("5-front-panel", sheet_panel())]
+    # sheets 1-5 were the hand-drawn overview of the plug-in-module draft; the KiCad schematic
+    # (carrier-revA-kicad-schematic.pdf) replaces them, so only the block diagram is written now
+    pages = [("0-block-diagram", block_diagram())]
     for name, sh in pages:
         with open(os.path.join(out, name + ".svg"), "w") as f:
             f.write(sh.svg())

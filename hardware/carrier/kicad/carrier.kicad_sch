@@ -1,7 +1,7 @@
 (kicad_sch
   (version 20230121)
   (generator eeschema)
-  (uuid "3d4d3aa5-e5c5-4d38-8ebc-264d2e83e6b6")
+  (uuid "69c325e4-726c-4cd8-846d-c257841dfb63")
   (paper "A3")
   (title_block
     (title "ESP32 carrier board, rev A (draft)")
@@ -19,7 +19,7 @@
       (type solid))
     (fill
       (color 0 0 0 0))
-    (uuid "c5ae05a1-0d6a-4d00-a96e-4543dad7c410")
+    (uuid "a481509f-b0a7-48f0-99dd-13d711f74bbd")
     (property
       "Sheetname"
       "Interconnect J1 and 5V input"
@@ -40,7 +40,7 @@
       (project
         "carrier"
         (path
-          "/3d4d3aa5-e5c5-4d38-8ebc-264d2e83e6b6"
+          "/69c325e4-726c-4cd8-846d-c257841dfb63"
           (page "2")))))
   (sheet
     (at 30.48 73.66)
@@ -51,7 +51,7 @@
       (type solid))
     (fill
       (color 0 0 0 0))
-    (uuid "15292290-c81a-461e-befa-4ed7ecf8974c")
+    (uuid "481ff36a-2204-44f6-a95f-e5fa3236b292")
     (property
       "Sheetname"
       "ESP32-S3 module, USB and buttons"
@@ -72,7 +72,7 @@
       (project
         "carrier"
         (path
-          "/3d4d3aa5-e5c5-4d38-8ebc-264d2e83e6b6"
+          "/69c325e4-726c-4cd8-846d-c257841dfb63"
           (page "3")))))
   (sheet
     (at 30.48 96.52)
@@ -83,7 +83,7 @@
       (type solid))
     (fill
       (color 0 0 0 0))
-    (uuid "b7267179-3fa6-4e04-8614-1e3b21bdf7ea")
+    (uuid "9f287bec-7bae-414a-92cb-baf4d6cc33fe")
     (property
       "Sheetname"
       "Audio DAC"
@@ -104,7 +104,7 @@
       (project
         "carrier"
         (path
-          "/3d4d3aa5-e5c5-4d38-8ebc-264d2e83e6b6"
+          "/69c325e4-726c-4cd8-846d-c257841dfb63"
           (page "4")))))
   (sheet
     (at 30.48 119.38)
@@ -115,7 +115,7 @@
       (type solid))
     (fill
       (color 0 0 0 0))
-    (uuid "f090591d-b55a-4ec4-ab5d-9cb1f25af114")
+    (uuid "49cbacc4-83a8-4677-a3ec-8047c362c7cb")
     (property
       "Sheetname"
       "Control outputs"
@@ -136,7 +136,7 @@
       (project
         "carrier"
         (path
-          "/3d4d3aa5-e5c5-4d38-8ebc-264d2e83e6b6"
+          "/69c325e4-726c-4cd8-846d-c257841dfb63"
           (page "5")))))
   (sheet
     (at 30.48 142.24)
@@ -147,7 +147,7 @@
       (type solid))
     (fill
       (color 0 0 0 0))
-    (uuid "0433df44-a89f-46c8-a3b1-b66980a2ebf1")
+    (uuid "4eba7585-9a89-4c1b-b635-cffc196ecf2c")
     (property
       "Sheetname"
       "Status inputs"
@@ -168,7 +168,7 @@
       (project
         "carrier"
         (path
-          "/3d4d3aa5-e5c5-4d38-8ebc-264d2e83e6b6"
+          "/69c325e4-726c-4cd8-846d-c257841dfb63"
           (page "6")))))
   (sheet
     (at 30.48 165.1)
@@ -179,7 +179,7 @@
       (type solid))
     (fill
       (color 0 0 0 0))
-    (uuid "2f466766-1f12-442b-b82f-2ed7851c1526")
+    (uuid "9a0e0706-6f5e-40a0-bc1a-8e83e015cb0a")
     (property
       "Sheetname"
       "Front panel"
@@ -200,7 +200,7 @@
       (project
         "carrier"
         (path
-          "/3d4d3aa5-e5c5-4d38-8ebc-264d2e83e6b6"
+          "/69c325e4-726c-4cd8-846d-c257841dfb63"
           (page "7")))))
   (text
     "ESP32 carrier board, rev A (draft for review)"
@@ -210,7 +210,7 @@
         (size 3 3)
         bold)
       (justify left top))
-    (uuid "0c70f2ee-bbce-4f0a-953b-d3f1fc20a53a"))
+    (uuid "7c8e0702-f2bc-41e7-9abc-9dc10d117750"))
   (text
     "Replaces the CPU board of a Sonos ZP120 / Connect:Amp. Keeps the unit's amplifier,\npower supply and front panel. Not affiliated with Sonos, Inc."
     (at 130 57.6 0)
@@ -218,7 +218,7 @@
       (font
         (size 1.8 1.8))
       (justify left top))
-    (uuid "153fbcd9-6337-43fd-a495-92fc96403fcd"))
+    (uuid "3da82daf-8ab2-4203-b615-252b80e1bb8e"))
   (text
     "Parts: ESP32-S3-WROOM-1U-N8R2 module (U1), PCM5102A DAC (U2), 2x SN74LVC244A (U3, U4),\nAP2112K-3.3 LDO (U5), USB-C (J3) with USBLC6 ESD (U6), 4x 2N7002 (Q1-Q4), passives.\nEverything is SMD from the JLCPCB/LCSC catalogue (LCSC field on each part), so the\nwhole board can be factory-assembled."
     (at 130 65.36 0)
@@ -226,7 +226,7 @@
       (font
         (size 1.8 1.8))
       (justify left top))
-    (uuid "de7a324c-ae3b-4bae-9e0f-ef891ea4ff05"))
+    (uuid "7cd55df1-9750-4d6b-a49b-b158c3334834"))
   (text
     "Nets that cross sheets use global labels. J1 pin numbers follow docs/pin-map.md.\nJ1 and J2 symbols are project-local (carrier.kicad_sym); all footprints are stock KiCad 7."
     (at 130 78.88 0)
@@ -234,7 +234,7 @@
       (font
         (size 1.8 1.8))
       (justify left top))
-    (uuid "4f34498e-1bfc-41ed-8d40-2a3777e772fa"))
+    (uuid "13549ee9-e2b3-46cd-962e-c5f73f47a218"))
   (sheet_instances
     (path
       "/"
