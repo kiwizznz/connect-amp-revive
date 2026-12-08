@@ -1,53 +1,87 @@
 # connect-amp-revive
 
-A replacement "brain" board for the 2012-era Sonos **ZP120 / Connect:Amp**. It swaps out the original CPU board and keeps the unit's own amplifier, power supply and front buttons.
+A replacement "brain" for the 2012-era Sonos **ZP120 / Connect:Amp**. The aim is to swap out the original CPU board for a simple ESP32-based board, and to keep the unit's own amplifier, power supply and front buttons. The result should be a working networked amp again, without Sonos's servers.
 
 > **Not affiliated with, endorsed by or connected to Sonos, Inc.** "Sonos", "ZP120" and "Connect:Amp" are trademarks of Sonos, Inc., used here only to say which hardware this fits. This repository contains no Sonos firmware, software or documents.
 
-## Status
+![Carrier board block diagram](hardware/carrier/block-diagram.png)
 
-**Rev 1, the "explorer" board, is on hold and won't be made.** It was more complex than the job needs. The current design is the simpler **carrier board, rev A** (draft): an ESP32-S3 DevKit and a PCM5102A DAC module on a 2-layer board. See [`hardware/carrier/`](hardware/carrier/README.md).
+## Where it's up to (8 Dec 2026)
 
-Rev 1 (kept for reference) was the "explorer" design:
+| Stage | State |
+|---|---|
+| Identify the boards and chips | ✅ Done ([hardware overview](#the-hardware)) |
+| Map the 32-pin header between the CPU board and the amp | 🟡 Mostly done. Power, ground, audio and the 4 control outputs are known; 7 pins are still unknown ([pin map](docs/pin-map.md)) |
+| Read the amp-side datasheets and set design rules | ✅ Done ([datasheet notes](docs/datasheet-notes.md)) |
+| Rev 1 "explorer" board | ⏸ On hold, won't be made: too complex ([why](hardware/rev1/README.md)) |
+| **Carrier board rev A**: block diagram and schematic | 🟡 Draft, out for review ([carrier](hardware/carrier/README.md)) |
+| Carrier PCB layout | ⬜ Not started. Waiting on schematic review and one height measurement |
+| Firmware | ⬜ Not started |
+| Final board (dual-band Wi-Fi, Ethernet, RCA line-in at the original jacks) | ⬜ Later |
 
-The 32-pin board-to-board header between the CPU board and the amplifier is undocumented. Rev 1 maps it in software. Each unknown pin gets a pull-low driver, a pull-high driver, and a voltage readback through analog multiplexers into the ESP32's ADC. Fifteen candidate audio pins can also be fed a test tone from the on-board DAC through audio multiplexers. Every switch is off at power-up.
+### The current plan
 
-Rev 2, the final board, will add Ethernet and RCA line-in at the original jack positions.
+Build a **carrier board** from proven modules:
+- an ESP32-S3 DevKitC-1U;
+- a PCM5102A DAC breakout;
+- a pair of 74LVC244 buffers to read the amp's 5V status lines;
+- four MOSFETs to drive its open-drain control lines.
 
-## Rev 1 at a glance
+It plugs in where the old CPU board was, on the same 32-pin header and front-panel ribbon. Unknown pins are only ever read, never driven, so the first powered test can identify them safely in software.
 
-- **MCU:** ESP32-S3-WROOM-1U (external antenna). It is powered from the header's 5V, or from USB-C for bench work.
-- **I/O:** three MCP23017 I/O expanders drive the per-pin switches.
-- **Audio:** a PCM5102A I2S DAC feeds two CD74HC4067 audio multiplexers.
-- **Readback:** two CD74HC4067 multiplexers, behind 1M series resistors, read every header pin from 0 to 36V.
-- **Power:** a TLV62569 3.3V buck. The 5V input has a polyfuse and TVS diode.
-- **Connectors:**
-  - a 2x16 2.0 mm SMD socket in place of the original J15503;
-  - a PicoBlade 10-pin socket for the front-panel ribbon, in place of J15007.
-- **PCB:** 6 layers. Tracks and clearances are 0.15/0.14 mm, vias are 0.45/0.3 mm, and there is one via-in-pad (epoxy-filled).
+## Where help is wanted
 
-## Layout
+If you can help with any of these, please open an issue.
+
+1. **Review the carrier schematic.** It's [one PDF](hardware/carrier/carrier-revA-schematic.pdf): a block diagram and five sheets. The design questions are listed in [its README](hardware/carrier/README.md#open-questions-before-layout).
+2. **Do you know the ZP120 / ZP100 / Connect:Amp internals?** No public schematic or interconnect pinout seems to exist. Notes, photos or measurements from another unit would settle the unknown pins (2, 11, 13, 17, 18, 21, 22), and also which of 4/5 is mute and which of 29/31 is the 36V enable.
+3. **Measurements on a working unit.** DC voltages on the 32-pin header, idle and while playing, would answer most open questions in one go.
+4. **The front-panel ribbon pinout** (10-pin J15007: three buttons and a status LED).
+5. **KiCad layout.** The carrier is a simple 2-layer board, but the outline is tight.
+6. **Firmware.** ESP32-S3 with I2S out. The receiver stack (AirPlay, Squeezelite, Snapcast, Spotify Connect, …) is undecided, and opinions are welcome.
+
+## The hardware
+
+The unit has three boards:
+
+- **CPU board** (DA0AG5CB8D0, being replaced). It carries:
+  - an MPC8247 CPU, RAM and flash;
+  - an AK4626A codec with NE5532 buffers;
+  - Ethernet PHYs and a mini-PCI Wi-Fi card.
+  
+  It talks to the rest of the unit through a 2x16 2.0 mm socket (J15503) and a 10-pin 1.25 mm front-panel ribbon (J15007).
+- **Middle board** (DAAG5TH11D0, kept). It carries the 36V resonant supply controller (MC34067, LM339 ×2, LM324) and the interconnect. Its 32-pin header takes the CPU board, and its 36-pin header plugs into the amp board.
+- **Amp board** (DA0AG5TH2D0, kept). It carries:
+  - a Tripath TC2001 class-T controller with analog, single-ended inputs;
+  - an ST STA508 output stage;
+  - the standby supply;
+  - the speaker terminals.
+  
+  Its test pads are labelled 36V, +14VA, 5V, 3.3V, 5V_SW and CPU_GND.
+
+**Mechanics** (measured with calipers):
+- The old CPU board is 130 mm long and 1.4 mm thick, and mounts component-side down.
+- Mounting-hole centres: H1–H2 126 mm, H2–H3 71.5 mm, H3–H1 114.6 mm.
+- J15503 is 32 mm long and 4.2 mm tall.
+
+The board outline, holes and tab cutout are in the rev 1 design and are reused for the carrier.
+
+## Repository layout
 
 ```
-hardware/rev1/
-  kicad/        KiCad 7 schematic, PCB and netlist
-  fab/          JLCPCB gerbers zip, BOM, CPL (rotations already corrected for JLC), DRC report
-  generator/    Python scripts that generate the schematic, PCB placement, routing clean-up and fab files
-  sim/          ngspice simulations and RESULTS.md
-  fitcheck/     3D-printable fit-check model (STL/3MF), with real-position part blocks and socket pin holes
-  review/       per-layer PNGs for reviewing the layout
-  sonos-brain-rev1-schematic.pdf
-docs/           header pin measurements and notes
-firmware/       explorer firmware (to come)
+docs/
+  pin-map.md            what each of the 32 header pins does, with confidence and evidence
+  probe-log.md          the meter readings behind it
+  datasheet-notes.md    amp-side chips, datasheet links, design rules
+  images/               annotated photos of each connector, with pin numbers
+hardware/
+  carrier/              current design: block diagram, schematic PDF/SVG, BOM, notes
+  rev1/                 on-hold explorer board (KiCad, fab files, sims, fit-check model)
+firmware/               (to come)
 ```
-
-The generator scripts were written for a scratch build environment, so some hard-coded paths such as `/tmp/hw/...` need adjusting. Routing was done with Freerouting 1.9, then finished and checked with `fixroute.py` and KiCad's DRC.
-
-## Recovering a board
-
-The ESP32-S3 boot ROM can't be overwritten. To recover, hold **BOOT**, tap **RESET**, then release BOOT. The board can then be re-flashed over USB-C with esptool. Don't burn eFuses (secure boot, USB disable).
 
 ## Licences
 
 - Hardware (everything under `hardware/`) is under the **CERN-OHL-S-2.0** licence. See `LICENSE-HARDWARE`.
 - Software and firmware (scripts, `firmware/`) are under the **MIT** licence. See `LICENSE-SOFTWARE`.
+- Photos and docs under `docs/` follow the hardware licence.

@@ -1,8 +1,22 @@
-# Explorer firmware (to come)
+# Firmware (to come)
 
-ESP32-S3 firmware that drives the rev 1 explorer board to map the header.
+ESP32-S3 firmware for the [carrier board](../hardware/carrier/README.md).
 
-Safety rules from the simulations (see `hardware/rev1/sim/RESULTS.md`):
-- **Pull-low:** read a pin before pulling it low, then keep reading it while pulling. If it stays above about 1V, release it within 50 ms, because the 100R 0603 resistor overheats against a stiff supply rail.
-- **Audio level:** cap the DAC's digital level at -12 dB. The 3.3V audio multiplexers clip above that.
-- **Power-up:** release `EXP_RESET_N` only after the expanders have been configured. Every switch is off at power-up.
+## First job: a bring-up and mapping tool
+
+Run it with the speakers disconnected. It will:
+1. read every status pin with all outputs off;
+2. pull each control pin low in turn, one at a time, and log what changes;
+3. walk the ten front-panel lines to find the buttons, the LED and ground.
+
+## Then: the audio receiver
+
+This is I2S into the PCM5102A, with the receiver stack still to be chosen. The amp's power-up and power-down sequence, mute handling and volume cap are in [docs/datasheet-notes.md](../docs/datasheet-notes.md#design-rules-for-any-replacement-board).
+
+## Recovery
+
+The ESP32-S3 boot ROM can't be overwritten. To recover a board:
+1. Hold **BOOT**, tap **RESET**, then release BOOT.
+2. Re-flash over USB with esptool.
+
+Never burn eFuses (secure boot, USB disable).
