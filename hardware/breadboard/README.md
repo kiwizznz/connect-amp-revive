@@ -24,7 +24,7 @@ It needs no chips: just 4 small transistors, 22 resistors and a pack of special 
 | 4 | **BC547** NPN transistor (BC548 or BC337 also fine) | Legs, flat face toward you, legs down: **C, B, E**. A 2N3904 also works but its legs run E, B, C | Jaycar, Altronics |
 | 4 | 4.7 kΩ resistor | Transistor base | |
 | 4 | 10 kΩ resistor | Base to ground: keeps the transistor off while the ESP32 boots | |
-| 12 | **22 kΩ** resistor | In series with each input. Protects the ESP32 even if a pin sits at 14V | |
+| 12 | **22 kΩ** resistor (20 kΩ is just as good) | In series with each input. Protects the ESP32 even if a pin sits at 14V | Core's 600-resistor pack (CE05092, A$2.95) has 1k, 4.7k, 10k and 20k |
 | 2 | 1 kΩ resistor | Audio, later | |
 | 1 | PCM5102A I2S DAC module (the common purple board with a 3.5 mm jack) | **Later and optional**, only for the sound test. Not needed for mapping | AliExpress or eBay, about A$5 to 8 |
 | — | Breadboard (830 holes) and male-male jumper wires | You probably have these | |
