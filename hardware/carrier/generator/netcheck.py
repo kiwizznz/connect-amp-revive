@@ -6,7 +6,8 @@
 import sys
 from collections import defaultdict
 from sexp import parse, find, find1
-from design import J1, OUTPUTS, INPUTS, PANEL, DEVKIT_J1, DEVKIT_J3, LVC244, PULLUP_3V3, gpio_nets
+from design import J1, OUTPUTS, INPUTS, PANEL, LVC244, PULLUP_3V3, DAC_XSMT, RESERVED, gpio_nets
+from sexp import resolved, pins as sympins
 
 x = parse(open(sys.argv[1]).read())[0]
 pin = {}
@@ -49,23 +50,39 @@ for p, (kind, _) in J1.items():
 same(("F1", 1), ("J1", 7))
 same(("F1", 2), ("D2", 1), ("D1", 2))
 expect("D1", 1, "+5V"); expect("C1", 1, "+5V"); expect("C2", 1, "+5V"); expect("D2", 2, "GND")
-# U1
+expect("U5", 1, "+5V"); expect("U5", 3, "+5V"); expect("U5", 2, "GND"); expect("U5", 5, "+3V3")
+expect("C5", 1, "+5V"); expect("C6", 1, "+3V3")
+# U1 module: every pin by name
 nets = gpio_nets()
-for i, n in enumerate(DEVKIT_J1 + DEVKIT_J3):
-    num = i + 1
-    want = {"3V3": "+3V3", "5V": "+5V", "GND": "GND"}.get(n)
-    if n.startswith("GPIO"):
-        want = nets.get(int(n[4:]))
+special = {"EN": "ESP_EN", "IO0": "ESP_BOOT", "IO19": "USB_DN", "IO20": "USB_DP", f"IO{DAC_XSMT}": "DAC_XSMT",
+           "TXD0": "UART_TX", "RXD0": "UART_RX", "GND": "GND", "3V3": "+3V3"}
+for p in sympins(resolved("RF_Module", "ESP32-S3-WROOM-1")):
+    nm = p["name"]
+    want = special.get(nm) or (nets.get(int(nm[2:])) if nm.startswith("IO") else None)
     if want:
-        expect("U1", num, want)
-    else:
-        if not net("U1", num).startswith("unconnected"):
-            errors.append(f"U1.{num} ({n}) should be unconnected")
+        expect("U1", p["num"], want)
+    elif not net("U1", p["num"]).startswith("unconnected"):
+        errors.append(f"U1.{p['num']} ({nm}) should be unconnected")
+expect("R54", 1, "+3V3"); expect("R54", 2, "ESP_EN"); expect("C18", 1, "ESP_EN"); expect("SW2", 2, "ESP_EN"); expect("SW2", 1, "GND")
+expect("R55", 1, "+3V3"); expect("R55", 2, "ESP_BOOT"); expect("SW1", 2, "ESP_BOOT"); expect("SW1", 1, "GND")
+expect("J4", 1, "UART_TX"); expect("J4", 2, "UART_RX"); expect("J4", 3, "GND"); expect("J4", 4, "+3V3")
+# USB
+same(("J3", "A4"), ("D3", 2), ("U6", 5)); expect("D3", 1, "+5V")
+same(("J3", "A6"), ("J3", "B6"), ("U6", 3)); same(("J3", "A7"), ("J3", "B7"), ("U6", 1))
+expect("U6", 4, "USB_DP"); expect("U6", 6, "USB_DN"); expect("U6", 2, "GND"); expect("J3", "A1", "GND")
+same(("J3", "A5"), ("R56", 1)); same(("J3", "B5"), ("R57", 1)); expect("R56", 2, "GND"); expect("R57", 2, "GND")
 # DAC
-for num, w in ((1, "+5V"), (2, "GND"), (3, "I2S_LRCK"), (4, "I2S_DIN"), (5, "I2S_BCK"), (6, "GND"), (8, "GND")):
+for num, w in ((1, "+3V3"), (8, "+3V3"), (20, "+3V3"), (3, "GND"), (9, "GND"), (19, "GND"), (10, "GND"), (11, "GND"),
+               (12, "GND"), (16, "GND"), (13, "I2S_BCK"), (14, "I2S_DIN"), (15, "I2S_LRCK"), (17, "DAC_XSMT")):
     expect("U2", num, w)
-same(("U2", 7), ("R1", 1)); same(("R1", 2), ("R3", 1)); expect("R1", 2, "AUDIO_A"); expect("R3", 2, "GND")
-same(("U2", 9), ("R2", 1)); expect("R2", 2, "AUDIO_B"); expect("R4", 1, "AUDIO_B"); expect("R4", 2, "GND")
+expect("R58", 1, "DAC_XSMT"); expect("R58", 2, "GND")
+same(("U2", 2), ("C13", 1)); same(("U2", 4), ("C13", 2)); same(("U2", 5), ("C14", 1)); same(("U2", 18), ("C15", 1))
+for c in ("C9", "C10", "C11", "C12"):
+    expect(c, 1, "+3V3"); expect(c, 2, "GND")
+same(("U2", 6), ("R1", 1))
+same(("R1", 2), ("C16", 1)); expect("R3", 1, "AUDIO_A"); expect("R3", 2, "GND"); expect("C16", 2, "GND")
+same(("U2", 7), ("R2", 1)); same(("R2", 2), ("C17", 1)); expect("R4", 1, "AUDIO_B"); expect("R4", 2, "GND"); expect("C17", 2, "GND")
+expect("R1", 2, "AUDIO_A"); expect("R2", 2, "AUDIO_B")
 # outputs
 for pinno, gp, q, rg, rpd, rpu in OUTPUTS:
     expect(rg, 1, f"CTL_P{pinno}")
@@ -87,6 +104,12 @@ for i, p in enumerate(PULLUP_3V3):
 for p, gp in PANEL.items():
     r = f"R{43 + p}"
     same(("J2", p), (r, 1)); expect(r, 2, f"FP{p}")
+# every part carries an LCSC number (except DNP and the board-only J4)
+for comp in find(find1(x, "components"), "comp"):
+    ref = find1(comp, "ref")[1]
+    flds = {find1(f, "name")[1] if False else f[1][1]: f[2] if len(f) > 2 else "" for f in find(find1(comp, "fields") or [], "field")} if find1(comp, "fields") else {}
+    if "LCSC" not in str(comp) and ref not in ("J4",):
+        errors.append(f"{ref} has no LCSC field")
 # every named net has at least two members
 for n, m in members.items():
     if len(m) < 2 and not n.startswith("unconnected"):

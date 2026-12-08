@@ -1,24 +1,27 @@
-Ref,Qty,Value,Part / example,Package,Notes
-U1,1,ESP32-S3-DevKitC-1U-N8R2,Espressif ESP32-S3-DevKitC-1U-N8R2,module,"N8 or N8R2 only (octal PSRAM boards use GPIO35-37); -1U = u.FL antenna; plug into 2x 1x22 female headers"
-U2,1,PCM5102A DAC module,"GY-PCM5102 style breakout (I2S, 3.5 mm jack, L/G/R pads)",module,"jumpers FLT=L DEMP=L XSMT=H FMT=L; on 1x6 female header"
-U3-U4,2,SN74LVC244A,TI SN74LVC244ADWR,SOIC-20,"VCC 3.3V, 5V-tolerant inputs"
-Q1-Q4,4,2N7002,2N7002 (60 V N-MOSFET),SOT-23,open-drain control outputs
-J1,1,2x16 2.0 mm female socket,"2.0 mm pitch dual-row SMD female header, 4.2 mm tall",SMD,"bottom side, mates with the middle-board 32-pin header (same as old J15503)"
-J2,1,PicoBlade 10-pin,Molex 53261-1071,1.25 mm R/A SMD,front-panel ribbon (same as old J15007)
-J3-J4,2,1x22 female header 2.54 mm,generic,THT,socket for U1
-J5,1,1x6 female header 2.54 mm,generic,THT,socket for U2 control header
-J6,1,1x3 female header 2.54 mm,generic,THT,socket for U2 line-out pads (L / GND / R); wire from the jack pads if the module has none
-F1,1,PTC 1.1 A hold,Littelfuse 1812L110/16DR,1812,5V input
-D1,1,SS34,3 A 40 V Schottky,SMA,blocks USB back-feed into the amp's 5V
-D2,1,SMAJ5.0A,5 V unidirectional TVS,SMA,
-C1,1,100uF 10V,electrolytic or polymer,6.3x5.4 mm,
-C2-C4,3,100nF,X7R 16V,0603,C3/C4 at U3/U4 pin 20
-R1-R2,2,1k,1%,0603,DAC series output
-R3-R4,2,1k,1%,0603,DNP: fit both for a fixed -6 dB pad
-R5-R8,4,100R,1%,0603,gate series
-R9-R12,4,100k,1%,0603,gate pull-down (outputs off at boot)
-R13-R16,4,10k,1%,0603,DNP: optional pull-ups on control outputs
-R17-R28,12,1k,1%,0603,status input series
-R29-R40,12,100k,1%,0603,status input pull-down
-R41-R43,3,10k,1%,0603,pull-ups on PSU status lines 3/30/32
-R44-R53,10,330R,1%,0603,front-panel lines
+Comment,Designator,Footprint,LCSC Part #
+22uF 10V,C1,C_0805_2012Metric,C45783
+100nF,"C2,C3,C4,C8,C9,C10,C11",C_0603_1608Metric,C14663
+10uF,"C5,C6,C7,C12",C_0805_2012Metric,C15850
+2.2uF,"C13,C14",C_0603_1608Metric,C23630
+1uF,"C15,C18",C_0603_1608Metric,C15849
+2.2nF,"C16,C17",C_0603_1608Metric,C1604
+SS14,"D1,D3",D_SMA,C2480
+SMAJ5.0A (TVS),D2,D_SMA,C113952
+PTC 1.1A hold,F1,Fuse_1206_3216Metric,C20801
+2x16 2.0mm socket,J1,PinSocket_2x16_P2.00mm_Vertical_SMD,C3975180
+PicoBlade 10-pin,J2,Molex_PicoBlade_53261-1071_1x10-1MP_P1.25mm_Horizontal,C564042
+USB-C,J3,USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948
+2N7002,"Q1,Q2,Q3,Q4",SOT-23,C8545
+470R,"R1,R2",R_0603_1608Metric,C23179
+100R,"R5,R6,R7,R8",R_0603_1608Metric,C22775
+100k,"R9,R10,R11,R12,R29,R30,R31,R32,R33,R34,R35,R36,R37,R38,R39,R40,R58",R_0603_1608Metric,C25803
+1k,"R17,R18,R19,R20,R21,R22,R23,R24,R25,R26,R27,R28",R_0603_1608Metric,C21190
+10k,"R41,R42,R43,R54,R55",R_0603_1608Metric,C25804
+330R,"R44,R45,R46,R47,R48,R49,R50,R51,R52,R53",R_0603_1608Metric,C23138
+5.1k,"R56,R57",R_0603_1608Metric,C23186
+BOOT / RESET,"SW1,SW2",SW_Push_1P1T_XKB_TS-1187A,C318884
+ESP32-S3-WROOM-1U-N8R2,U1,ESP32-S3-WROOM-1U,C3013944
+PCM5102APWR,U2,TSSOP-20_4.4x6.5mm_P0.65mm,C107671
+SN74LVC244A,"U3,U4",TSSOP-20_4.4x6.5mm_P0.65mm,C7668
+AP2112K-3.3,U5,SOT-23-5,C51118
+USBLC6-2SC6,U6,SOT-23-6,C7519

@@ -1,3 +1,0 @@
-(fp_lib_table
-  (lib (name "carrier")(type "KiCad")(uri "${KIPRJMOD}/carrier.pretty")(options "")(descr "Carrier board parts"))
-)

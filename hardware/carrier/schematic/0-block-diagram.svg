@@ -1,6 +1,6 @@
 <svg xmlns='http://www.w3.org/2000/svg' width='1700' height='1000' viewBox='0 0 1700 1000'><rect width='100%' height='100%' fill='white'/>
 <text x='40' y='50' font-family='DejaVu Sans, Arial, sans-serif' font-size='24' text-anchor='start' font-weight='bold' fill='#1a1a1a'>Carrier rev A: block diagram</text>
-<text x='40' y='78' font-family='DejaVu Sans, Arial, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#555'>Two ready-made modules plus a few common parts on a plain 2-layer board. Arrows show signal direction.</text>
+<text x='40' y='78' font-family='DejaVu Sans, Arial, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#555'>ESP32 module, DAC chip and common parts, all soldered on a 2-layer board. Arrows show signal direction.</text>
 <rect x='30' y='110' width='330' height='750' rx='10' fill='none' stroke='#666' stroke-width='1.5' stroke-dasharray='8,6'/>
 <text x='195' y='140' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='middle' font-weight='bold' fill='#555'>Existing Sonos hardware (kept)</text>
 <rect x='55' y='170' width='280' height='150' rx='8' fill='#f2f2f2' stroke='#1a1a1a' stroke-width='2'/>
@@ -28,28 +28,28 @@
 <rect x='420' y='110' width='1250' height='750' rx='10' fill='none' stroke='#0b5394' stroke-width='2'/>
 <text x='1045' y='140' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='middle' font-weight='bold' fill='#0b5394'>New carrier board (this design)</text>
 <rect x='460' y='170' width='270' height='130' rx='8' fill='#fdecea' stroke='#1a1a1a' stroke-width='2'/>
-<text x='595.0' y='196' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>5V input</text>
-<text x='474' y='222' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>PTC fuse F1</text>
-<text x='474' y='239' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>TVS D2</text>
-<text x='474' y='256' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Schottky D1 (no back-feed)</text>
-<text x='474' y='273' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>100uF + 100nF</text>
+<text x='595.0' y='196' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>5V input + 3.3V</text>
+<text x='474' y='222' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>PTC fuse F1, TVS D2</text>
+<text x='474' y='239' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Schottky D1 / D3: amp 5V or USB</text>
+<text x='474' y='256' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>AP2112K-3.3 regulator U5</text>
+<text x='474' y='273' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>22uF + 10uF + 100nF</text>
 <rect x='830' y='330' width='330' height='300' rx='8' fill='#e8f0fe' stroke='#1a1a1a' stroke-width='2'/>
-<text x='995.0' y='356' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>U1  ESP32-S3 DevKitC-1U</text>
+<text x='995.0' y='356' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>U1  ESP32-S3-WROOM-1U</text>
 <text x='844' y='382' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Wi-Fi 2.4 GHz, u.FL antenna</text>
-<text x='844' y='399' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>On-board 3.3V LDO (from 5V)</text>
-<text x='844' y='416' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>USB-C for flashing + console</text>
-<text x='844' y='433' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'></text>
+<text x='844' y='399' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Runs from U5's 3.3V</text>
+<text x='844' y='416' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>USB-C J3 for flashing + console</text>
+<text x='844' y='433' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>BOOT / RESET buttons</text>
 <text x='844' y='450' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>I2S out: 3 GPIO</text>
 <text x='844' y='467' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Control out: 4 GPIO</text>
 <text x='844' y='484' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Status in: 12 GPIO</text>
 <text x='844' y='501' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Front panel: 10 GPIO</text>
-<text x='844' y='518' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Spare: GPIO46</text>
+<text x='844' y='518' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>DAC mute: GPIO46</text>
 <rect x='1300' y='170' width='330' height='140' rx='8' fill='#e6f4ea' stroke='#1a1a1a' stroke-width='2'/>
-<text x='1465.0' y='196' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>U2  PCM5102A DAC module</text>
+<text x='1465.0' y='196' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>U2  PCM5102A DAC chip</text>
 <text x='1314' y='222' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>I2S in, line out 2.1 Vrms</text>
-<text x='1314' y='239' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Volume capped at -6 dB</text>
-<text x='1314' y='256' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>1k series out (+ spare pads</text>
-<text x='1314' y='273' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>  for a fixed -6 dB pad)</text>
+<text x='1314' y='239' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>TI reference circuit</text>
+<text x='1314' y='256' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Volume capped at -6 dB</text>
+<text x='1314' y='273' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>470R + 2.2nF out (+ -6 dB pad)</text>
 <rect x='460' y='360' width='270' height='130' rx='8' fill='#fff4e5' stroke='#1a1a1a' stroke-width='2'/>
 <text x='595.0' y='386' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>Q1-Q4  open-drain drivers</text>
 <text x='474' y='412' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>2N7002 + 100R + 100k</text>
@@ -71,10 +71,10 @@
 <text x='397.5' y='222.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#c00000'>5V</text>
 <polyline points='730,230 830,380' fill='none' stroke='#c00000' stroke-width='2.5'/>
 <polygon points='830,380 820.0,373.4 827.8,368.2' fill='#c00000'/>
-<text x='800' y='290' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#c00000'>+5V</text>
+<text x='800' y='290' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#c00000'>+3.3V</text>
 <polyline points='730,200 1300,200' fill='none' stroke='#c00000' stroke-width='2.5'/>
 <polygon points='1300,200 1288.9,204.7 1288.9,195.3' fill='#c00000'/>
-<text x='1015.0' y='192.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#c00000'>+5V</text>
+<text x='1015.0' y='192.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#c00000'>+3.3V</text>
 <polyline points='1160,400 1300,290' fill='none' stroke='#0b5394' stroke-width='2.5'/>
 <polygon points='1300,290 1294.2,300.5 1288.4,293.2' fill='#0b5394'/>
 <text x='1240' y='370' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#0b5394'>I2S (3 wires)</text>
@@ -114,8 +114,8 @@
 <text x='800' y='700' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#555'>10 GPIO</text>
 <rect x='860' y='680' width='760' height='84' rx='4' fill='#fff8e1' stroke='#7f6000' stroke-width='1.2'/>
 <text x='870' y='696' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#7f6000'>Mechanics: same outline, mounting holes and tab cutout as rev 1.</text>
-<text x='870' y='714' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#7f6000'>J1 socket on the bottom (as on the old board); modules on top,</text>
-<text x='870' y='732' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#7f6000'>on headers, so either can be swapped. 2 layers, ground pour both sides.</text>
+<text x='870' y='714' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#7f6000'>All parts on one side (faces down in the unit, like the old board).</text>
+<text x='870' y='732' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#7f6000'>Every part from JLCPCB's catalogue: factory-assembled. 2 layers.</text>
 <text x='870' y='750' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#7f6000'>Startup: outputs off (muted) -&gt; 36V on -&gt; wait &gt;= 200 ms -&gt; unmute.</text>
 <rect x='10' y='10' width='1680' height='980' rx='0' fill='none' stroke='#1a1a1a' stroke-width='1.5'/>
 <rect x='1140' y='900' width='550' height='90' rx='0' fill='white' stroke='#1a1a1a' stroke-width='1.5'/>
