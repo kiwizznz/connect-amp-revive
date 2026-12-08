@@ -1,5 +1,7 @@
 # Carrier board, rev A (draft for review)
 
+> 🚧 **Work in progress, not for manufacture.** The schematic is complete for review. The PCB has its outline, holes and connectors fixed, but the part placement is a rough draft and nothing is routed. **[Open it in the browser with KiCanvas](https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2Fkiwizznz%2Fconnect-amp-revive%2Ftree%2Fmain%2Fhardware%2Fcarrier%2Fkicad)**.
+
 A simple replacement for the old CPU board, built from two ready-made modules:
 
 - **U1:** an ESP32-S3-DevKitC-1U (Wi-Fi, USB-C, its own 3.3V regulator);
