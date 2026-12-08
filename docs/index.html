@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Connect:Amp revival log</title>
+<meta name="claude:search" content="A build log for a hobby project that gives an old networked stereo amplifier a new ESP32 brain. It shows an interactive map of the 32-pin connector between the old computer board and the amplifier, where each pin can be clicked to see what it does and how sure we are, plus a timeline, board photos, the new board design and a help-wanted list. It looks like a green circuit board with gold pads and white silkscreen lettering.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday hobby build log, proud but honest about what's unknown
+   IDEA the page is a printed circuit board: green solder mask, gold pads, white silkscreen
+   PICTURE the 2x16 interconnect header drawn large; each pad coloured by what we know, click for the evidence
+   COLOUR mask green #0f4a32 ground, gold #e0b04c pads, silkscreen white, coral #ff6f59 for unknowns
+   TYPE Chakra Petch (silkscreen-like display) + IBM Plex Sans
+   LAYOUT green hero band: title + progress meter, then the header map full width with the pin card beside it; light sections below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1510);--ink:light-dark(#122018,#e8efe9);--soft:light-dark(#4b5b52,#a8b8ae);--line:light-dark(#dfe6e1,#22352b);--panel:light-dark(#f3f7f4,#12211a);--mask:#0f4a32;--mask2:#0b3825;--gold:#e0b04c;--silk:#f4f7f2;--coral:#ff6f59;--cyan:#5fd0e6;--blue:#8fb6ff;--red:#ff8a7a;--amber:#f2c14e;--grey:#9aa7a0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch","IBM Plex Sans",sans-serif;letter-spacing:-.01em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--mask);color:var(--silk);background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.05) 1px,transparent 1.5px);background-size:14px 14px}
+.hero a{color:var(--silk)}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:26px}
+.lede{font-size:17px;max-width:62ch;margin:12px 0 0;color:#d5e4da}
+.wip{display:inline-block;margin-top:14px;padding:6px 12px;border:1.5px dashed var(--gold);border-radius:6px;color:var(--gold);font-weight:600;font-size:14px}
+.meter{background:var(--mask2);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:16px}
+.meter b{font-family:"Chakra Petch",sans-serif;font-size:40px;line-height:1;color:var(--gold)}
+.steps{display:grid;gap:5px;margin-top:12px}
+.step{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;font-size:14px;align-items:center}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--gold)}
+.done .dot{background:var(--gold)}.half .dot{background:linear-gradient(90deg,var(--gold) 50%,transparent 50%)}
+.todo{color:#9fbfac}.todo .dot{border-color:#6f9a82}
+.board{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:stretch}
+.hdr{background:var(--mask2);border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,.1)}
+.fig{position:relative;min-height:220px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Chakra Petch",sans-serif}
+.pad{cursor:pointer;outline:none}
+.pad:focus-visible rect.ring{stroke:#fff;stroke-width:3}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.ctl button{font:600 14px "IBM Plex Sans",sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:var(--silk);cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--gold);color:#1b1404;border-color:var(--gold)}
+.ctl button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:14px;color:#d5e4da}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+.card{background:var(--silk);color:#122018;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card .num{font-family:"Chakra Petch",sans-serif;font-size:56px;line-height:1;color:var(--mask)}
+.tag{align-self:start;font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;color:#122018}
+.card p{margin:0}
+.card small{color:#4b5b52;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px;margin-top:22px}
+.stat{border-top:2px solid rgba(255,255,255,.25);padding-top:8px}
+.stat b{display:block;font-family:"Chakra Petch",sans-serif;font-size:clamp(28px,3.5vw,38px);line-height:1.1;color:var(--silk)}
+.stat span{font-size:14px;color:#c5d8cc}
+.boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.boards figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.boards img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#0b2a1d}
+.boards figcaption{padding:12px 14px;font-size:15px}
+.boards figcaption b{display:block;font-family:"Chakra Petch",sans-serif;font-size:18px}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:96px 22px minmax(0,1fr);gap:12px;padding-bottom:18px}
+.tl time{font-family:"Chakra Petch",sans-serif;font-size:18px;color:var(--soft);text-align:right;white-space:nowrap}
+.tl .rail{position:relative}
+.tl .rail::before{content:"";position:absolute;left:10px;top:6px;bottom:-24px;width:2px;background:var(--line)}
+.tl li:last-child .rail::before{display:none}
+.tl .rail::after{content:"";position:absolute;left:4px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--gold);border:2px solid var(--mask)}
+.tl .flip .rail::after{background:var(--coral)}
+.tl p{margin:2px 0 0;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+.shot{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+.shot img{width:100%;display:block;border-radius:6px}
+.shot p{margin:8px 4px 2px;font-size:14px;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--mask);color:var(--silk);text-decoration:none;font-weight:600}
+.links a.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.help li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.help p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.foot{background:var(--mask);color:#c5d8cc;font-size:14px}
+.foot a{color:var(--silk)}
+@media(max-width:900px){.board{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.boards{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:64px 22px minmax(0,1fr)}.tl time{font-size:15px}.fig{min-height:420px}}
+@media(prefers-reduced-motion:no-preference){.pad rect.core{transition:fill .25s}}
+</style>
+</head>
+<body>
+<header class="band hero">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Giving a 2012 Sonos Connect:Amp a new brain</h1>
+    <p class="lede">The amplifier, power supply and buttons are fine. The computer board that ran them is obsolete. The plan is to swap that board for a simple ESP32, and the hard part is a 32-pin connector nobody has documented. Here's what we've worked out so far.</p>
+    <span class="wip">Work in progress · nothing built or tested yet</span>
+   </div>
+   <div class="meter" aria-label="Project progress">
+    <b id="pct">–</b> <span>through the plan</span>
+    <div class="steps" id="steps"></div>
+   </div>
+  </div>
+
+  <div class="board">
+   <div class="hdr">
+    <h3 style="color:var(--silk)">The 32-pin interconnect, as the old CPU board sees it</h3>
+    <div class="fig" id="fig"><svg id="svg" role="group" aria-label="Map of the 32 connector pins"></svg></div>
+    <div class="ctl" role="group" aria-label="Colour the pins by">
+     <span style="font-size:14px;color:#c5d8cc">Colour by</span>
+     <button id="byFn" aria-pressed="true">What it does</button>
+     <button id="byConf" aria-pressed="false">How sure we are</button>
+    </div>
+    <div class="legend" id="legend"></div>
+   </div>
+   <aside class="card" id="card" aria-live="polite"></aside>
+  </div>
+
+  <div class="stats" id="stats"></div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Three boards, one undocumented connector</h2>
+  <div class="boards">
+   <figure><img src="img/cpu.jpg" alt="Old CPU board with the 32-pin socket and its pin numbers marked"><figcaption><b>CPU board (being replaced)</b>A PowerPC computer, codec and Wi-Fi card. Its 2×16 socket and the 74LVC06 chip beside it gave away which pins are outputs.</figcaption></figure>
+   <figure><img src="img/middle.jpg" alt="Middle board solder side with both headers numbered"><figcaption><b>Middle board (kept)</b>The 36V supply controller and the go-between. Most pins pass straight through: pin n lands on 37 − n. Audio goes through two film caps.</figcaption></figure>
+   <figure><img src="img/amp.jpg" alt="Amp board socket with pin numbers"><figcaption><b>Amp board (kept)</b>Tripath TC2001 class-T controller and an ST STA508 output stage, plus the speaker terminals and standby supply.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap two">
+  <div>
+   <h2>How we got here, in five days</h2>
+   <ol class="tl" id="tl"></ol>
+  </div>
+  <div class="shot">
+   <img src="img/placement.jpg" alt="Draft placement of the new carrier board: the ESP32 DevKit, DAC module, two buffers and passives inside the old board outline">
+   <p>The new carrier board, placed but not yet routed. It uses the same outline, holes and connector positions as a 3D-printed fit check that seated in the unit.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+ <div class="wrap">
+  <h2>The new board: two modules and a handful of parts</h2>
+  <div class="shot"><img src="img/block.jpg" alt="Block diagram: 5V input, ESP32-S3 DevKit, PCM5102A DAC, open-drain drivers, 74LVC244 buffers and the front-panel connector, wired to the existing amp, power supply and front panel"></div>
+  <div class="links">
+   <a href="https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2Fkiwizznz%2Fconnect-amp-revive%2Ftree%2Fmain%2Fhardware%2Fcarrier%2Fkicad">Open the KiCad design in your browser</a>
+   <a class="alt" href="https://github.com/kiwizznz/connect-amp-revive">Repository on GitHub</a>
+   <a class="alt" href="https://github.com/kiwizznz/connect-amp-revive/blob/main/docs/pin-map.md">Full pin map with evidence</a>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Can you help?</h2>
+  <ul class="help">
+   <li><h3>Review the schematic</h3><p>It's small and deliberately boring: two modules, two buffers, four MOSFETs. Fresh eyes are welcome.</p></li>
+   <li><h3>Know the ZP120 inside?</h3><p>Notes or photos would settle the seven unknown pins, and which pin mutes the amp.</p></li>
+   <li><h3>Own a working unit?</h3><p>DC voltages on the 32-pin header, idle and playing, would answer most open questions at once.</p></li>
+   <li><h3>Layout and firmware</h3><p>The 2-layer routing is still to do. On the firmware side, the receiver stack (AirPlay, Squeezelite, Snapcast…) is still open.</p></li>
+  </ul>
+  <p style="margin-top:16px">Open an issue on <a href="https://github.com/kiwizznz/connect-amp-revive/issues">GitHub</a>.</p>
+ </div>
+</section>
+
+<footer class="band foot">
+ <div class="wrap">Hobby project, not affiliated with, endorsed by or connected to Sonos, Inc. "Sonos", "ZP120" and "Connect:Amp" are its trademarks, used only to say what this fits. Hardware CERN-OHL-S-2.0, software MIT. Last updated 8 December 2026.</div>
+</footer>
+
+<script>
+{
+const PINS={
+1:["status","confirmed","Status input to the CPU","Traced to a 74LVC06 input on the old board, used as a 5V-tolerant buffer. 13.8k pull-up to 5V on the amp side."],
+2:["unknown","unknown","Unknown, probably a status line","13.8k to 5V, matching pin 1. Read-only on the new board until a powered test says more."],
+3:["status","guess","Power-supply status","Stops at the middle board's supply circuit near the LM339 comparators. One of: supply fault, 36V low, 14V low."],
+4:["control","confirmed","CPU output: amp mute or amp power","Traced to a 74LVC06 open-drain output. 5.83k pull-up to 5V on the amp side. Which one it is gets settled in software."],
+5:["control","confirmed","CPU output: amp power or amp mute","Traced to a 74LVC06 open-drain output. 11.4k pull-up to 5V on the amp side."],
+6:["status","confirmed","Status input to the CPU","Traced to a 74LVC06 input, the twin of pin 1."],
+7:["power","confirmed","+5V from the amp board","Beeps to the amp board's 5V test pad. Powers the new board."],
+8:["power","confirmed","+5V from the amp board","0 Ω to pin 7."],
+9:["ground","confirmed","Ground","0.10 Ω to pin 23 on the old CPU board. First guessed as +14V, and the meter set us straight."],
+10:["ground","confirmed","Ground","Joined to 9, 15, 16, 20."],
+11:["unknown","unknown","Unknown, maybe I2C data","Matched pair with 13 at 540k. There are temperature sensors that would fit."],
+12:["audio","confirmed","Audio, channel A","Traced through a film cap on the middle board to the TC2001 input. Line level, single-ended."],
+13:["unknown","unknown","Unknown, maybe I2C clock","Matched pair with 11."],
+14:["audio","confirmed","Audio, channel B","Through the second film cap to the other TC2001 input."],
+15:["ground","confirmed","Ground","Joined to 9, 10, 16, 20."],
+16:["ground","confirmed","Ground","Joined to 9, 10, 15, 20."],
+17:["unknown","unknown","Unknown","Matched pair with 18, about 35 MΩ: effectively open when unpowered."],
+18:["unknown","unknown","Unknown","Matched pair with 17."],
+19:["nc","probable","+14V analog rail","Charges like a capacitor. Fed the old board's op-amps; the new board leaves it alone."],
+20:["ground","confirmed","Ground","Joined to 9, 10, 15, 16."],
+21:["unknown","unknown","Unknown","The only pin with a pull-down: 8.86k to ground."],
+22:["unknown","unknown","Unknown","Reads like a capacitor both ways."],
+23:["ground","confirmed","Ground","Logic ground, isolated from the chassis."],
+24:["ground","confirmed","Ground","Logic ground."],
+25:["ground","confirmed","Ground","Logic ground."],
+26:["nc","probable","Amp board's 3.3V rail","Beeps to the 3.3V pad. Not connected: the ESP32 board makes its own 3.3V."],
+27:["nc","probable","Amp board's 3.3V rail","As pin 26."],
+28:["nc","probable","Amp board's 3.3V rail","As pin 26."],
+29:["control","probable","36V enable or supply reset","Stops at the middle board. About 115k to the MC34067 Enable pin, through a transistor."],
+30:["status","guess","Power-supply status","Stops at the middle board's supply circuit."],
+31:["control","probable","Supply reset or 36V enable","The matched twin of 29: 114.5k to Enable."],
+32:["status","guess","Power-supply status","Stops at the middle board's supply circuit."]};
+const FN={power:["+5V","#c9a0ff"],ground:["Ground","#9aa7a0"],audio:["Audio","#5fd0e6"],control:["Control out","#f2c14e"],status:["Status in","#8fb6ff"],unknown:["Unknown","#ff6f59"],nc:["Not used","#3d6b54"]};
+const CF={confirmed:["Confirmed","#e0b04c"],probable:["Probable","#b9a26a"],guess:["Educated guess","#7f8f6a"],unknown:["Unknown","#ff6f59"]};
+const STEPS=[["Identify the boards and chips",1],["Map the 32-pin connector",.75],["Read the datasheets, set design rules",1],["Carrier schematic",.9],["PCB layout",.3],["Build and first powered test",0],["Firmware",0]];
+let mode="fn",sel=12;
+const $=id=>document.getElementById(id);
+const done=STEPS.reduce((a,s)=>a+s[1],0)/STEPS.length;
+$("pct").textContent=Math.round(done*100)+"%";
+$("steps").innerHTML=STEPS.map(([t,v])=>`<div class="step ${v>=1?"done":v>0?"half":"todo"}"><span class="dot"></span><span>${t}${v>0&&v<1?" (in progress)":""}</span></div>`).join("");
+const count=k=>Object.values(PINS).filter(p=>p[1]===k).length;
+$("stats").innerHTML=[[count("confirmed"),"pins confirmed"],[count("probable")+count("guess"),"probable or good guesses"],[count("unknown"),"still unknown"],["25","meter checks so far"],["70","parts on the new board"]].map(([n,t])=>`<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
+const col=n=>mode==="fn"?FN[PINS[n][0]][1]:CF[PINS[n][1]][1];
+function legend(){const L=mode==="fn"?FN:CF;$("legend").innerHTML=Object.values(L).map(([t,c])=>`<span><i class="sw" style="background:${c}"></i>${t}</span>`).join("")}
+function card(){const [f,c,title,ev]=PINS[sel];$("card").innerHTML=`<div class="num">Pin ${sel}</div><span class="tag" style="background:${FN[f][1]}">${FN[f][0]}</span><h3>${title}</h3><p>${ev}</p><small>Confidence: ${CF[c][0].toLowerCase()}. Click any pad, or use the arrow keys.</small>`}
+const s=$("svg");
+function draw(){
+ const W=s.clientWidth,H=s.clientHeight,narrow=W<520;
+ const cols=narrow?2:16,rows=narrow?16:2;
+ const mx=narrow?40:26,my=narrow?18:34;
+ const cw=(W-2*mx)/cols,ch=(H-2*my)/rows,sz=Math.min(cw,ch)*.72;
+ let h=`<rect x="${mx-12}" y="${my-12}" width="${W-2*mx+24}" height="${H-2*my+24}" rx="8" fill="#082b1c" stroke="rgba(255,255,255,.55)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+ for(let n=1;n<=32;n++){
+  const k=Math.floor((n-1)/2),odd=n%2===1;
+  const c=narrow?(odd?0:1):k,r=narrow?k:(odd?0:1);
+  const x=mx+c*cw+cw/2,y=my+r*ch+ch/2,on=n===sel,conf=PINS[n][1];
+  const dash=conf==="unknown"?' stroke-dasharray="4 3"':"";
+  h+=`<g class="pad" tabindex="0" role="button" aria-label="Pin ${n}: ${PINS[n][2]}" data-n="${n}">
+   <rect class="ring" x="${x-sz/2-4}" y="${y-sz/2-4}" width="${sz+8}" height="${sz+8}" rx="5" fill="none" stroke="${on?"#ffffff":"transparent"}" stroke-width="2.5"/>
+   <rect class="core" x="${x-sz/2}" y="${y-sz/2}" width="${sz}" height="${sz}" rx="3" fill="${col(n)}" stroke="#e0b04c" stroke-width="1.5"${dash}/>
+   <circle cx="${x}" cy="${y}" r="${sz*.17}" fill="#082b1c" opacity=".55"/>
+   <text x="${narrow?(odd?x-sz/2-8:x+sz/2+8):x}" y="${narrow?y+5:(odd?y-sz/2-8:y+sz/2+18)}" text-anchor="${narrow?(odd?"end":"start"):"middle"}" font-size="13" fill="#f4f7f2">${n}</text></g>`;
+ }
+ h+=`<text x="${mx-6}" y="${narrow?my-2:my-22}" font-size="12" fill="#c5d8cc">${narrow?"":"odd row (chip side)"}</text>`;
+ s.innerHTML=h;
+}
+const ro=new ResizeObserver(draw);ro.observe(s);
+s.addEventListener("click",e=>{const g=e.target.closest(".pad");if(g){sel=+g.dataset.n;draw();card();s.querySelector(`[data-n="${sel}"]`)?.focus()}});
+s.addEventListener("keydown",e=>{const g=e.target.closest(".pad");if(!g)return;const n=+g.dataset.n;let m=null;
+ if(e.key==="ArrowRight")m=n+2;if(e.key==="ArrowLeft")m=n-2;if(e.key==="ArrowDown")m=n%2?n+1:n;if(e.key==="ArrowUp")m=n%2?n:n-1;
+ if(e.key==="Enter"||e.key===" "){m=n;e.preventDefault()}
+ if(m&&m>=1&&m<=32){sel=m;draw();card();s.querySelector(`[data-n="${sel}"]`)?.focus();e.preventDefault()}});
+function setMode(m){mode=m;$("byFn").setAttribute("aria-pressed",m==="fn");$("byConf").setAttribute("aria-pressed",m==="cf");legend();draw()}
+$("byFn").addEventListener("click",()=>setMode("fn"));$("byConf").addEventListener("click",()=>setMode("cf"));
+const TL=[["4 Dec","Photos and chip hunt","Every chip on all three boards identified from photos. The amp takes plain analog audio, so a swap is possible."],
+["5 Dec","First measurements","Unpowered resistance readings on all 32 pins, and a complex 'explorer' board designed to map them in software."],
+["6 Dec","A useful reality check","An electrical-engineer friend called the explorer board overkill and hard to read. Back to basics: trace the pins by hand, then build something simple.",1],
+["7 Dec","Audio found","Datasheets read in full. Beep tests on the middle board proved pins 12 and 14 carry the audio, through two film caps."],
+["8 Dec","Outputs, inputs, and a surprise","The 74LVC06 traces found the control outputs (4, 5) and status inputs (1, 6). Five pins we'd labelled +14V turned out to be ground. The carrier schematic and KiCad project followed."]];
+$("tl").innerHTML=TL.map(([d,t,p,f])=>`<li class="${f?"flip":""}"><time>${d}</time><span class="rail"></span><div><h3>${t}</h3><p>${p}</p></div></li>`).join("");
+legend();card();
+}
+</script>
+</body>
+</html>
