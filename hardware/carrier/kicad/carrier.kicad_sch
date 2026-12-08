@@ -1,0 +1,217 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid "843186c8-0b73-4434-a32e-e17407fd6df9")
+  (paper "A3")
+  (title_block
+    (title "ESP32 carrier board, rev A (draft)")
+    (date "2026-12-08")
+    (rev "A (draft)")
+    (company "connect-amp-revive: ESP32 carrier for the Sonos ZP120 / Connect:Amp")
+    (comment 1 "Not affiliated with Sonos, Inc.  CERN-OHL-S-2.0"))
+  (lib_symbols)
+  (sheet
+    (at 30.48 50.8)
+    (size 76.2 12.7)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "5efb2e3c-d0cf-459b-bf8c-05dc6e9e6768")
+    (property
+      "Sheetname"
+      "Interconnect J1 and 5V input"
+      (at 30.48 50.1 0)
+      (effects
+        (font
+          (size 1.524 1.524))
+        (justify left bottom)))
+    (property
+      "Sheetfile"
+      "interconnect_power.kicad_sch"
+      (at 30.48 64.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project
+        "carrier"
+        (path
+          "/843186c8-0b73-4434-a32e-e17407fd6df9"
+          (page "2")))))
+  (sheet
+    (at 30.48 73.66)
+    (size 76.2 12.7)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "a3a48961-6042-4427-91bd-e259dfbd9045")
+    (property
+      "Sheetname"
+      "ESP32-S3 module and DAC"
+      (at 30.48 72.96 0)
+      (effects
+        (font
+          (size 1.524 1.524))
+        (justify left bottom)))
+    (property
+      "Sheetfile"
+      "mcu_dac.kicad_sch"
+      (at 30.48 86.96 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project
+        "carrier"
+        (path
+          "/843186c8-0b73-4434-a32e-e17407fd6df9"
+          (page "3")))))
+  (sheet
+    (at 30.48 96.52)
+    (size 76.2 12.7)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "1170b339-e6b9-4f0f-a731-8c021066c2eb")
+    (property
+      "Sheetname"
+      "Control outputs"
+      (at 30.48 95.82 0)
+      (effects
+        (font
+          (size 1.524 1.524))
+        (justify left bottom)))
+    (property
+      "Sheetfile"
+      "control_outputs.kicad_sch"
+      (at 30.48 109.82 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project
+        "carrier"
+        (path
+          "/843186c8-0b73-4434-a32e-e17407fd6df9"
+          (page "4")))))
+  (sheet
+    (at 30.48 119.38)
+    (size 76.2 12.7)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "c619762d-77ea-414e-802d-d27b55750fb4")
+    (property
+      "Sheetname"
+      "Status inputs"
+      (at 30.48 118.68 0)
+      (effects
+        (font
+          (size 1.524 1.524))
+        (justify left bottom)))
+    (property
+      "Sheetfile"
+      "status_inputs.kicad_sch"
+      (at 30.48 132.68 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project
+        "carrier"
+        (path
+          "/843186c8-0b73-4434-a32e-e17407fd6df9"
+          (page "5")))))
+  (sheet
+    (at 30.48 142.24)
+    (size 76.2 12.7)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "61edb575-3c2c-48f6-94b3-258c8f443681")
+    (property
+      "Sheetname"
+      "Front panel"
+      (at 30.48 141.54 0)
+      (effects
+        (font
+          (size 1.524 1.524))
+        (justify left bottom)))
+    (property
+      "Sheetfile"
+      "front_panel.kicad_sch"
+      (at 30.48 155.54 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project
+        "carrier"
+        (path
+          "/843186c8-0b73-4434-a32e-e17407fd6df9"
+          (page "6")))))
+  (text
+    "ESP32 carrier board, rev A (draft for review)"
+    (at 130 50.8 0)
+    (effects
+      (font
+        (size 3 3)
+        bold)
+      (justify left top))
+    (uuid "9034d4b7-8d8f-4a1d-8ade-4accb1f8a582"))
+  (text
+    "Replaces the CPU board of a Sonos ZP120 / Connect:Amp. Keeps the unit's amplifier,\npower supply and front panel. Not affiliated with Sonos, Inc."
+    (at 130 57.6 0)
+    (effects
+      (font
+        (size 1.8 1.8))
+      (justify left top))
+    (uuid "13b370dc-2085-4852-b6b9-10cb91cfc05f"))
+  (text
+    "Parts: ESP32-S3-DevKitC-1U (U1), PCM5102A DAC module (U2), 2x SN74LVC244A (U3, U4),\n4x 2N7002 (Q1-Q4), 5V input protection (F1, D1, D2), passives."
+    (at 130 65.36 0)
+    (effects
+      (font
+        (size 1.8 1.8))
+      (justify left top))
+    (uuid "ec3fd1ae-96a4-4cf7-8a4a-7ee505b6e12a"))
+  (text
+    "Nets that cross sheets use global labels. J1 pin numbers follow docs/pin-map.md.\nCustom symbols/footprints are in carrier.kicad_sym and carrier.pretty (project-local)."
+    (at 130 73.12 0)
+    (effects
+      (font
+        (size 1.8 1.8))
+      (justify left top))
+    (uuid "8c86a599-5fdd-42d3-a609-70aea8a04c97"))
+  (text
+    "Still placeholder: DevKit row spacing and DAC module footprint (measure the real parts),\nand the whole PCB placement (not routed)."
+    (at 130 80.88 0)
+    (effects
+      (font
+        (size 1.8 1.8))
+      (justify left top))
+    (uuid "5a85d434-e7d5-444a-a8f0-c24663c71cda"))
+  (sheet_instances
+    (path
+      "/"
+      (page "1"))))

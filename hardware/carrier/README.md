@@ -1,5 +1,7 @@
 # Carrier board, rev A (draft for review)
 
+> 🚧 **Work in progress, not for manufacture.** The schematic is complete for review. The PCB has its outline, holes and connectors fixed, but the part placement is a rough draft and nothing is routed. **[Open it in the browser with KiCanvas](https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2Fkiwizznz%2Fconnect-amp-revive%2Ftree%2Fmain%2Fhardware%2Fcarrier%2Fkicad)**.
+
 A simple replacement for the old CPU board, built from two ready-made modules:
 
 - **U1:** an ESP32-S3-DevKitC-1U (Wi-Fi, USB-C, its own 3.3V regulator);
@@ -8,12 +10,29 @@ A simple replacement for the old CPU board, built from two ready-made modules:
 plus two 74LVC244 buffers, four 2N7002 MOSFETs and some resistors. It replaces the explorer board (rev 1, on hold).
 
 - [`block-diagram.png`](block-diagram.png): start here.
-- [`carrier-revA-schematic.pdf`](carrier-revA-schematic.pdf): block diagram plus 5 schematic sheets (A3).
+- [`carrier-revA-schematic.pdf`](carrier-revA-schematic.pdf): an overview with notes, as a block diagram plus 5 hand-drawn sheets (A3).
+- [`kicad/`](kicad/): **the KiCad 7 project.** Open `kicad/carrier.kicad_pro`. It has:
+  - a 5-sheet schematic with every part, footprint and net;
+  - the board, with the rev 1 outline, mounting holes, tab cutout and connector positions, and all parts placed.
+- [`carrier-revA-kicad-schematic.pdf`](carrier-revA-kicad-schematic.pdf): the KiCad schematic as a PDF.
+- [`placement-draft.png`](placement-draft.png): the draft part placement (component side).
 - [`bom.csv`](bom.csv): parts list.
-- `schematic/*.svg`: the same sheets as SVG.
-- `generator/`: `design.py` holds the pin and GPIO tables, and `sheets.py` draws the sheets. Run `python3 sheets.py ../schematic`.
+- `generator/`: `design.py` holds the pin and GPIO tables. `build.sh` regenerates the KiCad project, checks KiCad's netlist against those tables (`netcheck.py`) and places the board. `sheets.py` draws the overview sheets.
 
-The schematic is drawn for people to read. It is not a KiCad project yet. Once the design is agreed, it gets entered into KiCad for layout.
+### What's real and what's placeholder in the KiCad project
+
+| Part of the project | State |
+|---|---|
+| Schematic: parts, values, footprints, nets | Complete for rev A. KiCad's netlist matches the design tables |
+| Board outline, holes, tab cutout, J1 and J2 positions | Same as rev 1, which fit-checked in the unit |
+| U1 footprint (DevKit) | **Placeholder.** Rows are 25.4 mm apart, but some Espressif drawings say 22.86 mm. Measure the real board |
+| U2 footprint (DAC module) | **Placeholder.** Measure the module |
+| Placement of everything else | **Rough draft**, grouped by function. Not routed |
+| Routing, ground pour | Not started |
+
+DRC shows only the unrouted connections and some silkscreen nits. On a machine without KiCad's standard libraries installed, it also reports missing-library warnings.
+
+All parts sit on the F side, the same as the old board. That side faces down in the unit, where the old network jack (12.9 mm tall) was the tallest part.
 
 ## What each header pin does
 
@@ -67,7 +86,7 @@ This finds which of 4 and 5 mutes the amp and which powers it, which of 29 and 3
 
 ## Open questions before layout
 
-1. **Height.** The old board sits component-side down. J1 has to stay on the bottom side, so the modules go on top. How much room is there above the old CPU board, up to the lid? The DevKit on female headers stands about 20 mm tall.
+1. **Height.** The old board's tallest part is the dual network jack: 12.9 mm, on the side that faces down. The top side has only ~5 mm. So the modules go on the bottom side, soldered on low-profile pins (~10 mm). The DevKit (63 × 25 mm) covers more area than the jack did (32 × 18 mm), so its position needs a fit check.
 2. **Antenna.** If the case is metal, the u.FL antenna on the -1U DevKit needs a path out, for example through the old Wi-Fi antenna's route.
 3. **Front-panel LED drive.** The old board has four PNP drivers next to J15007. If the LED needs 5V or more than ~10 mA, the 330R-to-GPIO lines won't light it properly. Rev B would add drivers.
 
