@@ -1,0 +1,128 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1700' height='1000' viewBox='0 0 1700 1000'><rect width='100%' height='100%' fill='white'/>
+<text x='40' y='50' font-family='DejaVu Sans, Arial, sans-serif' font-size='24' text-anchor='start' font-weight='bold' fill='#1a1a1a'>Carrier rev A: block diagram</text>
+<text x='40' y='78' font-family='DejaVu Sans, Arial, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#555'>Two ready-made modules plus a few common parts on a plain 2-layer board. Arrows show signal direction.</text>
+<rect x='30' y='110' width='330' height='750' rx='10' fill='none' stroke='#666' stroke-width='1.5' stroke-dasharray='8,6'/>
+<text x='195' y='140' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='middle' font-weight='bold' fill='#555'>Existing Sonos hardware (kept)</text>
+<rect x='55' y='170' width='280' height='150' rx='8' fill='#f2f2f2' stroke='#1a1a1a' stroke-width='2'/>
+<text x='195.0' y='196' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>Middle board 32-pin header</text>
+<text x='69' y='222' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Power: 5V on 7, 8</text>
+<text x='69' y='239' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Ground: 9 10 15 16 20 23 24 25</text>
+<text x='69' y='256' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Left open: 19 (+14VA),</text>
+<text x='69' y='273' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>  26-28 (amp 3.3V)</text>
+<rect x='55' y='350' width='280' height='130' rx='8' fill='#f2f2f2' stroke='#1a1a1a' stroke-width='2'/>
+<text x='195.0' y='376' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>Amplifier (TC2001 + STA508)</text>
+<text x='69' y='402' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Audio in: pins 12, 14</text>
+<text x='69' y='419' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Control: pins 4, 5</text>
+<text x='69' y='436' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Status: pins 1, 2, 6, 17, 18,</text>
+<text x='69' y='453' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>  21, 22 (some unknown)</text>
+<rect x='55' y='510' width='280' height='130' rx='8' fill='#f2f2f2' stroke='#1a1a1a' stroke-width='2'/>
+<text x='195.0' y='536' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>Power supply (MC34067)</text>
+<text x='69' y='562' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Control: pins 29, 31</text>
+<text x='69' y='579' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>  (36V enable, PSU reset)</text>
+<text x='69' y='596' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Status: pins 3, 30, 32</text>
+<text x='69' y='613' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Maybe I2C temp: 11, 13</text>
+<rect x='55' y='700' width='280' height='110' rx='8' fill='#f2f2f2' stroke='#1a1a1a' stroke-width='2'/>
+<text x='195.0' y='726' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>Front-panel board</text>
+<text x='69' y='752' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>3 buttons + status LED</text>
+<text x='69' y='769' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>10-pin ribbon (J15007)</text>
+<rect x='420' y='110' width='1250' height='750' rx='10' fill='none' stroke='#0b5394' stroke-width='2'/>
+<text x='1045' y='140' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='middle' font-weight='bold' fill='#0b5394'>New carrier board (this design)</text>
+<rect x='460' y='170' width='270' height='130' rx='8' fill='#fdecea' stroke='#1a1a1a' stroke-width='2'/>
+<text x='595.0' y='196' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>5V input</text>
+<text x='474' y='222' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>PTC fuse F1</text>
+<text x='474' y='239' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>TVS D2</text>
+<text x='474' y='256' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Schottky D1 (no back-feed)</text>
+<text x='474' y='273' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>100uF + 100nF</text>
+<rect x='830' y='330' width='330' height='300' rx='8' fill='#e8f0fe' stroke='#1a1a1a' stroke-width='2'/>
+<text x='995.0' y='356' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>U1  ESP32-S3 DevKitC-1U</text>
+<text x='844' y='382' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Wi-Fi 2.4 GHz, u.FL antenna</text>
+<text x='844' y='399' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>On-board 3.3V LDO (from 5V)</text>
+<text x='844' y='416' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>USB-C for flashing + console</text>
+<text x='844' y='433' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'></text>
+<text x='844' y='450' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>I2S out: 3 GPIO</text>
+<text x='844' y='467' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Control out: 4 GPIO</text>
+<text x='844' y='484' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Status in: 12 GPIO</text>
+<text x='844' y='501' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Front panel: 10 GPIO</text>
+<text x='844' y='518' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Spare: GPIO46</text>
+<rect x='1300' y='170' width='330' height='140' rx='8' fill='#e6f4ea' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1465.0' y='196' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>U2  PCM5102A DAC module</text>
+<text x='1314' y='222' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>I2S in, line out 2.1 Vrms</text>
+<text x='1314' y='239' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Volume capped at -6 dB</text>
+<text x='1314' y='256' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>1k series out (+ spare pads</text>
+<text x='1314' y='273' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>  for a fixed -6 dB pad)</text>
+<rect x='460' y='360' width='270' height='130' rx='8' fill='#fff4e5' stroke='#1a1a1a' stroke-width='2'/>
+<text x='595.0' y='386' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>Q1-Q4  open-drain drivers</text>
+<text x='474' y='412' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>2N7002 + 100R + 100k</text>
+<text x='474' y='429' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Off at boot and reset</text>
+<text x='474' y='446' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Same as old 74LVC06 outputs</text>
+<text x='474' y='463' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>No 5V reaches the ESP32</text>
+<rect x='460' y='520' width='270' height='140' rx='8' fill='#fff4e5' stroke='#1a1a1a' stroke-width='2'/>
+<text x='595.0' y='546' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>U3, U4  74LVC244 buffers</text>
+<text x='474' y='572' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>3.3V powered, 5V-tolerant in</text>
+<text x='474' y='589' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>1k series + 100k pull-down</text>
+<text x='474' y='606' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>10k pull-ups on 3, 30, 32</text>
+<text x='474' y='623' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>12 lines, read-only</text>
+<rect x='460' y='720' width='270' height='100' rx='8' fill='#fff4e5' stroke='#1a1a1a' stroke-width='2'/>
+<text x='595.0' y='746' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>J2  front-panel ribbon</text>
+<text x='474' y='772' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>10 x 330R to GPIO</text>
+<text x='474' y='789' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Mapped in firmware</text>
+<polyline points='335,230 460,230' fill='none' stroke='#c00000' stroke-width='2.5'/>
+<polygon points='460,230 448.9,234.7 448.9,225.3' fill='#c00000'/>
+<text x='397.5' y='222.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#c00000'>5V</text>
+<polyline points='730,230 830,380' fill='none' stroke='#c00000' stroke-width='2.5'/>
+<polygon points='830,380 820.0,373.4 827.8,368.2' fill='#c00000'/>
+<text x='800' y='290' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#c00000'>+5V</text>
+<polyline points='730,200 1300,200' fill='none' stroke='#c00000' stroke-width='2.5'/>
+<polygon points='1300,200 1288.9,204.7 1288.9,195.3' fill='#c00000'/>
+<text x='1015.0' y='192.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#c00000'>+5V</text>
+<polyline points='1160,400 1300,290' fill='none' stroke='#0b5394' stroke-width='2.5'/>
+<polygon points='1300,290 1294.2,300.5 1288.4,293.2' fill='#0b5394'/>
+<text x='1240' y='370' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#0b5394'>I2S (3 wires)</text>
+<polyline points='1630,240 1650,240 1650,100 380,100 380,380' fill='none' stroke='#1e8e3e' stroke-width='2.5'/>
+<polyline points='380,380 335,380' fill='none' stroke='#1e8e3e' stroke-width='2.5'/>
+<polygon points='335,380 346.1,375.3 346.1,384.7' fill='#1e8e3e'/>
+<text x='1000' y='94' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='middle' font-weight='bold' fill='#1e8e3e'>Audio A/B to pins 12, 14 (through the middle board's film caps)</text>
+<polyline points='830,450 730,430' fill='none' stroke='#7f6000' stroke-width='2.5'/>
+<polygon points='730,430 741.8,427.6 739.9,436.7' fill='#7f6000'/>
+<text x='780.0' y='432.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#7f6000'>4 GPIO</text>
+<polyline points='460,420 335,420' fill='none' stroke='#7f6000' stroke-width='2.5'/>
+<polygon points='335,420 346.1,415.3 346.1,424.7' fill='#7f6000'/>
+<text x='397.5' y='412.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#7f6000'>4, 5</text>
+<polyline points='440,450 440,560' fill='none' stroke='#7f6000' stroke-width='2.5'/>
+<polyline points='460,450 440,450' fill='none' stroke='#7f6000' stroke-width='2.5'/>
+<polyline points='440,560 335,560' fill='none' stroke='#7f6000' stroke-width='2.5'/>
+<polygon points='335,560 346.1,555.3 346.1,564.7' fill='#7f6000'/>
+<text x='387.5' y='552.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#7f6000'>29, 31</text>
+<polyline points='335,465 400,465 400,570' fill='none' stroke='#7f6000' stroke-width='2.5'/>
+<polyline points='400,570 460,570' fill='none' stroke='#7f6000' stroke-width='2.5'/>
+<polygon points='460,570 448.9,574.7 448.9,565.3' fill='#7f6000'/>
+<text x='343' y='482' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='start' font-weight='normal' fill='#7f6000'>1 2 6 17</text>
+<text x='343' y='496' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='start' font-weight='normal' fill='#7f6000'>18 21 22</text>
+<polyline points='335,610 460,610' fill='none' stroke='#7f6000' stroke-width='2.5'/>
+<polygon points='460,610 448.9,614.7 448.9,605.3' fill='#7f6000'/>
+<text x='397.5' y='602.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#7f6000'>3 30 32 11 13</text>
+<polyline points='730,590 830,560' fill='none' stroke='#7f6000' stroke-width='2.5'/>
+<polygon points='830,560 820.8,567.7 818.1,558.7' fill='#7f6000'/>
+<text x='780.0' y='567.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#7f6000'>12 GPIO</text>
+<polyline points='335,760 460,760' fill='none' stroke='#555' stroke-width='2.5'/>
+<polygon points='460,760 448.9,764.7 448.9,755.3' fill='#555'/>
+<polygon points='335,760 346.1,755.3 346.1,764.7' fill='#555'/>
+<text x='397.5' y='752.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#555'>10 wires</text>
+<polyline points='730,770 830,600' fill='none' stroke='#555' stroke-width='2.5'/>
+<polygon points='830,600 828.4,611.9 820.4,607.2' fill='#555'/>
+<polygon points='730,770 731.6,758.1 739.6,762.8' fill='#555'/>
+<text x='800' y='700' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#555'>10 GPIO</text>
+<rect x='860' y='680' width='760' height='84' rx='4' fill='#fff8e1' stroke='#7f6000' stroke-width='1.2'/>
+<text x='870' y='696' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#7f6000'>Mechanics: same outline, mounting holes and tab cutout as rev 1.</text>
+<text x='870' y='714' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#7f6000'>J1 socket on the bottom (as on the old board); modules on top,</text>
+<text x='870' y='732' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#7f6000'>on headers, so either can be swapped. 2 layers, ground pour both sides.</text>
+<text x='870' y='750' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#7f6000'>Startup: outputs off (muted) -&gt; 36V on -&gt; wait &gt;= 200 ms -&gt; unmute.</text>
+<rect x='10' y='10' width='1680' height='980' rx='0' fill='none' stroke='#1a1a1a' stroke-width='1.5'/>
+<rect x='1140' y='900' width='550' height='90' rx='0' fill='white' stroke='#1a1a1a' stroke-width='1.5'/>
+<polyline points='1140,930 1690,930' fill='none' stroke='#1a1a1a' stroke-width='1'/>
+<polyline points='1140,960 1690,960' fill='none' stroke='#1a1a1a' stroke-width='1'/>
+<text x='1150' y='921' font-family='DejaVu Sans, Arial, sans-serif' font-size='14' text-anchor='start' font-weight='bold' fill='#1a1a1a'>connect-amp-revive  ·  ESP32 carrier board</text>
+<text x='1150' y='951' font-family='DejaVu Sans, Arial, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Block diagram</text>
+<text x='1680' y='951' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='end' font-weight='normal' fill='#1a1a1a'>Sheet 0 / 5</text>
+<text x='1150' y='981' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Rev A  ·  2026-12-08  ·  DRAFT for review  ·  CERN-OHL-S-2.0</text>
+</svg>
