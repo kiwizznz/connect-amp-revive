@@ -133,19 +133,23 @@ class Sheet:
 
     # -- graphics
     def wire(self, *pts):
+        pts = [(round(a, 2), round(b, 2)) for a, b in pts]
         for a, b in zip(pts, pts[1:]):
             self.items.append([S("wire"), [S("pts"), [S("xy"), a[0], a[1]], [S("xy"), b[0], b[1]]],
                                [S("stroke"), [S("width"), 0], [S("type"), S("default")]], [S("uuid"), U()]])
 
     def junction(self, xy):
+        xy = (round(xy[0], 2), round(xy[1], 2))
         self.items.append([S("junction"), [S("at"), xy[0], xy[1]], [S("diameter"), 0], [S("color"), 0, 0, 0, 0], [S("uuid"), U()]])
 
     def nc(self, xy):
+        xy = (round(xy[0], 2), round(xy[1], 2))
         self.items.append([S("no_connect"), [S("at"), xy[0], xy[1]], [S("uuid"), U()]])
 
     def label(self, xy, net, ang=0):
         """Global label. ang 0 = body to the right, 180 = left, 90 = up, 270 = down."""
         just = "left" if ang in (0, 90) else "right"
+        xy = (round(xy[0], 2), round(xy[1], 2))
         self.items.append([S("global_label"), net, [S("shape"), S("passive")], [S("at"), xy[0], xy[1], ang],
                            [S("fields_autoplaced")], eff(1.27, justify=just), [S("uuid"), U()],
                            [S("property"), "Intersheetrefs", "${INTERSHEET_REFS}", [S("at"), xy[0], xy[1], 0],
@@ -160,11 +164,50 @@ class Sheet:
         base = {"GND": "down", "+5V": "up", "+3V3": "up", "PWR_FLAG": "up"}[name]
         order = ["up", "left", "down", "right"]  # CCW
         r = ((order.index(side) - order.index(base)) % 4) * 90
+        xy = (round(xy[0], 2), round(xy[1], 2))
         self.used.add("power:" + name)
         self.items.append(("power", name, xy, r))
 
+    def split_tees(self):
+        """KiCad 7's netlister only joins wires at endpoints: split any wire that another
+        wire's endpoint (or a junction) lands on mid-segment."""
+        def pts_of(it):
+            p = it[1]
+            return (p[1][1], p[1][2]), (p[2][1], p[2][2])
+        wires = [it for it in self.items if isinstance(it, list) and it[0] == "wire"]
+        ends = set()
+        for w in wires:
+            ends.update(pts_of(w))
+        for it in self.items:
+            if isinstance(it, list) and it[0] == "junction":
+                ends.add((it[1][1], it[1][2]))
+        out = []
+        for it in self.items:
+            if not (isinstance(it, list) and it[0] == "wire"):
+                out.append(it)
+                continue
+            a, b = pts_of(it)
+            cuts = []
+            for e in ends:
+                if e in (a, b):
+                    continue
+                if a[0] == b[0] == e[0] and min(a[1], b[1]) < e[1] < max(a[1], b[1]):
+                    cuts.append(e)
+                elif a[1] == b[1] == e[1] and min(a[0], b[0]) < e[0] < max(a[0], b[0]):
+                    cuts.append(e)
+            if not cuts:
+                out.append(it)
+                continue
+            cuts.sort(key=lambda e: abs(e[0] - a[0]) + abs(e[1] - a[1]))
+            seq = [a] + cuts + [b]
+            for p, q in zip(seq, seq[1:]):
+                out.append([S("wire"), [S("pts"), [S("xy"), p[0], p[1]], [S("xy"), q[0], q[1]]],
+                            [S("stroke"), [S("width"), 0], [S("type"), S("default")]], [S("uuid"), U()]])
+        self.items = out
+
     # -- emit
     def emit(self, outdir, root_uuid, sheet_uuid, page, counters):
+        self.split_tees()
         path = f"/{root_uuid}/{sheet_uuid}"
         body = []
         for it in self.items:
