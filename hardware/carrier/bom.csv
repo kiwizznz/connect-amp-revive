@@ -1,0 +1,24 @@
+Ref,Qty,Value,Part / example,Package,Notes
+U1,1,ESP32-S3-DevKitC-1U-N8R2,Espressif ESP32-S3-DevKitC-1U-N8R2,module,"N8 or N8R2 only (octal PSRAM boards use GPIO35-37); -1U = u.FL antenna; plug into 2x 1x22 female headers"
+U2,1,PCM5102A DAC module,"GY-PCM5102 style breakout (I2S, 3.5 mm jack, L/G/R pads)",module,"jumpers FLT=L DEMP=L XSMT=H FMT=L; on 1x6 female header"
+U3-U4,2,SN74LVC244A,TI SN74LVC244ADWR,SOIC-20,"VCC 3.3V, 5V-tolerant inputs"
+Q1-Q4,4,2N7002,2N7002 (60 V N-MOSFET),SOT-23,open-drain control outputs
+J1,1,2x16 2.0 mm female socket,"2.0 mm pitch dual-row SMD female header, 4.2 mm tall",SMD,"bottom side, mates with the middle-board 32-pin header (same as old J15503)"
+J2,1,PicoBlade 10-pin,Molex 53261-1071,1.25 mm R/A SMD,front-panel ribbon (same as old J15007)
+J3-J4,2,1x22 female header 2.54 mm,generic,THT,socket for U1
+J5,1,1x6 female header 2.54 mm,generic,THT,socket for U2 control header
+J6,1,1x3 female header 2.54 mm,generic,THT,socket for U2 line-out pads (L / GND / R); wire from the jack pads if the module has none
+F1,1,PTC 1.1 A hold,Littelfuse 1812L110/16DR,1812,5V input
+D1,1,SS34,3 A 40 V Schottky,SMA,blocks USB back-feed into the amp's 5V
+D2,1,SMAJ5.0A,5 V unidirectional TVS,SMA,
+C1,1,100uF 10V,electrolytic or polymer,6.3x5.4 mm,
+C2-C4,3,100nF,X7R 16V,0603,C3/C4 at U3/U4 pin 20
+R1-R2,2,1k,1%,0603,DAC series output
+R3-R4,2,1k,1%,0603,DNP: fit both for a fixed -6 dB pad
+R5-R8,4,100R,1%,0603,gate series
+R9-R12,4,100k,1%,0603,gate pull-down (outputs off at boot)
+R13-R16,4,10k,1%,0603,DNP: optional pull-ups on control outputs
+R17-R28,12,1k,1%,0603,status input series
+R29-R40,12,100k,1%,0603,status input pull-down
+R41-R43,3,10k,1%,0603,pull-ups on PSU status lines 3/30/32
+R44-R53,10,330R,1%,0603,front-panel lines

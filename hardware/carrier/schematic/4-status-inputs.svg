@@ -1,0 +1,505 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1700' height='1400' viewBox='0 0 1700 1400'><rect width='100%' height='100%' fill='white'/>
+<text x='40' y='50' font-family='DejaVu Sans, Arial, sans-serif' font-size='22' text-anchor='start' font-weight='bold' fill='#1a1a1a'>4. Status inputs: 1k + 100k into a 5V-tolerant 74LVC244 (3.3V powered)</text>
+<rect x='420' y='125' width='120' height='935' rx='0' fill='#fafafa' stroke='#1a1a1a' stroke-width='2.2'/>
+<text x='480.0' y='99' font-family='DejaVu Sans, Arial, sans-serif' font-size='14' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>U3  SN74LVC244A</text>
+<text x='480.0' y='116' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>SOIC-20, VCC = 3.3V</text>
+<polyline points='400,150 420,150' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='426' y='154' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>1A1</text>
+<text x='416' y='146' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='end' font-weight='normal' fill='#555'>2</text>
+<polyline points='400,240 420,240' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='426' y='244' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>1A2</text>
+<text x='416' y='236' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='end' font-weight='normal' fill='#555'>4</text>
+<polyline points='400,330 420,330' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='426' y='334' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>1A3</text>
+<text x='416' y='326' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='end' font-weight='normal' fill='#555'>6</text>
+<polyline points='400,420 420,420' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='426' y='424' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>1A4</text>
+<text x='416' y='416' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='end' font-weight='normal' fill='#555'>8</text>
+<polyline points='400,510 420,510' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='426' y='514' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>2A1</text>
+<text x='416' y='506' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='end' font-weight='normal' fill='#555'>11</text>
+<polyline points='400,600 420,600' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='426' y='604' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>2A2</text>
+<text x='416' y='596' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='end' font-weight='normal' fill='#555'>13</text>
+<polyline points='400,690 420,690' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='426' y='694' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>2A3</text>
+<text x='416' y='686' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='end' font-weight='normal' fill='#555'>15</text>
+<polyline points='400,780 420,780' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='426' y='784' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>2A4</text>
+<text x='416' y='776' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='end' font-weight='normal' fill='#555'>17</text>
+<polyline points='400,870 420,870' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='426' y='874' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>1OE</text>
+<text x='416' y='866' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='end' font-weight='normal' fill='#555'>1</text>
+<polyline points='400,960 420,960' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='426' y='964' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>2OE</text>
+<text x='416' y='956' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='end' font-weight='normal' fill='#555'>19</text>
+<polyline points='540,150 560,150' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='534' y='154' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#1a1a1a'>1Y1</text>
+<text x='544' y='146' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='start' font-weight='normal' fill='#555'>18</text>
+<polyline points='540,240 560,240' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='534' y='244' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#1a1a1a'>1Y2</text>
+<text x='544' y='236' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='start' font-weight='normal' fill='#555'>16</text>
+<polyline points='540,330 560,330' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='534' y='334' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#1a1a1a'>1Y3</text>
+<text x='544' y='326' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='start' font-weight='normal' fill='#555'>14</text>
+<polyline points='540,420 560,420' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='534' y='424' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#1a1a1a'>1Y4</text>
+<text x='544' y='416' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='start' font-weight='normal' fill='#555'>12</text>
+<polyline points='540,510 560,510' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='534' y='514' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#1a1a1a'>2Y1</text>
+<text x='544' y='506' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='start' font-weight='normal' fill='#555'>9</text>
+<polyline points='540,600 560,600' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='534' y='604' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#1a1a1a'>2Y2</text>
+<text x='544' y='596' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='start' font-weight='normal' fill='#555'>7</text>
+<polyline points='540,690 560,690' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='534' y='694' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#1a1a1a'>2Y3</text>
+<text x='544' y='686' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='start' font-weight='normal' fill='#555'>5</text>
+<polyline points='540,780 560,780' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='534' y='784' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#1a1a1a'>2Y4</text>
+<text x='544' y='776' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='start' font-weight='normal' fill='#555'>3</text>
+<polyline points='540,870 560,870' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='534' y='874' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#1a1a1a'>VCC</text>
+<text x='544' y='866' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='start' font-weight='normal' fill='#555'>20</text>
+<polyline points='540,960 560,960' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='534' y='964' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#1a1a1a'>GND</text>
+<text x='544' y='956' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='start' font-weight='normal' fill='#555'>10</text>
+<polygon points='120,150 112,140 56.5,140 56.5,160 112,160' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='108' y='155' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='bold' fill='#0b5394'>IN_P1</text>
+<polyline points='160,150 170,150' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='210,150 220,150' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='170' y='143' width='40' height='14' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='190' y='137' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>R17</text>
+<text x='190' y='175' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>1k</text>
+<polyline points='120,150 160,150' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='220,150 270,150' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<circle cx='270' cy='150' r='4.5' fill='#1a1a1a'/>
+<polyline points='270,150 400,150' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='270,152 270,154' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='270,194 270,196' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='263' y='154' width='14' height='40' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='282' y='171' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>R29</text>
+<text x='282' y='187' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>100k</text>
+<polyline points='270,196 270,206' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='258,206 282,206' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='263,211 277,211' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='267,216 273,216' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='560,150 575,150' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polygon points='575,150 583,140 655.9,140 655.9,160 583,160' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='587' y='155' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='bold' fill='#0b5394'>STAT_P1</text>
+<text x='575' y='176' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='start' font-weight='normal' fill='#555'>GPIO8</text>
+<polygon points='120,240 112,230 56.5,230 56.5,250 112,250' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='108' y='245' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='bold' fill='#0b5394'>IN_P2</text>
+<polyline points='160,240 170,240' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='210,240 220,240' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='170' y='233' width='40' height='14' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='190' y='227' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>R18</text>
+<text x='190' y='265' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>1k</text>
+<polyline points='120,240 160,240' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='220,240 270,240' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<circle cx='270' cy='240' r='4.5' fill='#1a1a1a'/>
+<polyline points='270,240 400,240' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='270,242 270,244' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='270,284 270,286' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='263' y='244' width='14' height='40' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='282' y='261' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>R30</text>
+<text x='282' y='277' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>100k</text>
+<polyline points='270,286 270,296' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='258,296 282,296' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='263,301 277,301' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='267,306 273,306' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='560,240 575,240' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polygon points='575,240 583,230 655.9,230 655.9,250 583,250' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='587' y='245' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='bold' fill='#0b5394'>STAT_P2</text>
+<text x='575' y='266' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='start' font-weight='normal' fill='#555'>GPIO9</text>
+<polygon points='120,330 112,320 56.5,320 56.5,340 112,340' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='108' y='335' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='bold' fill='#0b5394'>IN_P3</text>
+<polyline points='160,330 170,330' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='210,330 220,330' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='170' y='323' width='40' height='14' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='190' y='317' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>R19</text>
+<text x='190' y='355' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>1k</text>
+<polyline points='120,330 160,330' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='220,330 270,330' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<circle cx='270' cy='330' r='4.5' fill='#1a1a1a'/>
+<polyline points='270,330 400,330' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='270,332 270,334' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='270,374 270,376' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='263' y='334' width='14' height='40' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='282' y='351' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>R31</text>
+<text x='282' y='367' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>100k</text>
+<polyline points='270,376 270,386' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='258,386 282,386' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='263,391 277,391' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='267,396 273,396' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='560,330 575,330' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polygon points='575,330 583,320 655.9,320 655.9,340 583,340' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='587' y='335' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='bold' fill='#0b5394'>STAT_P3</text>
+<text x='575' y='356' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='start' font-weight='normal' fill='#555'>GPIO10</text>
+<polygon points='120,420 112,410 56.5,410 56.5,430 112,430' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='108' y='425' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='bold' fill='#0b5394'>IN_P6</text>
+<polyline points='160,420 170,420' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='210,420 220,420' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='170' y='413' width='40' height='14' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='190' y='407' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>R20</text>
+<text x='190' y='445' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>1k</text>
+<polyline points='120,420 160,420' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='220,420 270,420' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<circle cx='270' cy='420' r='4.5' fill='#1a1a1a'/>
+<polyline points='270,420 400,420' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='270,422 270,424' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='270,464 270,466' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='263' y='424' width='14' height='40' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='282' y='441' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>R32</text>
+<text x='282' y='457' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>100k</text>
+<polyline points='270,466 270,476' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='258,476 282,476' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='263,481 277,481' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='267,486 273,486' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='560,420 575,420' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polygon points='575,420 583,410 655.9,410 655.9,430 583,430' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='587' y='425' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='bold' fill='#0b5394'>STAT_P6</text>
+<text x='575' y='446' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='start' font-weight='normal' fill='#555'>GPIO11</text>
+<polygon points='120,510 112,500 47.80000000000001,500 47.80000000000001,520 112,520' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='108' y='515' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='bold' fill='#0b5394'>IN_P11</text>
+<polyline points='160,510 170,510' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='210,510 220,510' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='170' y='503' width='40' height='14' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='190' y='497' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>R21</text>
+<text x='190' y='535' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>1k</text>
+<polyline points='120,510 160,510' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='220,510 270,510' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<circle cx='270' cy='510' r='4.5' fill='#1a1a1a'/>
+<polyline points='270,510 400,510' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='270,512 270,514' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='270,554 270,556' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='263' y='514' width='14' height='40' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='282' y='531' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>R33</text>
+<text x='282' y='547' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>100k</text>
+<polyline points='270,556 270,566' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='258,566 282,566' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='263,571 277,571' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='267,576 273,576' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='560,510 575,510' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polygon points='575,510 583,500 664.6,500 664.6,520 583,520' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='587' y='515' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='bold' fill='#0b5394'>STAT_P11</text>
+<text x='575' y='536' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='start' font-weight='normal' fill='#555'>GPIO12</text>
+<polygon points='120,600 112,590 47.80000000000001,590 47.80000000000001,610 112,610' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='108' y='605' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='bold' fill='#0b5394'>IN_P13</text>
+<polyline points='160,600 170,600' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='210,600 220,600' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='170' y='593' width='40' height='14' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='190' y='587' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>R22</text>
+<text x='190' y='625' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>1k</text>
+<polyline points='120,600 160,600' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='220,600 270,600' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<circle cx='270' cy='600' r='4.5' fill='#1a1a1a'/>
+<polyline points='270,600 400,600' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='270,602 270,604' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='270,644 270,646' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='263' y='604' width='14' height='40' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='282' y='621' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>R34</text>
+<text x='282' y='637' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>100k</text>
+<polyline points='270,646 270,656' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='258,656 282,656' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='263,661 277,661' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='267,666 273,666' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='560,600 575,600' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polygon points='575,600 583,590 664.6,590 664.6,610 583,610' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='587' y='605' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='bold' fill='#0b5394'>STAT_P13</text>
+<text x='575' y='626' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='start' font-weight='normal' fill='#555'>GPIO13</text>
+<polygon points='120,690 112,680 47.80000000000001,680 47.80000000000001,700 112,700' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='108' y='695' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='bold' fill='#0b5394'>IN_P17</text>
+<polyline points='160,690 170,690' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='210,690 220,690' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='170' y='683' width='40' height='14' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='190' y='677' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>R23</text>
+<text x='190' y='715' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>1k</text>
+<polyline points='120,690 160,690' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='220,690 270,690' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<circle cx='270' cy='690' r='4.5' fill='#1a1a1a'/>
+<polyline points='270,690 400,690' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='270,692 270,694' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='270,734 270,736' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='263' y='694' width='14' height='40' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='282' y='711' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>R35</text>
+<text x='282' y='727' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>100k</text>
+<polyline points='270,736 270,746' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='258,746 282,746' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='263,751 277,751' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='267,756 273,756' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='560,690 575,690' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polygon points='575,690 583,680 664.6,680 664.6,700 583,700' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='587' y='695' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='bold' fill='#0b5394'>STAT_P17</text>
+<text x='575' y='716' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='start' font-weight='normal' fill='#555'>GPIO14</text>
+<polygon points='120,780 112,770 47.80000000000001,770 47.80000000000001,790 112,790' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='108' y='785' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='bold' fill='#0b5394'>IN_P18</text>
+<polyline points='160,780 170,780' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='210,780 220,780' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='170' y='773' width='40' height='14' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='190' y='767' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>R24</text>
+<text x='190' y='805' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>1k</text>
+<polyline points='120,780 160,780' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='220,780 270,780' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<circle cx='270' cy='780' r='4.5' fill='#1a1a1a'/>
+<polyline points='270,780 400,780' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='270,782 270,784' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='270,824 270,826' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='263' y='784' width='14' height='40' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='282' y='801' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>R36</text>
+<text x='282' y='817' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>100k</text>
+<polyline points='270,826 270,836' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='258,836 282,836' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='263,841 277,841' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='267,846 273,846' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='560,780 575,780' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polygon points='575,780 583,770 664.6,770 664.6,790 583,790' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='587' y='785' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='bold' fill='#0b5394'>STAT_P18</text>
+<text x='575' y='806' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='start' font-weight='normal' fill='#555'>GPIO18</text>
+<polyline points='400,870 370,870' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='366' y='874' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='end' font-weight='normal' fill='#1a1a1a'>GND (always on)</text>
+<polyline points='400,960 370,960' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='366' y='964' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='end' font-weight='normal' fill='#1a1a1a'>GND (always on)</text>
+<polyline points='560,870 575,870' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polygon points='575,870 583,860 629.8,860 629.8,880 583,880' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='587' y='875' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='bold' fill='#0b5394'>+3V3</text>
+<polyline points='560,960 575,960' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polygon points='575,960 583,950 621.1,950 621.1,970 583,970' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='587' y='965' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='bold' fill='#0b5394'>GND</text>
+<text x='600' y='1000' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='start' font-weight='normal' fill='#1a1a1a'>C3 100nF from VCC to GND, at pin 20</text>
+<rect x='1220' y='125' width='120' height='935' rx='0' fill='#fafafa' stroke='#1a1a1a' stroke-width='2.2'/>
+<text x='1280.0' y='99' font-family='DejaVu Sans, Arial, sans-serif' font-size='14' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>U4  SN74LVC244A</text>
+<text x='1280.0' y='116' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>SOIC-20, VCC = 3.3V</text>
+<polyline points='1200,150 1220,150' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1226' y='154' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>1A1</text>
+<text x='1216' y='146' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='end' font-weight='normal' fill='#555'>2</text>
+<polyline points='1200,240 1220,240' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1226' y='244' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>1A2</text>
+<text x='1216' y='236' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='end' font-weight='normal' fill='#555'>4</text>
+<polyline points='1200,330 1220,330' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1226' y='334' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>1A3</text>
+<text x='1216' y='326' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='end' font-weight='normal' fill='#555'>6</text>
+<polyline points='1200,420 1220,420' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1226' y='424' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>1A4</text>
+<text x='1216' y='416' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='end' font-weight='normal' fill='#555'>8</text>
+<polyline points='1200,510 1220,510' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1226' y='514' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>2A1</text>
+<text x='1216' y='506' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='end' font-weight='normal' fill='#555'>11</text>
+<polyline points='1200,600 1220,600' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1226' y='604' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>2A2</text>
+<text x='1216' y='596' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='end' font-weight='normal' fill='#555'>13</text>
+<polyline points='1200,690 1220,690' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1226' y='694' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>2A3</text>
+<text x='1216' y='686' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='end' font-weight='normal' fill='#555'>15</text>
+<polyline points='1200,780 1220,780' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1226' y='784' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>2A4</text>
+<text x='1216' y='776' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='end' font-weight='normal' fill='#555'>17</text>
+<polyline points='1200,870 1220,870' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1226' y='874' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>1OE</text>
+<text x='1216' y='866' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='end' font-weight='normal' fill='#555'>1</text>
+<polyline points='1200,960 1220,960' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1226' y='964' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>2OE</text>
+<text x='1216' y='956' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='end' font-weight='normal' fill='#555'>19</text>
+<polyline points='1340,150 1360,150' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1334' y='154' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#1a1a1a'>1Y1</text>
+<text x='1344' y='146' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='start' font-weight='normal' fill='#555'>18</text>
+<polyline points='1340,240 1360,240' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1334' y='244' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#1a1a1a'>1Y2</text>
+<text x='1344' y='236' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='start' font-weight='normal' fill='#555'>16</text>
+<polyline points='1340,330 1360,330' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1334' y='334' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#1a1a1a'>1Y3</text>
+<text x='1344' y='326' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='start' font-weight='normal' fill='#555'>14</text>
+<polyline points='1340,420 1360,420' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1334' y='424' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#1a1a1a'>1Y4</text>
+<text x='1344' y='416' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='start' font-weight='normal' fill='#555'>12</text>
+<polyline points='1340,510 1360,510' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1334' y='514' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#1a1a1a'>2Y1</text>
+<text x='1344' y='506' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='start' font-weight='normal' fill='#555'>9</text>
+<polyline points='1340,600 1360,600' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1334' y='604' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#1a1a1a'>2Y2</text>
+<text x='1344' y='596' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='start' font-weight='normal' fill='#555'>7</text>
+<polyline points='1340,690 1360,690' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1334' y='694' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#1a1a1a'>2Y3</text>
+<text x='1344' y='686' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='start' font-weight='normal' fill='#555'>5</text>
+<polyline points='1340,780 1360,780' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1334' y='784' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#1a1a1a'>2Y4</text>
+<text x='1344' y='776' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='start' font-weight='normal' fill='#555'>3</text>
+<polyline points='1340,870 1360,870' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1334' y='874' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#1a1a1a'>VCC</text>
+<text x='1344' y='866' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='start' font-weight='normal' fill='#555'>20</text>
+<polyline points='1340,960 1360,960' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1334' y='964' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#1a1a1a'>GND</text>
+<text x='1344' y='956' font-family='DejaVu Sans, Arial, sans-serif' font-size='10' text-anchor='start' font-weight='normal' fill='#555'>10</text>
+<polygon points='920,150 912,140 847.8,140 847.8,160 912,160' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='908' y='155' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='bold' fill='#0b5394'>IN_P21</text>
+<polyline points='960,150 970,150' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1010,150 1020,150' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='970' y='143' width='40' height='14' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='990' y='137' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>R25</text>
+<text x='990' y='175' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>1k</text>
+<polyline points='920,150 960,150' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1020,150 1070,150' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<circle cx='1070' cy='150' r='4.5' fill='#1a1a1a'/>
+<polyline points='1070,150 1200,150' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1070,152 1070,154' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1070,194 1070,196' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='1063' y='154' width='14' height='40' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1082' y='171' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>R37</text>
+<text x='1082' y='187' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>100k</text>
+<polyline points='1070,196 1070,206' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1058,206 1082,206' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1063,211 1077,211' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1067,216 1073,216' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1360,150 1375,150' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polygon points='1375,150 1383,140 1464.6,140 1464.6,160 1383,160' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1387' y='155' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='bold' fill='#0b5394'>STAT_P21</text>
+<text x='1375' y='176' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='start' font-weight='normal' fill='#555'>GPIO21</text>
+<polygon points='920,240 912,230 847.8,230 847.8,250 912,250' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='908' y='245' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='bold' fill='#0b5394'>IN_P22</text>
+<polyline points='960,240 970,240' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1010,240 1020,240' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='970' y='233' width='40' height='14' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='990' y='227' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>R26</text>
+<text x='990' y='265' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>1k</text>
+<polyline points='920,240 960,240' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1020,240 1070,240' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<circle cx='1070' cy='240' r='4.5' fill='#1a1a1a'/>
+<polyline points='1070,240 1200,240' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1070,242 1070,244' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1070,284 1070,286' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='1063' y='244' width='14' height='40' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1082' y='261' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>R38</text>
+<text x='1082' y='277' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>100k</text>
+<polyline points='1070,286 1070,296' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1058,296 1082,296' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1063,301 1077,301' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1067,306 1073,306' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1360,240 1375,240' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polygon points='1375,240 1383,230 1464.6,230 1464.6,250 1383,250' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1387' y='245' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='bold' fill='#0b5394'>STAT_P22</text>
+<text x='1375' y='266' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='start' font-weight='normal' fill='#555'>GPIO1</text>
+<polygon points='920,330 912,320 847.8,320 847.8,340 912,340' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='908' y='335' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='bold' fill='#0b5394'>IN_P30</text>
+<polyline points='960,330 970,330' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1010,330 1020,330' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='970' y='323' width='40' height='14' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='990' y='317' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>R27</text>
+<text x='990' y='355' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>1k</text>
+<polyline points='920,330 960,330' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1020,330 1070,330' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<circle cx='1070' cy='330' r='4.5' fill='#1a1a1a'/>
+<polyline points='1070,330 1200,330' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1070,332 1070,334' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1070,374 1070,376' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='1063' y='334' width='14' height='40' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1082' y='351' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>R39</text>
+<text x='1082' y='367' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>100k</text>
+<polyline points='1070,376 1070,386' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1058,386 1082,386' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1063,391 1077,391' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1067,396 1073,396' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1360,330 1375,330' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polygon points='1375,330 1383,320 1464.6,320 1464.6,340 1383,340' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1387' y='335' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='bold' fill='#0b5394'>STAT_P30</text>
+<text x='1375' y='356' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='start' font-weight='normal' fill='#555'>GPIO2</text>
+<polygon points='920,420 912,410 847.8,410 847.8,430 912,430' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='908' y='425' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='bold' fill='#0b5394'>IN_P32</text>
+<polyline points='960,420 970,420' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1010,420 1020,420' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='970' y='413' width='40' height='14' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='990' y='407' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>R28</text>
+<text x='990' y='445' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#1a1a1a'>1k</text>
+<polyline points='920,420 960,420' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1020,420 1070,420' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<circle cx='1070' cy='420' r='4.5' fill='#1a1a1a'/>
+<polyline points='1070,420 1200,420' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1070,422 1070,424' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1070,464 1070,466' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='1063' y='424' width='14' height='40' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1082' y='441' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>R40</text>
+<text x='1082' y='457' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>100k</text>
+<polyline points='1070,466 1070,476' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1058,476 1082,476' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1063,481 1077,481' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1067,486 1073,486' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1360,420 1375,420' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polygon points='1375,420 1383,410 1464.6,410 1464.6,430 1383,430' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1387' y='425' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='bold' fill='#0b5394'>STAT_P32</text>
+<text x='1375' y='446' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='start' font-weight='normal' fill='#555'>GPIO3</text>
+<polyline points='1200,510 1170,510' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1166' y='514' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='end' font-weight='normal' fill='#1a1a1a'>GND (unused)</text>
+<polyline points='1360,510 1375,510' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1379' y='514' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='start' font-weight='normal' fill='#888'>n.c.</text>
+<polyline points='1200,600 1170,600' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1166' y='604' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='end' font-weight='normal' fill='#1a1a1a'>GND (unused)</text>
+<polyline points='1360,600 1375,600' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1379' y='604' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='start' font-weight='normal' fill='#888'>n.c.</text>
+<polyline points='1200,690 1170,690' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1166' y='694' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='end' font-weight='normal' fill='#1a1a1a'>GND (unused)</text>
+<polyline points='1360,690 1375,690' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1379' y='694' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='start' font-weight='normal' fill='#888'>n.c.</text>
+<polyline points='1200,780 1170,780' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1166' y='784' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='end' font-weight='normal' fill='#1a1a1a'>GND (unused)</text>
+<polyline points='1360,780 1375,780' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1379' y='784' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='start' font-weight='normal' fill='#888'>n.c.</text>
+<polyline points='1200,870 1170,870' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1166' y='874' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='end' font-weight='normal' fill='#1a1a1a'>GND (always on)</text>
+<polyline points='1200,960 1170,960' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1166' y='964' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='end' font-weight='normal' fill='#1a1a1a'>GND (always on)</text>
+<polyline points='1360,870 1375,870' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polygon points='1375,870 1383,860 1429.8,860 1429.8,880 1383,880' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1387' y='875' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='bold' fill='#0b5394'>+3V3</text>
+<polyline points='1360,960 1375,960' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polygon points='1375,960 1383,950 1421.1,950 1421.1,970 1383,970' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1387' y='965' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='bold' fill='#0b5394'>GND</text>
+<text x='1400' y='1000' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' text-anchor='start' font-weight='normal' fill='#1a1a1a'>C4 100nF from VCC to GND, at pin 20</text>
+<text x='980' y='1110' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='bold' fill='#1a1a1a'>Pull-ups for open-collector PSU status lines</text>
+<polyline points='1040,1140 1040,1128' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1030,1128 1050,1128' fill='none' stroke='#1a1a1a' stroke-width='2.5'/>
+<text x='1040' y='1122' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>+3V3</text>
+<polyline points='1040,1140 1040,1150' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1040,1190 1040,1200' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='1033' y='1150' width='14' height='40' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1052' y='1167' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>R41</text>
+<text x='1052' y='1183' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>10k</text>
+<polyline points='1040,1200 1040,1215' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polygon points='1040,1215 1048,1205 1103.5,1205 1103.5,1225 1048,1225' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1052' y='1220' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='bold' fill='#0b5394'>IN_P3</text>
+<polyline points='1190,1140 1190,1128' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1180,1128 1200,1128' fill='none' stroke='#1a1a1a' stroke-width='2.5'/>
+<text x='1190' y='1122' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>+3V3</text>
+<polyline points='1190,1140 1190,1150' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1190,1190 1190,1200' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='1183' y='1150' width='14' height='40' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1202' y='1167' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>R42</text>
+<text x='1202' y='1183' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>10k</text>
+<polyline points='1190,1200 1190,1215' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polygon points='1190,1215 1198,1205 1262.2,1205 1262.2,1225 1198,1225' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1202' y='1220' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='bold' fill='#0b5394'>IN_P30</text>
+<polyline points='1340,1140 1340,1128' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1330,1128 1350,1128' fill='none' stroke='#1a1a1a' stroke-width='2.5'/>
+<text x='1340' y='1122' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>+3V3</text>
+<polyline points='1340,1140 1340,1150' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polyline points='1340,1190 1340,1200' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<rect x='1333' y='1150' width='14' height='40' rx='0' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<text x='1352' y='1167' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>R43</text>
+<text x='1352' y='1183' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>10k</text>
+<polyline points='1340,1200 1340,1215' fill='none' stroke='#1a1a1a' stroke-width='2'/>
+<polygon points='1340,1215 1348,1205 1412.2,1205 1412.2,1225 1348,1225' fill='#eef4fb' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1352' y='1220' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='bold' fill='#0b5394'>IN_P32</text>
+<rect x='40' y='1100' width='880' height='138' rx='4' fill='#fff8e1' stroke='#7f6000' stroke-width='1.2'/>
+<text x='50' y='1116' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#7f6000'>LVC inputs take up to 5.5 V even at 3.3 V supply (and when unpowered), so the amp's</text>
+<text x='50' y='1134' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#7f6000'>5V-level status lines can't reach the ESP32. This is what the old board did: its 74LVC06</text>
+<text x='50' y='1152' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#7f6000'>inputs sit on pins 1 and 6. The 1k limits current from a hot-plug or ESD spike; the 100k</text>
+<text x='50' y='1170' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#7f6000'>keeps an unused or floating line at a clean 0 instead of letting the input float.</text>
+<text x='50' y='1188' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#7f6000'>Pins 3, 30, 32 run to the PSU's LM339 comparators (open-collector), so they get a 10k pull-up.</text>
+<text x='50' y='1206' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#7f6000'>The unknown lines (2, 11, 13, 17, 18, 21, 22) are read-only here: safe whatever they are.</text>
+<text x='50' y='1224' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#7f6000'>If 11/13 prove to be the I2C temperature sensors, that's a small rev B change.</text>
+<rect x='10' y='10' width='1680' height='1380' rx='0' fill='none' stroke='#1a1a1a' stroke-width='1.5'/>
+<rect x='1140' y='1300' width='550' height='90' rx='0' fill='white' stroke='#1a1a1a' stroke-width='1.5'/>
+<polyline points='1140,1330 1690,1330' fill='none' stroke='#1a1a1a' stroke-width='1'/>
+<polyline points='1140,1360 1690,1360' fill='none' stroke='#1a1a1a' stroke-width='1'/>
+<text x='1150' y='1321' font-family='DejaVu Sans, Arial, sans-serif' font-size='14' text-anchor='start' font-weight='bold' fill='#1a1a1a'>connect-amp-revive  ·  ESP32 carrier board</text>
+<text x='1150' y='1351' font-family='DejaVu Sans, Arial, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Status inputs (5V-tolerant buffers)</text>
+<text x='1680' y='1351' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='end' font-weight='normal' fill='#1a1a1a'>Sheet 4 / 5</text>
+<text x='1150' y='1381' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Rev A  ·  2026-12-08  ·  DRAFT for review  ·  CERN-OHL-S-2.0</text>
+</svg>

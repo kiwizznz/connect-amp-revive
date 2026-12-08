@@ -6,7 +6,9 @@ A replacement "brain" board for the 2012-era Sonos **ZP120 / Connect:Amp**. It s
 
 ## Status
 
-**Rev 1, the "explorer" board, is designed but not yet manufactured.**
+**Rev 1, the "explorer" board, is on hold and won't be made.** It was more complex than the job needs. The current design is the simpler **carrier board, rev A** (draft): an ESP32-S3 DevKit and a PCM5102A DAC module on a 2-layer board. See [`hardware/carrier/`](hardware/carrier/README.md).
+
+Rev 1 (kept for reference) was the "explorer" design:
 
 The 32-pin board-to-board header between the CPU board and the amplifier is undocumented. Rev 1 maps it in software. Each unknown pin gets a pull-low driver, a pull-high driver, and a voltage readback through analog multiplexers into the ESP32's ADC. Fifteen candidate audio pins can also be fed a test tone from the on-board DAC through audio multiplexers. Every switch is off at power-up.
 
