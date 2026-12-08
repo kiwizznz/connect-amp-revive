@@ -1,0 +1,32 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 300' font-family='Helvetica,Arial,sans-serif'>
+<rect width='1100' height='300' fill='white'/>
+<defs><marker id='a' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#555'/></marker></defs>
+<rect x='10' y='40' width='220' height='150' rx='12' fill='#fff4e5' stroke='#888'/>
+<text x='120.0' y='72' font-size='17' font-weight='bold' text-anchor='middle'>Amp (in its case)</text>
+<text x='120.0' y='96' font-size='13' text-anchor='middle' fill='#444'>middle board's</text>
+<text x='120.0' y='116' font-size='13' text-anchor='middle' fill='#444'>32-pin header, 2.0 mm</text>
+<text x='120.0' y='136' font-size='13' text-anchor='middle' fill='#444'>CPU board removed</text>
+<rect x='300' y='40' width='220' height='150' rx='12' fill='#eef3fb' stroke='#888'/>
+<text x='410.0' y='72' font-size='17' font-weight='bold' text-anchor='middle'>21 jumper wires</text>
+<text x='410.0' y='96' font-size='13' text-anchor='middle' fill='#444'>2.0 mm female on the header</text>
+<text x='410.0' y='116' font-size='13' text-anchor='middle' fill='#444'>2.54 mm female on a</text>
+<text x='410.0' y='136' font-size='13' text-anchor='middle' fill='#444'>male pin strip</text>
+<rect x='590' y='40' width='220' height='150' rx='12' fill='#eef8ef' stroke='#888'/>
+<text x='700.0' y='72' font-size='17' font-weight='bold' text-anchor='middle'>Breadboard</text>
+<text x='700.0' y='96' font-size='13' text-anchor='middle' fill='#444'>4 x BC547 + 8 resistors</text>
+<text x='700.0' y='116' font-size='13' text-anchor='middle' fill='#444'>12 x 22k</text>
+<text x='700.0' y='136' font-size='13' text-anchor='middle' fill='#444'>(PCM5102 later)</text>
+<rect x='880' y='40' width='210' height='150' rx='12' fill='#f3eefb' stroke='#888'/>
+<text x='985.0' y='72' font-size='17' font-weight='bold' text-anchor='middle'>ESP32 dev board</text>
+<text x='985.0' y='96' font-size='13' text-anchor='middle' fill='#444'>your existing one</text>
+<text x='985.0' y='116' font-size='13' text-anchor='middle' fill='#444'>USB to the laptop</text>
+<text x='985.0' y='136' font-size='13' text-anchor='middle' fill='#444'>(power + serial log)</text>
+<line x1='232' y1='115' x2='296' y2='115' stroke='#555' stroke-width='2.5' marker-end='url(#a)'/>
+<text x='264.0' y='101' font-size='12' text-anchor='middle' fill='#555'>header</text>
+<line x1='522' y1='115' x2='586' y2='115' stroke='#555' stroke-width='2.5' marker-end='url(#a)'/>
+<text x='554.0' y='101' font-size='12' text-anchor='middle' fill='#555'>pin strip</text>
+<line x1='812' y1='115' x2='876' y2='115' stroke='#555' stroke-width='2.5' marker-end='url(#a)'/>
+<text x='844.0' y='101' font-size='12' text-anchor='middle' fill='#555'>jumpers</text>
+<text x='20' y='240' font-size='14' fill='#c62828' font-weight='bold'>Mains is inside the amp case: plug and unplug every wire with the amp's mains lead pulled out.</text>
+<text x='20' y='265' font-size='14' fill='#444'>Speakers off for the mapping run. The breadboard sits outside the case; the jumper wires (17 cm) reach out through the open lid.</text>
+</svg>
