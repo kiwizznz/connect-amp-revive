@@ -1,23 +1,45 @@
 // breadboard-probe.ino: map the unknown pins of the Connect:Amp 32-pin interconnect (J1)
 // from a breadboard rig. See hardware/breadboard/README.md for the wiring.
 //
-// Arduino IDE, board package "esp32" by Espressif, version 3.x.
+// Arduino IDE or arduino-cli, board package "esp32" by Espressif, version 3.x.
 // Works on an ESP32-S3 DevKitC-1 or a classic ESP32 DevKitC (WROOM-32); the pin table
-// is picked automatically. Serial Monitor at 115200 baud, line ending "Newline".
+// is picked automatically. No extra libraries.
 //
-// Commands (type then Enter):
+// Two ways to drive it:
+//   USB serial  115200 baud, line ending "Newline"
+//   Wi-Fi       the board joins your home network and answers at http://amp-probe.local/
+//               (or its IP address, printed on serial at start):
+//                 /cmd?c=s        run a command, plain-text reply
+//                 /log            watch events (input changes) since start, plain text
+//                 /log?since=N    only events after number N
+//                 /update         upload a new firmware .bin (over the air)
+//
+// Wi-Fi setup: on first start (or if your network can't be reached for 20 s, or if you
+// hold BOOT while pressing EN) the board makes its own network "amp-probe-setup"
+// (password "ampprobe"). Join it from a phone, open http://192.168.4.1/, pick your
+// network, type its password and press Save. The board stores it and restarts.
+// The password stays on the board; it is never printed.
+//
+// Commands:
 //   s          snapshot: every input pin's level, strong/weak, and voltage where the pin has an ADC
-//   w          watch on/off: print every input change with a timestamp (on at start)
+//   w          watch on/off: log every input change with a timestamp (on at start)
 //   p4 p5 p29 p31   pull that J1 control pin LOW for 3 seconds, then let it go
-//   h4 h5 h29 h31   hold that J1 control pin LOW until you type r
+//   h4 h5 h29 h31   hold that J1 control pin LOW until r (auto-release after 60 s)
 //   r          release all control pins (back to the safe state)
 //   tl tr tb   play a quiet 440 Hz tone on the left, right or both DAC outputs
 //   t0         stop the tone
+//   i          info: board, IP address, Wi-Fi signal, uptime
+//   wifi-reset forget the stored Wi-Fi network and restart into setup
 //
 // Safe state = every control transistor OFF = exactly as if the old CPU board were unplugged.
 // The amp board's own pull-ups then hold pins 4 and 5 high.
 
 #include <ESP_I2S.h>
+#include <WiFi.h>
+#include <WebServer.h>
+#include <ESPmDNS.h>
+#include <Preferences.h>
+#include <Update.h>
 #include <math.h>
 
 struct InPin  { uint8_t j1; int8_t gpio; bool pulls; bool adc; };
@@ -35,10 +57,11 @@ const int I2S_BCK = 15, I2S_LRCK = 16, I2S_DIN = 17;
 const char *BOARD = "ESP32-S3";
 #elif CONFIG_IDF_TARGET_ESP32
 // Classic ESP32 DevKitC (WROOM-32). GPIO34-39 are input-only and have no internal pulls.
+// Only ADC1 pins report voltages: ADC2 (GPIO4, 13, 14, 27...) can't be read while Wi-Fi is on.
 const OutPin OUTS[] = { {4, 32}, {5, 33}, {29, 21}, {31, 23} };
 const InPin  INS[]  = {
   {1, 34, false, true}, {2, 35, false, true}, {3, 36, false, true}, {6, 39, false, true},
-  {11, 4, true, true},  {13, 13, true, true}, {17, 14, true, true}, {18, 27, true, true},
+  {11, 4, true, false}, {13, 13, true, false},{17, 14, true, false},{18, 27, true, false},
   {21, 16, true, false},{22, 17, true, false},{30, 18, true, false},{32, 19, true, false},
 };
 const int I2S_BCK = 26, I2S_LRCK = 25, I2S_DIN = 22;
@@ -49,14 +72,43 @@ const char *BOARD = "ESP32 (classic)";
 
 const int N_OUT = sizeof(OUTS) / sizeof(OUTS[0]);
 const int N_IN  = sizeof(INS) / sizeof(INS[0]);
+const int BOOT_BUTTON = 0;
+const char *HOSTNAME = "amp-probe";
+const char *SETUP_SSID = "amp-probe-setup";
+const char *SETUP_PASS = "ampprobe";
+const uint32_t HOLD_LIMIT_MS = 60000;
 
 I2SClass i2s;
+WebServer web(80);
+Preferences prefs;
+bool setupMode = false;
 bool watching = true;
 int lastLevel[N_IN];
 bool outOn[N_OUT];            // true = that control transistor is on (J1 pin pulled low)
 char toneMode = '0';          // '0' off, 'l', 'r', 'b'
-uint32_t releaseAt = 0;       // millis() when a timed pull ends (0 = none)
+uint32_t releaseAt = 0;       // millis() when a pull ends (0 = none)
 String line;
+
+// ---- output: everything goes to serial, and to a reply buffer while a web command runs ----
+String *capture = nullptr;
+void out(const char *fmt, ...) {
+  char b[200];
+  va_list ap; va_start(ap, fmt); vsnprintf(b, sizeof(b), fmt, ap); va_end(ap);
+  Serial.print(b);
+  if (capture) *capture += b;
+}
+
+// ---- event log for watch mode, readable over Wi-Fi ----
+const int LOG_N = 200;
+String logLine[LOG_N];
+uint32_t logCount = 0;        // total events ever; event k is in logLine[k % LOG_N]
+void event(const char *fmt, ...) {
+  char b[120];
+  va_list ap; va_start(ap, fmt); vsnprintf(b, sizeof(b), fmt, ap); va_end(ap);
+  Serial.print(b);
+  logLine[logCount % LOG_N] = b;
+  logCount++;
+}
 
 void releaseAll() {
   for (int i = 0; i < N_OUT; i++) { digitalWrite(OUTS[i].gpio, LOW); outOn[i] = false; }  // transistor off
@@ -69,11 +121,11 @@ int findOut(int j1) {
 }
 
 // Strong or weak? Try the internal pull-down, then the pull-up. A pin that follows the
-// internal pull is floating or only weakly pulled (about 100k or more, through the 22k
+// internal pull is floating or only weakly pulled (about 100k or more, through the 20-22k
 // series resistor). A pin that keeps its level is actively driven or strongly pulled.
 const char *strength(const InPin &p, int &level) {
   level = digitalRead(p.gpio);
-  if (!p.pulls) return "n/a ";
+  if (!p.pulls) return "n/a   ";
   pinMode(p.gpio, INPUT_PULLDOWN); delay(5); int lo = digitalRead(p.gpio);
   pinMode(p.gpio, INPUT_PULLUP);   delay(5); int hi = digitalRead(p.gpio);
   pinMode(p.gpio, INPUT);          delay(5);
@@ -83,32 +135,30 @@ const char *strength(const InPin &p, int &level) {
 }
 
 void snapshot() {
-  Serial.println();
-  Serial.println("J1 pin  GPIO  level  drive   voltage at GPIO");
+  out("\nJ1 pin  GPIO  level  drive   voltage at GPIO\n");
   for (int i = 0; i < N_IN; i++) {
     int level;
     const char *s = strength(INS[i], level);
-    Serial.printf("  %2d     %2d     %s    %s  ", INS[i].j1, INS[i].gpio, level ? "HIGH" : "low ", s);
+    out("  %2d     %2d     %s    %s  ", INS[i].j1, INS[i].gpio, level ? "HIGH" : "low ", s);
     if (INS[i].adc) {
       uint32_t mv = analogReadMilliVolts(INS[i].gpio);
-      if (mv > 3000) Serial.printf("%4lu mV (3 V or more: clamped)\n", (unsigned long)mv);
-      else Serial.printf("%4lu mV\n", (unsigned long)mv);
+      out(mv > 3000 ? "%4lu mV (3 V or more: clamped)\n" : "%4lu mV\n", (unsigned long)mv);
     } else {
-      Serial.println("(no ADC on this GPIO)");
+      out("(no voltage reading on this GPIO)\n");
     }
     lastLevel[i] = level;
   }
-  Serial.print("Control transistors ON: ");
+  out("Control transistors ON: ");
   bool any = false;
-  for (int i = 0; i < N_OUT; i++) if (outOn[i]) { Serial.printf("J1-%d ", OUTS[i].j1); any = true; }
-  Serial.println(any ? "" : "none (safe state)");
+  for (int i = 0; i < N_OUT; i++) if (outOn[i]) { out("J1-%d ", OUTS[i].j1); any = true; }
+  out(any ? "\n" : "none (safe state)\n");
 }
 
 void watchInputs() {
   for (int i = 0; i < N_IN; i++) {
     int v = digitalRead(INS[i].gpio);
     if (v != lastLevel[i]) {
-      Serial.printf("[%8lu ms] J1-%d changed to %s\n", (unsigned long)millis(), INS[i].j1, v ? "HIGH" : "low");
+      event("[%8lu ms] J1-%d changed to %s\n", (unsigned long)millis(), INS[i].j1, v ? "HIGH" : "low");
       lastLevel[i] = v;
     }
   }
@@ -129,34 +179,168 @@ void pumpTone() {
   i2s.write((const uint8_t *)buf, sizeof(buf));
 }
 
+void info() {
+  out("%s, firmware built %s %s\n", BOARD, __DATE__, __TIME__);
+  if (setupMode) out("Wi-Fi: setup mode, network \"%s\", http://192.168.4.1/\n", SETUP_SSID);
+  else if (WiFi.status() == WL_CONNECTED)
+    out("Wi-Fi: connected, IP %s, http://%s.local/, signal %d dBm\n",
+        WiFi.localIP().toString().c_str(), HOSTNAME, WiFi.RSSI());
+  else out("Wi-Fi: not connected\n");
+  out("Uptime %lu s, %lu watch events logged\n", (unsigned long)(millis() / 1000), (unsigned long)logCount);
+}
+
 void command(String c) {
   c.trim(); c.toLowerCase();
   if (c.length() == 0) return;
   char k = c.charAt(0);
   if (c == "s") { snapshot(); return; }
-  if (c == "w") { watching = !watching; Serial.printf("watch %s\n", watching ? "on" : "off"); return; }
-  if (c == "r") { releaseAll(); Serial.println("All control pins released (safe state)."); return; }
+  if (c == "i") { info(); return; }
+  if (c == "w") { watching = !watching; out("watch %s\n", watching ? "on" : "off"); return; }
+  if (c == "r") { releaseAll(); out("All control pins released (safe state).\n"); return; }
+  if (c == "wifi-reset") {
+    prefs.begin("wifi", false); prefs.clear(); prefs.end();
+    out("Wi-Fi network forgotten. Restarting into setup mode.\n");
+    releaseAll(); delay(500); ESP.restart();
+  }
   if (k == 't' && c.length() == 2 && strchr("lrb0", c.charAt(1))) {
     toneMode = c.charAt(1);
     if (toneMode == '0') {                          // flush silence so the DMA doesn't loop the tone
       static const int16_t zeros[256 * 2] = {0};
       for (int i = 0; i < 8; i++) i2s.write((const uint8_t *)zeros, sizeof(zeros));
     }
-    Serial.printf("tone: %s\n", toneMode == '0' ? "off" : toneMode == 'l' ? "left" : toneMode == 'r' ? "right" : "both");
+    out("tone: %s\n", toneMode == '0' ? "off" : toneMode == 'l' ? "left" : toneMode == 'r' ? "right" : "both");
     return;
   }
   if ((k == 'p' || k == 'h') && c.length() > 1) {
     int idx = findOut(c.substring(1).toInt());
-    if (idx < 0) { Serial.println("Control pins are 4, 5, 29 and 31."); return; }
+    if (idx < 0) { out("Control pins are 4, 5, 29 and 31.\n"); return; }
     releaseAll();                                   // only ever one control pin at a time
     digitalWrite(OUTS[idx].gpio, HIGH);             // transistor on = J1 pin pulled low
     outOn[idx] = true;
-    Serial.printf("[%8lu ms] J1-%d pulled LOW%s\n", (unsigned long)millis(), OUTS[idx].j1,
-                  k == 'p' ? " for 3 s" : " (type r to release)");
-    if (k == 'p') releaseAt = millis() + 3000;
+    releaseAt = millis() + (k == 'p' ? 3000 : HOLD_LIMIT_MS);
+    event("[%8lu ms] J1-%d pulled LOW%s\n", (unsigned long)millis(), OUTS[idx].j1,
+          k == 'p' ? " for 3 s" : " (r to release, auto-release after 60 s)");
+    if (capture) *capture += logLine[(logCount - 1) % LOG_N];
     return;
   }
-  Serial.println("Commands: s, w, p4/p5/p29/p31, h4/h5/h29/h31, r, tl/tr/tb/t0");
+  out("Commands: s, i, w, p4/p5/p29/p31, h4/h5/h29/h31, r, tl/tr/tb/t0, wifi-reset\n");
+}
+
+// ---- web pages ----
+void sendText(const String &s) { web.send(200, "text/plain; charset=utf-8", s); }
+
+void handleRoot() {
+  if (setupMode) {
+    String h = F("<!doctype html><meta name=viewport content='width=device-width'>"
+                 "<h2>amp-probe Wi-Fi setup</h2><form method=post action=/save>"
+                 "<p>Network<br><select name=s>");
+    int n = WiFi.scanNetworks();
+    for (int i = 0; i < n; i++) {
+      String ss = WiFi.SSID(i);
+      ss.replace("&", "&amp;"); ss.replace("<", "&lt;"); ss.replace("'", "&#39;");
+      h += "<option value='" + ss + "'>" + ss + " (" + WiFi.RSSI(i) + " dBm)</option>";
+    }
+    h += F("</select><p>or type it<br><input name=t><p>Password<br><input name=p type=password>"
+           "<p><button>Save</button></form>");
+    web.send(200, "text/html; charset=utf-8", h);
+    return;
+  }
+  String s;
+  capture = &s; info(); s += "\n"; snapshot(); capture = nullptr;
+  s += F("\nUse /cmd?c=<command> (s, i, w, p4, h4, r, tl, t0 ...), /log, /update\n");
+  sendText(s);
+}
+
+void handleSave() {
+  String ssid = web.arg("t").length() ? web.arg("t") : web.arg("s");
+  if (!ssid.length()) { web.send(400, "text/plain", "No network chosen."); return; }
+  prefs.begin("wifi", false);
+  prefs.putString("ssid", ssid);
+  prefs.putString("pass", web.arg("p"));
+  prefs.end();
+  web.send(200, "text/plain", "Saved. Restarting and joining your network. "
+                              "Then open http://amp-probe.local/ from a computer on that network.");
+  delay(1000); ESP.restart();
+}
+
+void handleCmd() {
+  String s;
+  capture = &s; command(web.arg("c")); capture = nullptr;
+  sendText(s);
+}
+
+void handleLog() {
+  uint32_t since = web.hasArg("since") ? web.arg("since").toInt() : 0;
+  uint32_t first = logCount > LOG_N ? logCount - LOG_N : 0;
+  if (since < first) since = first;
+  String s;
+  for (uint32_t k = since; k < logCount; k++) s += String(k) + " " + logLine[k % LOG_N];
+  s += "next=" + String(logCount) + "\n";
+  sendText(s);
+}
+
+void handleUpdatePage() {
+  web.send(200, "text/html", F("<!doctype html><h2>amp-probe firmware update</h2>"
+    "<form method=post enctype=multipart/form-data><input type=file name=f accept=.bin>"
+    "<button>Upload</button></form>"));
+}
+
+void handleUpdateUpload() {
+  HTTPUpload &u = web.upload();
+  if (u.status == UPLOAD_FILE_START) {
+    releaseAll(); toneMode = '0';                   // safe state before flashing
+    Serial.printf("OTA: receiving %s\n", u.filename.c_str());
+    if (!Update.begin(UPDATE_SIZE_UNKNOWN)) Update.printError(Serial);
+  } else if (u.status == UPLOAD_FILE_WRITE) {
+    if (Update.write(u.buf, u.currentSize) != u.currentSize) Update.printError(Serial);
+  } else if (u.status == UPLOAD_FILE_END) {
+    if (Update.end(true)) Serial.printf("OTA: %u bytes, restarting\n", u.totalSize);
+    else Update.printError(Serial);
+  }
+}
+
+void handleUpdateDone() {
+  bool ok = !Update.hasError();
+  sendText(ok ? "Update OK, restarting.\n" : "Update FAILED, still on the old firmware.\n");
+  if (ok) { delay(500); ESP.restart(); }
+}
+
+void startWifi() {
+  prefs.begin("wifi", true);
+  String ssid = prefs.getString("ssid", ""), pass = prefs.getString("pass", "");
+  prefs.end();
+  pinMode(BOOT_BUTTON, INPUT_PULLUP);
+  bool forceSetup = digitalRead(BOOT_BUTTON) == LOW;
+
+  if (ssid.length() && !forceSetup) {
+    WiFi.mode(WIFI_STA);
+    WiFi.setHostname(HOSTNAME);
+    WiFi.setAutoReconnect(true);
+    WiFi.begin(ssid.c_str(), pass.c_str());
+    Serial.printf("Joining Wi-Fi \"%s\"", ssid.c_str());
+    for (int i = 0; i < 40 && WiFi.status() != WL_CONNECTED; i++) { delay(500); Serial.print("."); }
+    Serial.println();
+  }
+  if (WiFi.status() == WL_CONNECTED) {
+    MDNS.begin(HOSTNAME);
+    MDNS.addService("http", "tcp", 80);
+    Serial.printf("Wi-Fi OK: http://%s.local/ or http://%s/\n", HOSTNAME, WiFi.localIP().toString().c_str());
+  } else {
+    setupMode = true;
+    WiFi.disconnect(true);
+    WiFi.mode(WIFI_AP_STA);
+    WiFi.softAP(SETUP_SSID, SETUP_PASS);
+    Serial.printf("Wi-Fi setup mode: join \"%s\" (password \"%s\"), open http://192.168.4.1/\n",
+                  SETUP_SSID, SETUP_PASS);
+  }
+
+  web.on("/", handleRoot);
+  web.on("/save", HTTP_POST, handleSave);
+  web.on("/cmd", handleCmd);
+  web.on("/log", handleLog);
+  web.on("/update", HTTP_GET, handleUpdatePage);
+  web.on("/update", HTTP_POST, handleUpdateDone, handleUpdateUpload);
+  web.begin();
 }
 
 void setup() {
@@ -170,6 +354,7 @@ void setup() {
   if (!i2s.begin(I2S_MODE_STD, 44100, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_STEREO))
     Serial.println("I2S did not start (the DAC is optional for mapping).");
 
+  startWifi();
   snapshot();
   Serial.println("Type s for a snapshot, p4 to pull J1 pin 4 low for 3 s, r to release everything.");
 }
@@ -180,9 +365,10 @@ void loop() {
     if (ch == '\n' || ch == '\r') { command(line); line = ""; }
     else if (line.length() < 16) line += ch;
   }
+  web.handleClient();
   if (releaseAt && (int32_t)(millis() - releaseAt) >= 0) {
     releaseAll();
-    Serial.printf("[%8lu ms] released\n", (unsigned long)millis());
+    event("[%8lu ms] released\n", (unsigned long)millis());
   }
   if (watching) watchInputs();
   pumpTone();
