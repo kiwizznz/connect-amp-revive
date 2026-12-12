@@ -28,6 +28,7 @@
 //   r          release all control pins (back to the safe state)
 //   tl tr tb   play a quiet 440 Hz tone on the left, right or both DAC outputs
 //   t0         stop the tone
+//   f          raw flip count per input pin since start (spots floating or busy pins)
 //   i          info: board, IP address, Wi-Fi signal, uptime
 //   wifi-reset forget the stored Wi-Fi network and restart into setup
 //
@@ -84,6 +85,10 @@ Preferences prefs;
 bool setupMode = false;
 bool watching = true;
 int lastLevel[N_IN];
+const uint32_t DEBOUNCE_MS = 30;
+int candLevel[N_IN];
+uint32_t candSince[N_IN];
+uint32_t flips[N_IN];
 bool outOn[N_OUT];            // true = that control transistor is on (J1 pin pulled low)
 char toneMode = '0';          // '0' off, 'l', 'r', 'b'
 uint32_t releaseAt = 0;       // millis() when a pull ends (0 = none)
@@ -124,6 +129,7 @@ int findOut(int j1) {
 // internal pull is floating or only weakly pulled (about 100k or more, through the 20-22k
 // series resistor). A pin that keeps its level is actively driven or strongly pulled.
 const char *strength(const InPin &p, int &level) {
+  pinMode(p.gpio, INPUT); delay(2);               // an earlier analog read leaves the pin in ADC mode
   level = digitalRead(p.gpio);
   if (!p.pulls) return "n/a   ";
   pinMode(p.gpio, INPUT_PULLDOWN); delay(5); int lo = digitalRead(p.gpio);
@@ -142,11 +148,12 @@ void snapshot() {
     out("  %2d     %2d     %s    %s  ", INS[i].j1, INS[i].gpio, level ? "HIGH" : "low ", s);
     if (INS[i].adc) {
       uint32_t mv = analogReadMilliVolts(INS[i].gpio);
+      pinMode(INS[i].gpio, INPUT);                  // back to digital for the watch loop
       out(mv > 3000 ? "%4lu mV (3 V or more: clamped)\n" : "%4lu mV\n", (unsigned long)mv);
     } else {
       out("(no voltage reading on this GPIO)\n");
     }
-    lastLevel[i] = level;
+    lastLevel[i] = level; candLevel[i] = level; candSince[i] = millis();
   }
   out("Control transistors ON: ");
   bool any = false;
@@ -154,14 +161,24 @@ void snapshot() {
   out(any ? "\n" : "none (safe state)\n");
 }
 
+// Only log a change once the new level has held for DEBOUNCE_MS, so a floating pin
+// picking up mains hum doesn't flood the log. Each pin's flip count is kept as well.
+
 void watchInputs() {
+  uint32_t now = millis();
   for (int i = 0; i < N_IN; i++) {
     int v = digitalRead(INS[i].gpio);
-    if (v != lastLevel[i]) {
-      event("[%8lu ms] J1-%d changed to %s\n", (unsigned long)millis(), INS[i].j1, v ? "HIGH" : "low");
+    if (v != candLevel[i]) { candLevel[i] = v; candSince[i] = now; flips[i]++; continue; }
+    if (v != lastLevel[i] && now - candSince[i] >= DEBOUNCE_MS) {
+      event("[%8lu ms] J1-%d changed to %s\n", (unsigned long)now, INS[i].j1, v ? "HIGH" : "low");
       lastLevel[i] = v;
     }
   }
+}
+
+void flipReport() {
+  out("Raw flips per pin since start (high count = floating or a busy signal):\n");
+  for (int i = 0; i < N_IN; i++) out("  J1-%-2d %lu\n", INS[i].j1, (unsigned long)flips[i]);
 }
 
 // Quiet 440 Hz tone, about -20 dBFS: the PCM5102 is louder than the old DAC.
@@ -195,6 +212,7 @@ void command(String c) {
   char k = c.charAt(0);
   if (c == "s") { snapshot(); return; }
   if (c == "i") { info(); return; }
+  if (c == "f") { flipReport(); return; }
   if (c == "w") { watching = !watching; out("watch %s\n", watching ? "on" : "off"); return; }
   if (c == "r") { releaseAll(); out("All control pins released (safe state).\n"); return; }
   if (c == "wifi-reset") {
@@ -223,7 +241,7 @@ void command(String c) {
     if (capture) *capture += logLine[(logCount - 1) % LOG_N];
     return;
   }
-  out("Commands: s, i, w, p4/p5/p29/p31, h4/h5/h29/h31, r, tl/tr/tb/t0, wifi-reset\n");
+  out("Commands: s, i, f, w, p4/p5/p29/p31, h4/h5/h29/h31, r, tl/tr/tb/t0, wifi-reset\n");
 }
 
 // ---- web pages ----
