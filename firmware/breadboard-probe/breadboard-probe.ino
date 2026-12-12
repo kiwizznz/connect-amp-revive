@@ -28,6 +28,9 @@
 //   r          release all control pins (back to the safe state)
 //   c4 c5 c29 c31   combine: pull that pin LOW as well, keeping the others (auto-release after 120 s)
 //   u4 u5 u29 u31   un-pull just that pin
+//   d21 (any input pin with a normal GPIO)  drive that input GPIO HIGH, i.e. 3.3 V through the
+//              pin's 20-22k series resistor into J1 (auto-release after 120 s)
+//   x21        stop driving it (back to a plain input); r also stops every drive
 //   tl tr tb   play a quiet 440 Hz tone on the left, right or both DAC outputs
 //   v-40       tone level in dBFS, -60 to -10 (start: -40, about 20 mV at the DAC output)
 //   t0         stop the tone
@@ -93,6 +96,8 @@ int candLevel[N_IN];
 uint32_t candSince[N_IN];
 uint32_t flips[N_IN];
 bool outOn[N_OUT];            // true = that control transistor is on (J1 pin pulled low)
+bool drvOn[N_IN];             // true = that input GPIO is being driven HIGH by the probe (d command)
+uint32_t drvReleaseAt = 0;    // millis() when the drives end (0 = none)
 float toneAmp = 327.7f;       // -40 dBFS
 char toneMode = '0';          // '0' off, 'l', 'r', 'b'
 uint32_t releaseAt = 0;       // millis() when a pull ends (0 = none)
@@ -119,9 +124,20 @@ void event(const char *fmt, ...) {
   logCount++;
 }
 
+void releaseDrives() {
+  for (int i = 0; i < N_IN; i++) if (drvOn[i]) { pinMode(INS[i].gpio, INPUT); drvOn[i] = false; }
+  drvReleaseAt = 0;
+}
+
 void releaseAll() {
   for (int i = 0; i < N_OUT; i++) { digitalWrite(OUTS[i].gpio, LOW); outOn[i] = false; }  // transistor off
   releaseAt = 0;
+  releaseDrives();
+}
+
+int findIn(int j1) {
+  for (int i = 0; i < N_IN; i++) if (INS[i].j1 == j1) return i;
+  return -1;
 }
 
 int findOut(int j1) {
@@ -147,6 +163,7 @@ const char *strength(const InPin &p, int &level) {
 void snapshot() {
   out("\nJ1 pin  GPIO  level  drive   voltage at GPIO\n");
   for (int i = 0; i < N_IN; i++) {
+    if (drvOn[i]) { out("  %2d     %2d     DRIVEN HIGH by the probe (x%d to stop)\n", INS[i].j1, INS[i].gpio, INS[i].j1); continue; }
     int level;
     const char *s = strength(INS[i], level);
     out("  %2d     %2d     %s    %s  ", INS[i].j1, INS[i].gpio, level ? "HIGH" : "low ", s);
@@ -162,6 +179,7 @@ void snapshot() {
   out("Control transistors ON: ");
   bool any = false;
   for (int i = 0; i < N_OUT; i++) if (outOn[i]) { out("J1-%d ", OUTS[i].j1); any = true; }
+  for (int i = 0; i < N_IN; i++) if (drvOn[i]) { out("(input J1-%d driven HIGH) ", INS[i].j1); any = true; }
   out(any ? "\n" : "none (safe state)\n");
 }
 
@@ -171,6 +189,7 @@ void snapshot() {
 void watchInputs() {
   uint32_t now = millis();
   for (int i = 0; i < N_IN; i++) {
+    if (drvOn[i]) continue;
     int v = digitalRead(INS[i].gpio);
     if (v != candLevel[i]) { candLevel[i] = v; candSince[i] = now; flips[i]++; continue; }
     if (v != lastLevel[i] && now - candSince[i] >= DEBOUNCE_MS) {
@@ -254,6 +273,19 @@ void command(String c) {
     if (capture) *capture += logLine[(logCount - 1) % LOG_N];
     return;
   }
+  if ((k == 'd' || k == 'x') && c.length() > 1) {
+    int idx = findIn(c.substring(1).toInt());
+    if (idx < 0 || !INS[idx].pulls) { out("d/x work on input pins with a normal GPIO: 11, 13, 17, 18, 21, 22, 30, 32.\n"); return; }
+    if (k == 'd') { pinMode(INS[idx].gpio, OUTPUT); digitalWrite(INS[idx].gpio, HIGH); drvOn[idx] = true; }
+    else          { pinMode(INS[idx].gpio, INPUT); drvOn[idx] = false; }
+    bool any = false;
+    for (int i = 0; i < N_IN; i++) any |= drvOn[i];
+    drvReleaseAt = any ? millis() + 2 * HOLD_LIMIT_MS : 0;
+    event("[%8lu ms] J1-%d %s\n", (unsigned long)millis(), INS[idx].j1,
+          k == 'd' ? "driven HIGH by the probe (x or r stops it, auto-stop after 120 s)" : "no longer driven (input again)");
+    if (capture) *capture += logLine[(logCount - 1) % LOG_N];
+    return;
+  }
   if ((k == 'p' || k == 'h') && c.length() > 1) {
     int idx = findOut(c.substring(1).toInt());
     if (idx < 0) { out("Control pins are 4, 5, 29 and 31.\n"); return; }
@@ -266,7 +298,7 @@ void command(String c) {
     if (capture) *capture += logLine[(logCount - 1) % LOG_N];
     return;
   }
-  out("Commands: s, i, f, w, p4/p5/p29/p31, h4/h5/h29/h31, c4.., u4.., r, tl/tr/tb/t0, v-40, wifi-reset\n");
+  out("Commands: s, i, f, w, p4/p5/p29/p31, h4/h5/h29/h31, c4.., u4.., d21.., x21.., r, tl/tr/tb/t0, v-40, wifi-reset\n");
 }
 
 // ---- web pages ----
@@ -410,8 +442,13 @@ void loop() {
   }
   web.handleClient();
   if (releaseAt && (int32_t)(millis() - releaseAt) >= 0) {
-    releaseAll();
+    for (int i = 0; i < N_OUT; i++) { digitalWrite(OUTS[i].gpio, LOW); outOn[i] = false; }
+    releaseAt = 0;
     event("[%8lu ms] released\n", (unsigned long)millis());
+  }
+  if (drvReleaseAt && (int32_t)(millis() - drvReleaseAt) >= 0) {
+    releaseDrives();
+    event("[%8lu ms] input drives stopped\n", (unsigned long)millis());
   }
   if (watching) watchInputs();
   pumpTone();
