@@ -26,7 +26,10 @@
 //   p4 p5 p29 p31   pull that J1 control pin LOW for 3 seconds, then let it go
 //   h4 h5 h29 h31   hold that J1 control pin LOW until r (auto-release after 60 s)
 //   r          release all control pins (back to the safe state)
+//   c4 c5 c29 c31   combine: pull that pin LOW as well, keeping the others (auto-release after 120 s)
+//   u4 u5 u29 u31   un-pull just that pin
 //   tl tr tb   play a quiet 440 Hz tone on the left, right or both DAC outputs
+//   v-40       tone level in dBFS, -60 to -10 (start: -40, about 20 mV at the DAC output)
 //   t0         stop the tone
 //   f          raw flip count per input pin since start (spots floating or busy pins)
 //   i          info: board, IP address, Wi-Fi signal, uptime
@@ -90,6 +93,7 @@ int candLevel[N_IN];
 uint32_t candSince[N_IN];
 uint32_t flips[N_IN];
 bool outOn[N_OUT];            // true = that control transistor is on (J1 pin pulled low)
+float toneAmp = 327.7f;       // -40 dBFS
 char toneMode = '0';          // '0' off, 'l', 'r', 'b'
 uint32_t releaseAt = 0;       // millis() when a pull ends (0 = none)
 String line;
@@ -181,14 +185,14 @@ void flipReport() {
   for (int i = 0; i < N_IN; i++) out("  J1-%-2d %lu\n", INS[i].j1, (unsigned long)flips[i]);
 }
 
-// Quiet 440 Hz tone, about -20 dBFS: the PCM5102 is louder than the old DAC.
+// Quiet 440 Hz tone, -40 dBFS by default (v command changes it).
 void pumpTone() {
   static float phase = 0;
   static int16_t buf[256 * 2];
   if (toneMode == '0') return;
   const float step = 2.0f * (float)M_PI * 440.0f / 44100.0f;
   for (int i = 0; i < 256; i++) {
-    int16_t s = (int16_t)(3277.0f * sinf(phase));      // 3277 = 10% of full scale
+    int16_t s = (int16_t)(toneAmp * sinf(phase));
     phase += step; if (phase > 2.0f * (float)M_PI) phase -= 2.0f * (float)M_PI;
     buf[2 * i]     = (toneMode == 'l' || toneMode == 'b') ? s : 0;
     buf[2 * i + 1] = (toneMode == 'r' || toneMode == 'b') ? s : 0;
@@ -229,6 +233,27 @@ void command(String c) {
     out("tone: %s\n", toneMode == '0' ? "off" : toneMode == 'l' ? "left" : toneMode == 'r' ? "right" : "both");
     return;
   }
+  if (k == 'v' && c.length() > 1) {
+    float db = c.substring(1).toFloat();
+    if (db < -60) db = -60;
+    if (db > -10) db = -10;                         // never louder than -10 dBFS
+    toneAmp = 32767.0f * powf(10.0f, db / 20.0f);
+    out("tone level %.0f dBFS\n", db);
+    return;
+  }
+  if ((k == 'c' || k == 'u') && c.length() > 1) {
+    int idx = findOut(c.substring(1).toInt());
+    if (idx < 0) { out("Control pins are 4, 5, 29 and 31.\n"); return; }
+    digitalWrite(OUTS[idx].gpio, k == 'c' ? HIGH : LOW);
+    outOn[idx] = (k == 'c');
+    bool any = false;
+    for (int i = 0; i < N_OUT; i++) any |= outOn[i];
+    releaseAt = any ? millis() + 2 * HOLD_LIMIT_MS : 0;
+    event("[%8lu ms] J1-%d %s\n", (unsigned long)millis(), OUTS[idx].j1,
+          k == 'c' ? "pulled LOW (combined; r releases all, auto-release after 120 s)" : "released");
+    if (capture) *capture += logLine[(logCount - 1) % LOG_N];
+    return;
+  }
   if ((k == 'p' || k == 'h') && c.length() > 1) {
     int idx = findOut(c.substring(1).toInt());
     if (idx < 0) { out("Control pins are 4, 5, 29 and 31.\n"); return; }
@@ -241,7 +266,7 @@ void command(String c) {
     if (capture) *capture += logLine[(logCount - 1) % LOG_N];
     return;
   }
-  out("Commands: s, i, f, w, p4/p5/p29/p31, h4/h5/h29/h31, r, tl/tr/tb/t0, wifi-reset\n");
+  out("Commands: s, i, f, w, p4/p5/p29/p31, h4/h5/h29/h31, c4.., u4.., r, tl/tr/tb/t0, v-40, wifi-reset\n");
 }
 
 // ---- web pages ----
