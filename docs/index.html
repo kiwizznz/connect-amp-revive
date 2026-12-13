@@ -98,8 +98,8 @@ svg text{font-family:"Chakra Petch",sans-serif}
   <div class="top">
    <div>
     <h1>Giving a 2012 Sonos Connect:Amp a new brain</h1>
-    <p class="lede">The amplifier, power supply and buttons are fine. The computer board that ran them is obsolete. The plan is to swap that board for a simple ESP32, and the hard part is a 32-pin connector nobody has documented. Here's what we've worked out so far.</p>
-    <span class="wip">Work in progress · nothing built or tested yet</span>
+    <p class="lede">The amplifier, power supply and buttons are fine. The computer board that ran them is obsolete. The plan is to swap that board for a simple ESP32, and the hard part is a 32-pin connector nobody has documented. As of 13 December a breadboard ESP32 can switch the amp on, play audio through it and put it back in standby.</p>
+    <span class="wip">Work in progress · the amp now plays from a breadboard ESP32</span>
    </div>
    <div class="meter" aria-label="Project progress">
     <b id="pct">–</b> <span>through the plan</span>
@@ -139,7 +139,7 @@ svg text{font-family:"Chakra Petch",sans-serif}
 <section class="band" style="padding-top:0">
  <div class="wrap two">
   <div>
-   <h2>How we got here, in five days</h2>
+   <h2>How we got here, in ten days</h2>
    <ol class="tl" id="tl"></ol>
   </div>
   <div class="shot">
@@ -166,8 +166,8 @@ svg text{font-family:"Chakra Petch",sans-serif}
   <h2>Can you help?</h2>
   <ul class="help">
    <li><h3>Review the schematic</h3><p>It's small and deliberately boring: two modules, two buffers, four MOSFETs. Fresh eyes are welcome.</p></li>
-   <li><h3>Know the ZP120 inside?</h3><p>Notes or photos would settle the seven unknown pins, and which pin mutes the amp.</p></li>
-   <li><h3>Own a working unit?</h3><p>DC voltages on the 32-pin header, idle and playing, would answer most open questions at once.</p></li>
+   <li><h3>Know the ZP120 inside?</h3><p>Notes or photos would settle the remaining unknown pins (2, 11, 13, 18, 21, 22, 32) and what pin 31 does.</p></li>
+   <li><h3>Own a working unit?</h3><p>Logic levels on pins 29 and 31 at power-on and while playing would confirm the start-up sequence the old board used.</p></li>
    <li><h3>Layout and firmware</h3><p>The 2-layer routing is still to do. On the firmware side, the receiver stack (AirPlay, Squeezelite, Snapcast…) is still open.</p></li>
   </ul>
   <p style="margin-top:16px">Open an issue on <a href="https://github.com/kiwizznz/connect-amp-revive/issues">GitHub</a>.</p>
@@ -175,29 +175,29 @@ svg text{font-family:"Chakra Petch",sans-serif}
 </section>
 
 <footer class="band foot">
- <div class="wrap">Hobby project, not affiliated with, endorsed by or connected to Sonos, Inc. "Sonos", "ZP120" and "Connect:Amp" are its trademarks, used only to say what this fits. Hardware CERN-OHL-S-2.0, software MIT. Last updated 8 December 2026.</div>
+ <div class="wrap">Hobby project, not affiliated with, endorsed by or connected to Sonos, Inc. "Sonos", "ZP120" and "Connect:Amp" are its trademarks, used only to say what this fits. Hardware CERN-OHL-S-2.0, software MIT. Last updated 13 December 2026.</div>
 </footer>
 
 <script>
 {
 const PINS={
-1:["status","confirmed","Status input to the CPU","Traced to a 74LVC06 input on the old board, used as a 5V-tolerant buffer. 13.8k pull-up to 5V on the amp side."],
+1:["status","confirmed","Fault flag back to the CPU","Powered test: drops low when the amp's mute latches, and stays low until it is cleared. 13.8k pull-up to 5V on the amp side."],
 2:["unknown","unknown","Unknown, probably a status line","13.8k to 5V, matching pin 1. Read-only on the new board until a powered test says more."],
-3:["status","guess","Power-supply status","Stops at the middle board's supply circuit near the LM339 comparators. One of: supply fault, 36V low, 14V low."],
-4:["control","confirmed","CPU output: amp mute or amp power","Traced to a 74LVC06 open-drain output. 5.83k pull-up to 5V on the amp side. Which one it is gets settled in software."],
-5:["control","confirmed","CPU output: amp power or amp mute","Traced to a 74LVC06 open-drain output. 11.4k pull-up to 5V on the amp side."],
-6:["status","confirmed","Status input to the CPU","Traced to a 74LVC06 input, the twin of pin 1."],
+3:["status","probable","Power-supply or mute status","Stops at the middle board's supply circuit. Powered test: its voltage moves with play and mute."],
+4:["control","confirmed","Amp on / unmute: pull low to play","Powered test: holding it low unmutes the amp. Releasing it for a second also clears a latched mute. 5.83k pull-up to 5V."],
+5:["control","confirmed","Mute: pull low, and it latches","Powered test: a low pulse mutes the amp and it stays muted, even after release, until pin 4 is released and pulled low again. 11.4k pull-up to 5V."],
+6:["status","probable","Play/mute status","Traced to a 74LVC06 input, the twin of pin 1. Powered test: high while playing, low when muted."],
 7:["power","confirmed","+5V from the amp board","Beeps to the amp board's 5V test pad. Powers the new board."],
 8:["power","confirmed","+5V from the amp board","0 Ω to pin 7."],
-9:["ground","confirmed","Ground","0.10 Ω to pin 23 on the old CPU board. First guessed as +14V, and the meter set us straight."],
-10:["ground","confirmed","Ground","Joined to 9, 15, 16, 20."],
+9:["ground","confirmed","Second ground (must be joined)","0.10 Ω to pin 23 on the old CPU board, but on the amp side it is a separate ground sitting 1.7 V away. The old board joined the two. Left open, the amp stayed silent; joined, it played."],
+10:["ground","confirmed","Second ground","Joined to 9, 15, 16, 20. Tie this group to 23–25."],
 11:["unknown","unknown","Unknown, maybe I2C data","Matched pair with 13 at 540k. There are temperature sensors that would fit."],
-12:["audio","confirmed","Audio, channel A","Traced through a film cap on the middle board to the TC2001 input. Line level, single-ended."],
+12:["audio","confirmed","Audio, right speaker","Traced through a film cap on the middle board to the TC2001 input. Line level, single-ended. Powered test: plays on the right speaker."],
 13:["unknown","unknown","Unknown, maybe I2C clock","Matched pair with 11."],
-14:["audio","confirmed","Audio, channel B","Through the second film cap to the other TC2001 input."],
+14:["audio","confirmed","Audio, left speaker","Through the second film cap to the other TC2001 input. Powered test: plays on the left speaker."],
 15:["ground","confirmed","Ground","Joined to 9, 10, 16, 20."],
 16:["ground","confirmed","Ground","Joined to 9, 10, 15, 20."],
-17:["unknown","unknown","Unknown","Matched pair with 18, about 35 MΩ: effectively open when unpowered."],
+17:["status","probable","Play/mute status","Matched pair with 18, about 35 MΩ unpowered. Powered test: pulled hard low while playing, weak high when muted."],
 18:["unknown","unknown","Unknown","Matched pair with 17."],
 19:["nc","probable","+14V analog rail","Charges like a capacitor. Fed the old board's op-amps; the new board leaves it alone."],
 20:["ground","confirmed","Ground","Joined to 9, 10, 15, 16."],
@@ -209,20 +209,20 @@ const PINS={
 26:["nc","probable","Amp board's 3.3V rail","Beeps to the 3.3V pad. Not connected: the ESP32 board makes its own 3.3V."],
 27:["nc","probable","Amp board's 3.3V rail","As pin 26."],
 28:["nc","probable","Amp board's 3.3V rail","As pin 26."],
-29:["control","probable","36V enable or supply reset","Stops at the middle board. About 115k to the MC34067 Enable pin, through a transistor."],
-30:["status","guess","Power-supply status","Stops at the middle board's supply circuit."],
-31:["control","probable","Supply reset or 36V enable","The matched twin of 29: 114.5k to Enable."],
+29:["control","confirmed","36V enable: drive high to switch on","Powered test: pulling it to 5V through 1k brings the main 36V rail up within half a second (every speaker terminal goes from 6.6V to 18.2V). Pulling it low is standby. Nothing on the amp side pulls it up, so the new board must drive it high."],
+30:["status","probable","36V rail OK","Stops at the middle board's supply circuit. Powered test: low in standby, high whenever the 36V rail is up."],
+31:["control","guess","Second supply control, job unknown","The matched twin of 29: 114.5k to Enable. Powered test: pulling it low neither drops the rail nor clears a latched mute. Next: try driving it high."],
 32:["status","guess","Power-supply status","Stops at the middle board's supply circuit."]};
 const FN={power:["+5V","#c9a0ff"],ground:["Ground","#9aa7a0"],audio:["Audio","#5fd0e6"],control:["Control out","#f2c14e"],status:["Status in","#8fb6ff"],unknown:["Unknown","#ff6f59"],nc:["Not used","#3d6b54"]};
 const CF={confirmed:["Confirmed","#e0b04c"],probable:["Probable","#b9a26a"],guess:["Educated guess","#7f8f6a"],unknown:["Unknown","#ff6f59"]};
-const STEPS=[["Identify the boards and chips",1],["Map the 32-pin connector",.75],["Read the datasheets, set design rules",1],["Carrier schematic",.9],["PCB layout",.3],["Build and first powered test",0],["Firmware",0]];
+const STEPS=[["Identify the boards and chips",1],["Map the 32-pin connector",.9],["Read the datasheets, set design rules",1],["Breadboard rig and first powered test",1],["Carrier schematic",.9],["PCB layout",.3],["Build the carrier board",0],["Firmware",.1]];
 let mode="fn",sel=12;
 const $=id=>document.getElementById(id);
 const done=STEPS.reduce((a,s)=>a+s[1],0)/STEPS.length;
 $("pct").textContent=Math.round(done*100)+"%";
 $("steps").innerHTML=STEPS.map(([t,v])=>`<div class="step ${v>=1?"done":v>0?"half":"todo"}"><span class="dot"></span><span>${t}${v>0&&v<1?" (in progress)":""}</span></div>`).join("");
 const count=k=>Object.values(PINS).filter(p=>p[1]===k).length;
-$("stats").innerHTML=[[count("confirmed"),"pins confirmed"],[count("probable")+count("guess"),"probable or good guesses"],[count("unknown"),"still unknown"],["25","meter checks so far"],["70","parts on the new board"]].map(([n,t])=>`<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
+$("stats").innerHTML=[[count("confirmed"),"pins confirmed"],[count("probable")+count("guess"),"probable or good guesses"],[count("unknown"),"still unknown"],["4","pins that run the amp"],["70","parts on the new board"]].map(([n,t])=>`<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
 const col=n=>mode==="fn"?FN[PINS[n][0]][1]:CF[PINS[n][1]][1];
 function legend(){const L=mode==="fn"?FN:CF;$("legend").innerHTML=Object.values(L).map(([t,c])=>`<span><i class="sw" style="background:${c}"></i>${t}</span>`).join("")}
 function card(){const [f,c,title,ev]=PINS[sel];$("card").innerHTML=`<div class="num">Pin ${sel}</div><span class="tag" style="background:${FN[f][1]}">${FN[f][0]}</span><h3>${title}</h3><p>${ev}</p><small>Confidence: ${CF[c][0].toLowerCase()}. Click any pad, or use the arrow keys.</small>`}
@@ -259,7 +259,9 @@ const TL=[["4 Dec","Photos and chip hunt","Every chip on all three boards identi
 ["5 Dec","First measurements","Unpowered resistance readings on all 32 pins, and a complex 'explorer' board designed to map them in software."],
 ["6 Dec","A useful reality check","An electrical-engineer friend called the explorer board overkill and hard to read. Back to basics: trace the pins by hand, then build something simple.",1],
 ["7 Dec","Audio found","Datasheets read in full. Beep tests on the middle board proved pins 12 and 14 carry the audio, through two film caps."],
-["8 Dec","Outputs, inputs, and a surprise","The 74LVC06 traces found the control outputs (4, 5) and status inputs (1, 6). Five pins we'd labelled +14V turned out to be ground. The carrier schematic and KiCad project followed."]];
+["8 Dec","Outputs, inputs, and a surprise","The 74LVC06 traces found the control outputs (4, 5) and status inputs (1, 6). Five pins we'd labelled +14V turned out to be ground. The carrier schematic and KiCad project followed."],
+["12 Dec","Breadboard rig, but silence","An ESP32 on a breadboard, wired straight onto the 32-pin header, with a PCM5102 DAC. The audio reached the amp input, yet no combination of control pins made a sound.",1],
+["13 Dec","First sound, then full power","A review of the testing found the cause: the second ground group (9, 10, 15, 16, 20) was never joined. Once tied, holding pin 4 low played a tone. Pulling pin 29 high then switched on the 36V rail, and the ESP32 could take the amp in and out of standby."]];
 $("tl").innerHTML=TL.map(([d,t,p,f])=>`<li class="${f?"flip":""}"><time>${d}</time><span class="rail"></span><div><h3>${t}</h3><p>${p}</p></div></li>`).join("");
 legend();card();
 }
