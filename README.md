@@ -16,6 +16,7 @@ A replacement "brain" for the 2012-era Sonos **ZP120 / Connect:Amp**. The aim is
 |---|---|
 | Identify the boards and chips | ✅ Done ([hardware overview](#the-hardware)) |
 | Map the 32-pin header between the CPU board and the amp | 🟡 Mostly done. Power, ground, audio and the 4 control outputs are known; 7 pins are still unknown ([pin map](docs/pin-map.md)) |
+| **Breadboard test rig** to map the last pins with an ESP32 dev board and jumper wires | 🟡 Guide and test sketch ready, not built yet ([breadboard rig](hardware/breadboard/README.md)) |
 | Read the amp-side datasheets and set design rules | ✅ Done ([datasheet notes](docs/datasheet-notes.md)) |
 | Rev 1 "explorer" board | ⏸ On hold, won't be made: too complex ([why](hardware/rev1/README.md)) |
 | **Carrier board rev A**: block diagram, schematic, KiCad project | 🟡 Draft, out for review ([carrier](hardware/carrier/README.md), [KiCad project](hardware/carrier/kicad/)) |
@@ -79,6 +80,7 @@ docs/
   datasheet-notes.md    amp-side chips, datasheet links, design rules
   images/               annotated photos of each connector, with pin numbers
 hardware/
+  breadboard/           breadboard test rig: wiring guide and figures
   carrier/              current design: block diagram, schematic PDF/SVG, BOM, notes
   rev1/                 on-hold explorer board (KiCad, fab files, sims, fit-check model)
 firmware/               (to come)

@@ -2,6 +2,10 @@
 
 ESP32-S3 firmware for the [carrier board](../hardware/carrier/README.md).
 
+## Breadboard probe (now)
+
+[`breadboard-probe/`](breadboard-probe/) is a small Arduino sketch for the [breadboard test rig](../hardware/breadboard/README.md). It runs on an ESP32-S3 or classic ESP32 dev board, logs every unknown pin and pulls one control pin at a time.
+
 ## First job: a bring-up and mapping tool
 
 Run it with the speakers disconnected. It will:
