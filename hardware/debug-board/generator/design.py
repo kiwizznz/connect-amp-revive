@@ -7,7 +7,8 @@ through a 32-way 2.0 mm IDC ribbon, so pin n here is pin n on the amp.
 
 # ------------------------------------------------------------------ J1: amp header
 # kind: sig = signal line (goes to the patch panel), pwr = +5V from the amp,
-# gnd = logic ground, agnd = the amp's ground group (9-group), tp = test pad only, nc = not connected
+# gnd = logic ground, agnd = the amp's ground group (9-group), tp = test pad only, nc = not connected,
+# pol = ribbon polarity check only (pins 8 and 25 light a green/red LED pair and feed nothing else)
 J1 = {
     1: ("sig", "FAULT", "Fault flag: low only when the amp latched a fault (13.8k pull-up to 5V, amp side)"),
     2: ("sig", "?", "Unknown, never changed in tests (13.8k pull-up to 5V, amp side)"),
@@ -16,7 +17,7 @@ J1 = {
     5: ("sig", "MUTE", "Pull LOW = mute, latches (11.4k pull-up, amp side)"),
     6: ("sig", "PLAY", "Follows play (status)"),
     7: ("pwr", "+5V", "+5V from the amp"),
-    8: ("pwr", "+5V", "+5V from the amp"),
+    8: ("pol", "+5V", "+5V from the amp: polarity check LED only (5V is taken from pin 7)"),
     9: ("agnd", "AGND", "Amp ground group (9, 10, 15, 16, 20)"),
     10: ("agnd", "AGND", "Amp ground group"),
     11: ("sig", "?", "Unknown, high-Z pair with 13 (~1.8 V, follows the rail); I2C scan found nothing"),
@@ -33,7 +34,7 @@ J1 = {
     22: ("sig", "?", "Unknown"),
     23: ("gnd", "GND", "Logic ground"),
     24: ("gnd", "GND", "Logic ground"),
-    25: ("gnd", "GND", "Logic ground"),
+    25: ("pol", "GND", "Logic ground: polarity check LED only (ground is taken from 23, 24)"),
     26: ("tp", "3V3_AMP", "Amp-board 3.3V rail: test pad only"),
     27: ("nc", "3V3_AMP", "Amp-board 3.3V rail: not connected"),
     28: ("nc", "3V3_AMP", "Amp-board 3.3V rail: not connected"),
@@ -43,6 +44,10 @@ J1 = {
     32: ("sig", "PSU?", "2.26 V with the rail on, floats in standby"),
 }
 TP_NETS = {19: "AMP_14VA", 26: "AMP_3V3"}
+# A reversed ribbon maps pin n to pin 33 - n. Taking 5V from pin 7 alone and ground from 23 and 24
+# alone means a reversed ribbon bridges no two amp rails; pins 8 (5V) and 25 (GND) then swap ends
+# and light the red LED instead of the green one.
+POL_NETS = {8: "POL_A", 25: "POL_B"}
 
 # ------------------------------------------------------------------ patch panel
 # (J1 pin, default function) in panel order. A jumper on each pair gives the known map.
@@ -64,8 +69,11 @@ INPUTS = {f"IN{i}": ("gpio", i) for i in range(1, 11)}      # GPIO1-10 = ADC1_CH
 INPUTS["IN11"] = ("exp", "P1_4")
 INPUTS["IN12"] = ("exp", "P1_5")
 INPUT_PULLUP_FITTED = {"IN8": "10k fitted: bias for the J1-21 thermistor"}
+# the expander (TCA6416A) has no internal pulls: 100k pull-downs keep IN11/IN12 defined
+# when their jumper is off
+INPUT_PULLDOWN = {"IN11": "100k", "IN12": "100k"}
 
-# ------------------------------------------------------------------ I/O expander (PCAL6416A, I2C 0x20)
+# ------------------------------------------------------------------ I/O expander (TCA6416A, I2C 0x20)
 EXPANDER = {
     "P0_0": "PL1_CTL", "P0_1": "PL2_CTL", "P0_2": "PL3_CTL", "P0_3": "PL4_CTL",
     "P0_4": "DH1_CTL", "P0_5": "DH2_CTL", "P0_6": "DH3_CTL", "P0_7": "DH4_CTL",
@@ -107,6 +115,9 @@ PANEL_TEXT = {1: "MUTE", 2: "LED_GRN", 3: "LED_ORG", 4: "LED_WHT", 5: "LED_RED",
 BUTTONS = [("FP_MUTE", "BTN_MUTE", "mute"), ("FP_VOLUP", "BTN_VOLUP", "volume up"),
            ("FP_VOLDN", "BTN_VOLDN", "volume down")]
 
+# logic-analyser header (not fitted): the I2S and I2C lines on 2.54 mm pins
+LOGIC = {1: "I2S_MCLK", 2: "I2S_BCK", 3: "I2S_LRCK", 4: "I2S_DOUT", 5: "I2S_DIN", 6: "I2C_SDA", 7: "I2C_SCL", 8: "GND"}
+
 # ------------------------------------------------------------------ expansion header J (2x6)
 EXPANSION = {1: "+3V3", 2: "+5V", 3: "GND", 4: "GND", 5: "I2C_SDA", 6: "I2C_SCL", 7: "UART_TX",
              8: "UART_RX", 9: "GPIO48", 10: "EXP_P16", 11: "EXP_P17", 12: "GND"}
@@ -116,6 +127,13 @@ MIC = {1: "+3V3", 2: "GND", 3: "MIC_SCK", 4: "MIC_WS", 5: "MIC_SD", 6: "GND"}
 def check():
     sig = sorted(p for p, (k, *_) in J1.items() if k == "sig")
     assert sorted(p for p, _ in PATCH) == sig, "every signal line must be on the patch panel once"
+    # reversed ribbon (pin n -> 33 - n): no multi-pin power net of ours may join two amp rails
+    rails = {p: J1[p][0] for p in J1}
+    for kind in ("pwr", "gnd"):
+        mine = [p for p, k in rails.items() if k == kind]
+        landed = {J1[33 - p][1] for p in mine}
+        assert len(landed) == 1 or kind == "gnd" and landed <= {"AGND"}, (kind, landed)
+    assert {rails[33 - p] for p in POL_NETS} == {"pol"}, "the polarity pins must swap with each other"
     funcs = [f for _, f in PATCH] + SPARE_DRIVERS
     assert len(funcs) == len(set(funcs))
     assert sorted(f for f in funcs if f.startswith("IN")) == sorted(INPUTS)

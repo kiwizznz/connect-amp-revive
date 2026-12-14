@@ -101,6 +101,8 @@ ESP, J1, PATCH = roles["ESP32"], roles["J1"], roles["PATCH"]
 # J1: every pin has the job the pin map gives it
 for p, (kind, short, desc) in D.J1.items():
     want = {"sig": f"J1_{p}", "pwr": "+5V_AMP", "gnd": "GND", "agnd": "AMP_AGND"}.get(kind)
+    if kind == "pol":
+        want = D.POL_NETS[p]
     if kind == "tp":
         want = D.TP_NETS[p]
     if kind == "nc":
@@ -121,28 +123,39 @@ expect(roles["JP2"], 2, "GND")
 for nm in ("AMP_14VA", "AMP_3V3"):
     if len(knets[nm]) != 2:
         errors.append(f"{nm} should only reach J1 and its test pad: {sorted(knets[nm])}")
-# power path: +5V_AMP -> JP1 -> F1 -> (TVS) -> LM66100 -> +5V; USB VBUS -> Schottky -> +5V
-JP1, F, U_ID = roles["JP1"], roles["F_IN"], roles["IDEAL_DIODE"]
+# power path: JP1 picks the source (1 = amp 5V, 3 = USB VBUS), centre -> F1 -> +5V
+JP1, F = roles["JP1"], roles["F_IN"]
 expect(JP1, 1, "+5V_AMP")
+expect(JP1, 3, "VBUS")
 if net(JP1, 2) != net(F, 1):
-    errors.append("JP1 must feed the fuse")
-vin = net(F, 2)
-expect(U_ID, 1, vin)
-expect(roles["TVS"], 1, vin)
-expect(roles["TVS"], 2, "GND")
-expect(U_ID, 6, "+5V")
-expect(U_ID, 3, "+5V")          # CE tied to VOUT: always on, reverse-current blocking
-expect(U_ID, 2, "GND")
-expect(U_ID, 5, "GND")
-expect(roles["D_USB"], 1, "+5V")
-expect(roles["D_USB"], 2, "VBUS")
+    errors.append("JP1's centre pin must feed the fuse")
+if len(knets.get(net(JP1, 2), ())) != 2:
+    errors.append(f"JP1 centre net should reach only the fuse: {sorted(knets.get(net(JP1, 2), ()))}")
+expect(F, 2, "+5V")
 expect(roles["USB"], "A4", "VBUS")
 expect(roles["USB_ESD"], 5, "VBUS")
-LDO = roles["LDO"]
-expect(LDO, 1, "+5V")
-expect(LDO, 3, "+5V")
-expect(LDO, 5, "+3V3")
-expect(LDO, 2, "GND")
+vb = {r for r, p in knets["VBUS"]}
+if vb != {roles["USB"], roles["USB_ESD"], JP1}:
+    errors.append(f"VBUS must reach only the USB-C socket, its ESD part and JP1: {sorted(vb)}")
+amp5 = {r for r, p in knets["+5V_AMP"] if not r.startswith("TP")}
+if not {J1, JP1} <= amp5 or len(amp5) != 3:
+    errors.append(f"+5V_AMP should reach J1-7, JP1, its LED resistor and a test pad only: {sorted(knets['+5V_AMP'])}")
+for role, out in (("LDO", "+3V3"), ("LDO_A", "+3V3A")):
+    expect(roles[role], 1, "+5V")
+    expect(roles[role], 3, "+5V")
+    expect(roles[role], 5, out)
+    expect(roles[role], 2, "GND")
+# ribbon polarity check: POL_A -> 1k -> X; green LED X -> POL_B, red LED POL_B -> X
+RP, DOK, DREV = roles["R_POL"], roles["LED_POL_OK"], roles["LED_POL_REV"]
+if {net(RP, 1), net(RP, 2)} != {"POL_A", net(DOK, 2)}:
+    errors.append("R_POL must join POL_A to the green LED's anode")
+expect(DOK, 1, "POL_B")
+expect(DREV, 2, "POL_B")
+if net(DREV, 1) != net(DOK, 2):
+    errors.append("the red LED's cathode must sit on the green LED's anode (anti-parallel pair)")
+for nm in ("POL_A", "POL_B"):
+    if {r for r, p in knets[nm]} - {J1, RP, DOK, DREV}:
+        errors.append(f"{nm} must feed only the polarity LEDs: {sorted(knets[nm])}")
 # ESP32 module: every pad by name
 from sexp import pins as sympins, resolved
 special = {"EN": "ESP_EN", "TXD0": "UART_TX", "RXD0": "UART_RX", "GND": "GND", "3V3": "+3V3"}
@@ -162,11 +175,24 @@ for a, b in D.SERIES.items():
 between("ADC_DOUT", "I2S_DIN", "33R")
 # DAC
 DAC = roles["DAC"]
-for num, w in ((1, "+3V3"), (8, "+3V3"), (20, "+3V3"), (3, "GND"), (9, "GND"), (19, "GND"), (10, "GND"),
+for num, w in ((1, "+3V3"), (8, "+3V3A"), (20, "+3V3"), (3, "GND"), (9, "GND"), (19, "GND"), (10, "GND"),
                (11, "GND"), (12, "GND"), (16, "GND"), (13, "I2S_BCK"), (14, "I2S_DOUT"), (15, "I2S_LRCK"),
                (17, "DAC_XSMT")):
     expect(DAC, num, w)
 between("DAC_XSMT", "GND", "100k")
+a3 = {r for r, p in knets["+3V3A"]}
+if not a3 <= {DAC, roles["LDO_A"]} | {r for r in comps if r.startswith("C")}:
+    errors.append(f"+3V3A must feed only the DAC's AVDD: {sorted(knets['+3V3A'])}")
+# DAC outputs: OUTx -> 470R -> node (2.2nF) -> 1k -> DAC_x (DNP 1k shunt pad)
+for num, nm in ((6, "DAC_L"), (7, "DAC_R")):
+    rp = roles[f"R_{nm}"]
+    node = [n for n in (net(rp, 1), net(rp, 2)) if n != nm]
+    if len(node) != 1 or comps[rp]["value"] != "1k" or nm not in (net(rp, 1), net(rp, 2)):
+        errors.append(f"{nm}: expected a 1k from the filter node to {nm}")
+        continue
+    between(net(DAC, num), node[0], "470R")
+    between(node[0], "GND", "2.2nF")
+    between(nm, "GND", "1k")
 # ADC: slave mode, I2S format, clocks shared with the DAC
 ADC = roles["ADC"]
 for num, w in ((3, "+5VA"), (4, "+3V3"), (2, "GND"), (5, "GND"), (10, "GND"), (11, "GND"), (12, "GND"),
@@ -176,20 +202,25 @@ expect(roles["FB_5VA"], 1, "+5V")
 expect(roles["FB_5VA"], 2, "+5VA")
 expect(roles["SENSE"], 1, "SENSE_L_IN")
 expect(roles["SENSE"], 2, "SENSE_R_IN")
-# speaker-sense divider: 100k from the terminal, 8.2k to GND on the same node, 1uF on to the ADC
+# speaker sense: terminal -> 100nF/100V -> 100k (1206) -> node (15k to +3V3, 15k to GND, 1nF, clamp) -> 1uF -> ADC
 for side in ("L", "R"):
-    hi = [r for r, c in comps.items() if c["value"] == "100k" and f"SENSE_{side}_IN" in
-          {nm for (rr, p), nm in pin2net.items() if rr == r}]
-    if len(hi) != 1:
-        errors.append(f"SENSE_{side}: expected one 100k from the terminal, found {hi}")
+    chv, rh = roles[f"C_SENSE_IN_{side}"], roles[f"R_SENSE_IN_{side}"]
+    if f"SENSE_{side}_IN" not in (net(chv, 1), net(chv, 2)) or comps[chv]["fields"].get("LCSC") != "C28233":
+        errors.append(f"SENSE_{side}: the 100 V cap must come first, straight off the terminal")
+    m = [n for n in (net(chv, 1), net(chv, 2)) if n != f"SENSE_{side}_IN"][0]
+    if m not in (net(rh, 1), net(rh, 2)) or comps[rh]["value"] != "100k":
+        errors.append(f"SENSE_{side}: the 100k must follow the cap")
         continue
-    node = [nm for (rr, p), nm in pin2net.items() if rr == hi[0] and nm != f"SENSE_{side}_IN"][0]
-    between(node, "GND", "8.2k")
+    if comps[rh]["fp"] != "Resistor_SMD:R_1206_3216Metric":
+        errors.append(f"{rh} should be 1206 (sees up to 36 V steps)")
+    if len(knets[m]) != 2:
+        errors.append(f"SENSE_{side}: nothing else may touch the cap-100k node: {sorted(knets[m])}")
+    node = [n for n in (net(rh, 1), net(rh, 2)) if n != m][0]
+    between(node, "GND", "15k")
+    between(node, "+3V3", "15k")
     between(node, "GND", "1nF")
     if not any(v == "1uF" for _, v in two_pin_parts(node, f"ADC_VIN{side}")):
         errors.append(f"SENSE_{side}: no 1uF from the divider to the ADC")
-    if comps[hi[0]]["fp"] != "Resistor_SMD:R_1206_3216Metric":
-        errors.append(f"{hi[0]} should be 1206 (sees up to 36 V)")
 # mic
 for pin, n in D.MIC.items():
     expect(roles["MIC"], pin, n)
@@ -238,6 +269,9 @@ for i in range(1, 5):
 # input channels
 for name, (kind, where) in D.INPUTS.items():
     between(name, f"{name}_S", "20k")
+    between(f"{name}_S", "GND", "1nF")
+    if name in D.INPUT_PULLDOWN:
+        between(f"{name}_S", "GND", D.INPUT_PULLDOWN[name])
     between(name, "+3V3", "10k")     # pad (fitted only on IN8)
     dio = [r for (r, p), nm in pin2net.items() if nm == f"{name}_S" and p == "3" and comps[r]["value"] == "BAT54S"]
     if len(dio) != 1:
@@ -250,6 +284,12 @@ for name in D.INPUTS:
     for r, v in two_pin_parts(name, "+3V3"):
         if (r in dnp) == (name in D.INPUT_PULLUP_FITTED):
             errors.append(f"{r} on {name}: fitted/DNP state is wrong")
+# status LED and logic-analyser header
+if not any(v == "1k" for _, v in two_pin_parts("GPIO48", net([r for (r, p), nm in pin2net.items()
+                                                                 if nm == "GPIO48" and r.startswith("R")][0], 2))):
+    errors.append("GPIO48 should drive a 1k + LED")
+for pin, n in D.LOGIC.items():
+    expect(roles["LOGIC"], pin, n)
 # front panel
 for p, n in D.PANEL.items():
     expect("J2", p, n)

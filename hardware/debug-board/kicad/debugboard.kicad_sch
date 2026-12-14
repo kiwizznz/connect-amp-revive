@@ -1,12 +1,12 @@
 (kicad_sch
   (version 20230121)
   (generator eeschema)
-  (uuid "0e628f5d-a21f-49d1-9930-ba6899e6fed8")
+  (uuid "3ff47872-adc3-5370-892d-2ef29ff3c223")
   (paper "A3")
   (title_block
-    (title "ESP32 debug board, rev B (draft for review)")
-    (date "2026-12-14")
-    (rev "B draft")
+    (title "ESP32 debug board, rev B")
+    (date "2026-12-15")
+    (rev "B")
     (company "connect-amp-revive: ESP32 debug board for the Sonos ZP120 / Connect:Amp")
     (comment 1 "Not affiliated with Sonos, Inc.  CERN-OHL-S-2.0"))
   (lib_symbols)
@@ -19,7 +19,7 @@
       (type solid))
     (fill
       (color 0 0 0 0))
-    (uuid "0e284600-48f8-4bfa-b6a3-8955c97f5983")
+    (uuid "144685db-15ed-52a1-af68-e5bd1a328b34")
     (property
       "Sheetname"
       "Amp connector and patch panel"
@@ -40,7 +40,7 @@
       (project
         "debugboard"
         (path
-          "/0e628f5d-a21f-49d1-9930-ba6899e6fed8"
+          "/3ff47872-adc3-5370-892d-2ef29ff3c223"
           (page "2")))))
   (sheet
     (at 30.48 73.66)
@@ -51,7 +51,7 @@
       (type solid))
     (fill
       (color 0 0 0 0))
-    (uuid "a4a090ac-44ab-4e12-8ce3-24ff094e14b4")
+    (uuid "a8485391-3fe8-5122-93ed-cd4281b5b7c8")
     (property
       "Sheetname"
       "Power"
@@ -72,7 +72,7 @@
       (project
         "debugboard"
         (path
-          "/0e628f5d-a21f-49d1-9930-ba6899e6fed8"
+          "/3ff47872-adc3-5370-892d-2ef29ff3c223"
           (page "3")))))
   (sheet
     (at 30.48 96.52)
@@ -83,7 +83,7 @@
       (type solid))
     (fill
       (color 0 0 0 0))
-    (uuid "7f62f78f-d6a2-43fb-adff-78ab33d32156")
+    (uuid "5e3443bb-edec-5acd-9e30-a47f316a0b5f")
     (property
       "Sheetname"
       "ESP32-S3 module, USB and expansion"
@@ -104,7 +104,7 @@
       (project
         "debugboard"
         (path
-          "/0e628f5d-a21f-49d1-9930-ba6899e6fed8"
+          "/3ff47872-adc3-5370-892d-2ef29ff3c223"
           (page "4")))))
   (sheet
     (at 30.48 119.38)
@@ -115,7 +115,7 @@
       (type solid))
     (fill
       (color 0 0 0 0))
-    (uuid "8a95b5be-1dba-4957-a72a-d33dff0bd929")
+    (uuid "bdebedcb-14b1-5cd0-af8b-84eee81f8f89")
     (property
       "Sheetname"
       "Audio: DAC, speaker-sense ADC, mic"
@@ -136,7 +136,7 @@
       (project
         "debugboard"
         (path
-          "/0e628f5d-a21f-49d1-9930-ba6899e6fed8"
+          "/3ff47872-adc3-5370-892d-2ef29ff3c223"
           (page "5")))))
   (sheet
     (at 30.48 142.24)
@@ -147,7 +147,7 @@
       (type solid))
     (fill
       (color 0 0 0 0))
-    (uuid "a8a4b756-19bc-42be-aa04-fd5966798a19")
+    (uuid "97152ebe-6e01-53dd-9bfa-736ada2d622b")
     (property
       "Sheetname"
       "Drivers and I/O expander"
@@ -168,7 +168,7 @@
       (project
         "debugboard"
         (path
-          "/0e628f5d-a21f-49d1-9930-ba6899e6fed8"
+          "/3ff47872-adc3-5370-892d-2ef29ff3c223"
           (page "6")))))
   (sheet
     (at 30.48 165.1)
@@ -179,7 +179,7 @@
       (type solid))
     (fill
       (color 0 0 0 0))
-    (uuid "29633331-a72e-448e-8b87-86cb8ac95050")
+    (uuid "7cedfcbf-75b8-59e6-9aa9-1e4c06dcf631")
     (property
       "Sheetname"
       "Input channels and front panel"
@@ -200,17 +200,17 @@
       (project
         "debugboard"
         (path
-          "/0e628f5d-a21f-49d1-9930-ba6899e6fed8"
+          "/3ff47872-adc3-5370-892d-2ef29ff3c223"
           (page "7")))))
   (text
-    "ESP32 debug board, rev B (draft for review)"
+    "ESP32 debug board, rev B"
     (at 130 50.8 0)
     (effects
       (font
         (size 3 3)
         bold)
       (justify left top))
-    (uuid "4f950019-63a7-4dfd-a3c7-3dc1dbcfce7c"))
+    (uuid "9d9bae3e-d1be-5292-a066-0ed0e1fd9102"))
   (text
     "Replaces the CPU board of a Sonos ZP120 / Connect:Amp while the remaining pins are learned in\nsoftware. Keeps the unit's amplifier, power supply and front panel. Not affiliated with Sonos, Inc."
     (at 130 57.6 0)
@@ -218,7 +218,7 @@
       (font
         (size 1.8 1.8))
       (justify left top))
-    (uuid "fb5a3d58-bf4a-43ba-b54b-1a9d09ad384b"))
+    (uuid "d0d250e9-7885-584b-a9ae-0efb59717502"))
   (text
     "Sits outside the case on standoffs, joined to the middle board by a 32-way 2.0 mm ribbon. Every amp\nsignal line goes through a jumper patch panel, so pins can be re-mapped with a jumper lead."
     (at 130 65.36 0)
@@ -226,15 +226,15 @@
       (font
         (size 1.8 1.8))
       (justify left top))
-    (uuid "a58ae005-8a5e-4d4c-8808-9d0aea692e20"))
+    (uuid "a538a819-892b-5166-8772-98f184308baf"))
   (text
-    "Parts: ESP32-S3-WROOM-1U-N8R8, PCM5102A DAC, PCM1808 speaker-sense ADC, PCAL6416A I/O expander,\n74AHCT244 5V buffer, 4x 2N7002, LM66100 ideal diode, AP2112K-3.3 LDO, USB-C. SMD parts carry an\nLCSC number for JLCPCB assembly; connectors get theirs at order time."
+    "Parts: ESP32-S3-WROOM-1U-N8R8, PCM5102A DAC, PCM1808 speaker-sense ADC, TCA6416A I/O expander,\n74AHCT244 5V buffer, 4x 2N7002, 2x AP2112K-3.3 LDO, USB-C. 5V comes from the amp or USB (jumper JP1).\nEvery SMD part carries an LCSC number for JLCPCB assembly."
     (at 130 73.12 0)
     (effects
       (font
         (size 1.8 1.8))
       (justify left top))
-    (uuid "15948926-eb48-4aae-8ce6-6e0e9ce5a38d"))
+    (uuid "94713088-3368-5d56-aa2f-d292ba4612f2"))
   (text
     "Nets that cross sheets use global labels. J1 pin numbers follow docs/pin-map.md."
     (at 130 83.76 0)
@@ -242,7 +242,7 @@
       (font
         (size 1.8 1.8))
       (justify left top))
-    (uuid "ce48b64f-1473-4753-9fba-413913c8106f"))
+    (uuid "9e878975-029f-5982-8310-dfd513241e2e"))
   (sheet_instances
     (path
       "/"
