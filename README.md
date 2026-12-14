@@ -8,7 +8,7 @@ A replacement "brain" for the 2012-era Sonos **ZP120 / Connect:Amp**. The aim is
 
 > 🚧 **Work in progress.** The header is mapped (on a breadboard rig with a real amp). The next board, a **debug board**, is a schematic draft out for review: **not laid out, not ordered**.
 >
-> **[Project page with an interactive pin map](https://kiwizznz.github.io/connect-amp-revive/)** · **[View the KiCad schematic and board in your browser (KiCanvas)](https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2Fkiwizznz%2Fconnect-amp-revive%2Ftree%2Fmain%2Fhardware%2Fcarrier%2Fkicad)**. No install needed.
+> **[Project page with an interactive pin map](https://kiwizznz.github.io/connect-amp-revive/)** · **[View the debug board schematic in your browser (KiCanvas)](https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2Fkiwizznz%2Fconnect-amp-revive%2Ftree%2Fmain%2Fhardware%2Fdebug-board%2Fkicad)**. No install needed.
 
 ## Where it's up to (14 Dec 2026)
 
