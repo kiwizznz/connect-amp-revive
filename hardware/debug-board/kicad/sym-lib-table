@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "debugboard")(type "KiCad")(uri "${KIPRJMOD}/debugboard.kicad_sym")(options "")(descr "Debug board parts"))
+)
