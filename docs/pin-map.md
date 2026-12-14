@@ -33,14 +33,14 @@ Confidence: **confirmed** = traced or measured directly; **probable** = strong i
 | 1 | Status to the CPU: **mute-latch flag** (low = latched) | confirmed (powered) | Traced to a 74LVC06 input. HIGH while playing; drops to ~0.23 V when a mute from 5 has latched; HIGH again once the latch is cleared |
 | 6 | Status to the CPU: tracks amp on/mute | confirmed (powered) | Traced to a 74LVC06 input. HIGH (≥3 V) while playing, ~0.14 V when muted or with 4 released |
 | 29 | **36V rail enable, active-high** (low = standby) | confirmed (powered) | Stops on the middle board; ~115 k to the MC34067's Enable pin. Released it floats at ~0 V, so it needs a pull-up (the old CPU board supplied one). With 1k to 5V, all four speaker terminals sit at ~18.2 V (half of 36 V); pulling it low against the 1k drops them to 6.6 V (standby) and 30 goes low; releasing it brings the rail back |
-| 31 | Power-supply control, role unknown | — | Stops on the middle board. Released it floats at ~0 V. Pulling it low does not drop the 36V rail, and a 1 s low pulse does not clear the mute latch. Only visible effect: J1-3 shifts slightly |
-| 3 | Status: tracks amp on/mute | probable (powered) | Stops on the middle board near the LM339 comparators. HIGH (≥3 V) while playing; ~0.6–1.6 V otherwise. Rises from ~1.16 to ~1.61 V while 31 is pulled low |
+| 31 | Power-supply control, role unknown | — | Stops on the middle board. Released it floats at ~0 V. Powered: held high (5V via 1k, from power-up) or pulled low, it changes nothing we can see: the 36V rail, the other pins and the sound stay the same. A 1 s low pulse does not clear the mute latch |
+| 3 | Status: tracks amp on/mute | probable (powered) | Stops on the middle board near the LM339 comparators. HIGH (≥3 V) while playing. Otherwise it drifts by itself, anywhere from ~0.14 to ~1.6 V, with no clear link to the 36V rail or to 31 |
 | 30 | **36V rail status** (HIGH = rail up) | probable (powered) | Stops on the middle board near the LM339s. Strong low with the rail off, weak HIGH with it on; unaffected by mute |
-| 32 | Power-supply status, maybe 14V undervoltage | guess | Stops on the middle board near the LM339s. Reads weak HIGH in every powered test so far |
-| 11, 13 | Maybe I2C to temperature sensors | guess | Matched pair, 540 k to 5V. Powered: weak HIGH with the 36V rail on, weak low in standby |
+| 32 | Power-supply status, maybe 14V undervoltage | guess | Stops on the middle board near the LM339s. Metered ~2.26 V with the rail on (one reading) and jumping around in standby, so it seems to float when the rail is off. Weakly driven |
+| 11, 13 | Unknown; I2C not shown | guess | Matched pair, 540 k to 5V. Powered: ~1.8 V with the 36V rail on, low in standby, high impedance in both (the ESP32's ~45k pull-up overrides them). No device answered an I2C scan (0x08–0x77, both ways round, rail on and standby), through 20k or 1k. That makes I2C less likely but does not rule it out: a sensor may not accept these levels, or may need another signal first |
 | 2 | Status line | guess | 13.8 k to 5V, matching pin 1 |
-| 17 | Status: tracks amp on/mute (strong low = playing) | probable (powered) | ~35 MΩ unpowered. Powered: strong low while playing, weak HIGH when muted or with 4 released |
-| 18 | Unknown | — | ~35 MΩ unpowered (matched with 17). Strong low in every powered test so far |
+| 17 | Status: tracks amp on/mute (strong low = playing) | probable (powered) | ~35 MΩ unpowered. Powered: strong low while playing, weak HIGH when muted or with 4 released. Read strong low while muted once, with the speakers unplugged (see below) |
+| 18 | Unknown | — | ~35 MΩ unpowered (matched with 17). Strong low in every powered test with speakers connected; weak HIGH the one time they were unplugged (see below) |
 | 21 | Unknown | — | The only pin with a pull-down (8.86 k to ground) |
 | 22 | Unknown | — | Reads like a capacitor both ways |
 
@@ -49,7 +49,8 @@ Pins 4 and 5 are **not** wired straight to the TC2001's MUTE pin (~21 MΩ), so a
 ## Still open
 
 - The exact job of 2, 11, 13, 21 and 22.
-- The job of 31 (it neither drops the 36V rail nor clears the mute latch), 18 and 32.
+- The job of 31 (no visible effect high or low), 18 and 32.
+- Whether 17 and 18 report the speaker load: repeat the reading with the speakers unplugged.
 - The pinout of the 10-pin front-panel ribbon (J15007): 3 buttons and a status LED.
 
 The carrier board reads every unknown pin and never drives one. The first powered test then answers most of these in software. See [`hardware/carrier/README.md`](../hardware/carrier/README.md).
@@ -69,6 +70,12 @@ Tested with the ESP32 breadboard probe in place of the CPU board, and a PCM5102 
 - **Background crackle:** a faint crackle is audible whenever the amp is unmuted, even with no tone, and stops when muted. That points to noise picked up on the breadboard audio wiring (likely from the ESP32's Wi-Fi), not a fault in the amp.
 - The channel map (12 → right, 14 → left) holds with the 36V rail on.
 - **Standby:** with the 1k pull-up fitted, the probe pulling 29 low puts the amp in standby (terminals 6.6 V, 30 low); releasing it restores the 36V rail (18.2 V). Note that the amp powers up with the rail on, before the ESP32 boots; a carrier board should default 29 to standby.
+
+### 14 Dec 2026
+
+- **I2C scan of 11/13:** no device answered (details in the pin table).
+- **31 held high:** rail still 18.2 V at the speaker terminals, tone plays as before.
+- **17 and 18 exchanged their usual muted levels once** (17 strong low, 18 weak HIGH), with the speakers unplugged and the rail on. They were back to normal after a power cycle with the speakers connected and 31 still high. Seen once, so treat a link to the speaker load as a lead, not a finding.
 
 The day-by-day tone-test log is kept outside the repo, in `dac-picture/tonetest-2026-12-12.log`.
 
