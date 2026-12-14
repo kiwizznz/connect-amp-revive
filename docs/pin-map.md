@@ -51,7 +51,7 @@ Pins 4 and 5 are **not** wired straight to the TC2001's MUTE pin (~21 MΩ), so a
 - The exact job of 2, 11, 13, 21 and 22.
 - The job of 31 (no visible effect high or low) and 32.
 - Whether 17 and 18 react to a speaker being plugged or unplugged while the amp is on (every test so far used a power cycle), and what 18 does when unmuted with a speaker missing.
-- Front-panel ribbon J15007: which button is which, which LED colour is which, and what ribbon 10 does (see below).
+- Front-panel ribbon J15007: what ribbon 10 (red wire) does, and the LED series resistors on the old board.
 
 The carrier board reads every unknown pin and never drives one. The first powered test then answers most of these in software. See [`hardware/carrier/README.md`](../hardware/carrier/README.md).
 
@@ -63,21 +63,21 @@ The carrier board reads every unknown pin and never drives one. The first powere
 
 | Ribbon pin | Role | Confidence | Evidence |
 |---|---|---|---|
-| 1 | Button input | probable | 6.9 k to ground (after a climb), no fixed path to 3.3V; matches 8 and 9 |
-| 2 | LED drive | probable | Collector of PNP T1 (top "2F" MMBT2907A beside J15503) |
-| 3 | LED drive | probable | Collector of PNP T2 |
-| 4 | LED drive | probable | Collector of PNP T3 |
-| 5 | LED drive | probable | Collector of PNP T4 |
+| 1 | **Mute button** (closes to ground) | confirmed | Front-panel cable: beeps to 6 when mute is pressed. 6.9 k to ground on the CPU-board side |
+| 2 | **Green LED** behind the mute button (anode) | confirmed | Diode mode to 6: 1.85 V, glows green. Collector of PNP T1 |
+| 3 | **Orange LED**, front status LED (anode) | confirmed | Glows orange in diode mode (reads OL). Collector of PNP T2 |
+| 4 | **White LED**, front status LED (anode) | confirmed | Glows white in diode mode (reads OL). Collector of PNP T3 |
+| 5 | **Red LED** (anode) | confirmed | Diode mode to 6: 1.71 V, glows red. Collector of PNP T4 |
 | 6, 7 | Ground | confirmed | Beep to J15503 9, 10, 15, 16, 20, 23, 24, 25 and to the 74LVC06 ground |
-| 8 | Button input | probable | 6.9 k to ground, like 1 and 9 |
-| 9 | Button input | probable | 6.9 k to ground, like 1 and 8 |
-| 10 | Unknown | — | Open to ground and to 3.3V in Ohms and diode mode, both directions. Possibly not connected on this board |
+| 8 | **Volume up button** (closes to ground) | confirmed | Beeps to 6 when pressed |
+| 9 | **Volume down button** (closes to ground) | confirmed | Beeps to 6 when pressed |
+| 10 | Unknown, probably unused | — | Open to ground and 3.3V on the CPU board. This is the cable's **red** wire |
 
 No ribbon pin reaches J15503 except ground, and none reaches the 74LVC06 (U15508). The buttons and LEDs go to the CPU on inner layers.
 
-The PNPs source current into the LEDs (high-side switches), so the LEDs return to ground through 6/7 on the front board. Three button lines plus four LED lines fit the firmware (mute/play, volume up, volume down, and a multi-colour status LED plus the mute light). Which button and which colour is which is easiest to settle in software on the new board, or by beeping the front-panel board itself.
+The buttons are active low: each one shorts its line to ground, so the new board needs pull-ups (the ESP32's internal ones work). The LEDs are common-cathode to ground; the old board drives each anode from 3.3V through a PNP high-side switch (and presumably a series resistor), so the new board drives each LED line high through a resistor, from a GPIO or a small high-side switch.
 
-For the carrier: route ribbon 1, 8, 9 and 10 to GPIOs with pull-up and pull-down pads, and drive 2 to 5 with high-side switches (or GPIO plus series resistor after checking the LED current).
+For the carrier: route ribbon 1, 8 and 9 to GPIOs with pull-ups, 10 to a spare GPIO or a test pad, and 2 to 5 through series resistors (start around 330R to 1k, check brightness).
 
 ## Powered findings (12–13 Dec 2026)
 
