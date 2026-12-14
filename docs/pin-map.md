@@ -39,8 +39,8 @@ Confidence: **confirmed** = traced or measured directly; **probable** = strong i
 | 32 | Power-supply status, maybe 14V undervoltage | guess | Stops on the middle board near the LM339s. Metered ~2.26 V with the rail on (one reading) and jumping around in standby, so it seems to float when the rail is off. Weakly driven |
 | 11, 13 | Unknown; I2C not shown | guess | Matched pair, 540 k to 5V. Powered: ~1.8 V with the 36V rail on, low in standby, high impedance in both (the ESP32's ~45k pull-up overrides them). No device answered an I2C scan (0x08–0x77, both ways round, rail on and standby), through 20k or 1k. That makes I2C less likely but does not rule it out: a sensor may not accept these levels, or may need another signal first |
 | 2 | Status line | guess | 13.8 k to 5V, matching pin 1 |
-| 17 | Status: tracks amp on/mute (strong low = playing) | probable (powered) | ~35 MΩ unpowered. Powered: strong low while playing, weak HIGH when muted or with 4 released. Read strong low while muted once, with the speakers unplugged (see below) |
-| 18 | Unknown | — | ~35 MΩ unpowered (matched with 17). Strong low in every powered test with speakers connected; weak HIGH the one time they were unplugged (see below) |
+| 17 | Status: **left speaker connected** while muted (weak HIGH = connected, strong low = out) | probable (powered) | ~35 MΩ unpowered. Tested with the speakers unplugged one at a time (see below). Valid only while muted: it also goes strong low whenever the amp is unmuted |
+| 18 | Status: **right speaker connected** while muted (strong low = connected, weak HIGH = out) | probable (powered) | ~35 MΩ unpowered (matched with 17). Opposite sense to 17. Tested with the speakers unplugged one at a time (see below). Strong low when unmuted with both speakers in |
 | 21 | Unknown | — | The only pin with a pull-down (8.86 k to ground) |
 | 22 | Unknown | — | Reads like a capacitor both ways |
 
@@ -49,8 +49,8 @@ Pins 4 and 5 are **not** wired straight to the TC2001's MUTE pin (~21 MΩ), so a
 ## Still open
 
 - The exact job of 2, 11, 13, 21 and 22.
-- The job of 31 (no visible effect high or low), 18 and 32.
-- Whether 17 and 18 report the speaker load: repeat the reading with the speakers unplugged.
+- The job of 31 (no visible effect high or low) and 32.
+- Whether 17 and 18 react to a speaker being plugged or unplugged while the amp is on (every test so far used a power cycle), and what 18 does when unmuted with a speaker missing.
 - The pinout of the 10-pin front-panel ribbon (J15007): 3 buttons and a status LED.
 
 The carrier board reads every unknown pin and never drives one. The first powered test then answers most of these in software. See [`hardware/carrier/README.md`](../hardware/carrier/README.md).
@@ -67,7 +67,7 @@ Tested with the ESP32 breadboard probe in place of the CPU board, and a PCM5102 
 - **Mute latch:** with 4 low and the tone playing, pulling 5 low mutes; releasing 5 does *not* unmute (1 goes low as the latch flag). Releasing 4 for ~1 s and pulling it low again restores the sound. Same behaviour with the rail on or off.
 - Pulling 3 high (5V via 1k) changed nothing.
 - **Start-up / shut-down order (pops):** turning the 36V rail on while unmuted gave a couple of pops; turning it on while muted, then unmuting ~3 s later, gave one pop. Muting gave a slight pop; going to standby while muted gave none. Firmware should therefore: rail on (release 29) while muted → wait → unmute (4 low); and mute (release 4) → standby (29 low). The rail-status line 30 goes HIGH within ≤0.4 s of releasing 29 and drops within a few seconds of pulling it low.
-- **Background crackle:** a faint crackle is audible whenever the amp is unmuted, even with no tone, and stops when muted. That points to noise picked up on the breadboard audio wiring (likely from the ESP32's Wi-Fi), not a fault in the amp.
+- **Background crackle:** a faint crackle is audible whenever the amp is unmuted, even with no tone, and stops when muted. We first blamed the breadboard audio wiring; the 14 Dec checks below don't support that as the main cause.
 - The channel map (12 → right, 14 → left) holds with the 36V rail on.
 - **Standby:** with the 1k pull-up fitted, the probe pulling 29 low puts the amp in standby (terminals 6.6 V, 30 low); releasing it restores the 36V rail (18.2 V). Note that the amp powers up with the rail on, before the ESP32 boots; a carrier board should default 29 to standby.
 
@@ -75,7 +75,20 @@ Tested with the ESP32 breadboard probe in place of the CPU board, and a PCM5102 
 
 - **I2C scan of 11/13:** no device answered (details in the pin table).
 - **31 held high:** rail still 18.2 V at the speaker terminals, tone plays as before.
-- **17 and 18 exchanged their usual muted levels once** (17 strong low, 18 weak HIGH), with the speakers unplugged and the rail on. They were back to normal after a power cycle with the speakers connected and 31 still high. Seen once, so treat a link to the speaker load as a lead, not a finding.
+- **17 and 18 report which speakers are connected.** Muted, 36V rail on, with a mains power cycle between steps:
+
+  | Speakers | 17 | 18 |
+  |---|---|---|
+  | Both in | weak HIGH | strong low |
+  | Left out | strong low | strong low |
+  | Right out | weak HIGH | weak HIGH |
+  | Both out | strong low | weak HIGH |
+
+  The levels went back to normal once both speakers were reconnected. Firmware can use this to warn about a missing speaker, but only while muted.
+- **Crackle checks** (unmuted, no tone, judged by ear):
+  - A second ground jumper from 10 to the breadboard ground made no clear difference.
+  - With the audio jumpers unplugged from 12 and 14 at the header, the crackle was still there, though quiet. So it does not come mainly through the DAC or its wires.
+  - Still possible: noise from the amp or its power supply, noise through the shared ground or control wires, or pickup on the open inputs. Next check: 12 and 14 joined to ground at the header, which removes input pickup.
 
 The day-by-day tone-test log is kept outside the repo, in `dac-picture/tonetest-2026-12-12.log`.
 
