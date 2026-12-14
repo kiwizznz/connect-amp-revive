@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "filename": "debugboard.kicad_pro",
+    "version": 1
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.2,
+        "min_track_width": 0.2,
+        "min_through_hole_diameter": 0.3
+      }
+    }
+  },
+  "sheets": [
+    [
+      "0e628f5d-a21f-49d1-9930-ba6899e6fed8",
+      ""
+    ]
+  ]
+}

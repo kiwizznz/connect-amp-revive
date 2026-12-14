@@ -1,0 +1,272 @@
+"""Checks KiCad's own netlist against what the generator meant to draw, and against design.py.
+
+    kicad-cli sch export netlist -o /tmp/debugboard.net ../kicad/debugboard.kicad_sch
+    python3 netcheck.py /tmp/debugboard.net ../kicad/intent.json ../kicad/roles.json
+
+Part 1 compares every net with the generator's record (intent.json): same pins, same name,
+nothing merged or split. Part 2 checks the design rules that matter (design.py tables,
+power path, strapping of the audio chips, driver defaults).
+"""
+import json
+import sys
+from collections import defaultdict
+
+import design as D
+from sexp import find, find1, parse
+
+net_path, intent_path, roles_path = sys.argv[1:4]
+x = parse(open(net_path).read())[0]
+intent = json.load(open(intent_path))
+roles = json.load(open(roles_path))
+
+knets = {}
+pin2net = {}
+for n in find(find1(x, "nets"), "net"):
+    name = find1(n, "name")[1].lstrip("/")
+    nodes = set()
+    for d in find(n, "node"):
+        ref, pin = find1(d, "ref")[1], find1(d, "pin")[1]
+        if ref.startswith("#"):
+            continue
+        nodes.add((ref, pin))
+        pin2net[(ref, pin)] = name
+    knets[name] = nodes
+comps = {}
+for c in find(find1(x, "components"), "comp"):
+    ref = find1(c, "ref")[1]
+    fields = {}
+    fl = find1(c, "fields")
+    if fl:
+        for f in find(fl, "field"):
+            fields[find1(f, "name")[1]] = f[2] if len(f) > 2 else ""
+    comps[ref] = {"value": find1(c, "value")[1], "fp": (find1(c, "footprint") or [None, ""])[1], "fields": fields}
+
+errors = []
+
+# ---------------------------------------------------------------- part 1: KiCad nets == intent
+seen = set()
+for g in intent["groups"]:
+    pins = {tuple(p) for p in g["pins"]}
+    names = {pin2net.get(p, "<missing>") for p in pins}
+    label = g["net"] or f"unnamed group {sorted(pins)[:3]}"
+    if len(names) != 1:
+        errors.append(f"{label}: split across KiCad nets {sorted(names)}")
+        continue
+    name = names.pop()
+    seen.add(name)
+    have = knets.get(name, set())
+    if have != pins:
+        errors.append(f"{label}: KiCad net {name} has extra {sorted(have - pins)}, lacks {sorted(pins - have)}")
+    if g["net"] and name != g["net"]:
+        errors.append(f"{g['net']} is named {name} in KiCad")
+for r, p in intent["nc"]:
+    name = pin2net.get((r, p))
+    if name is not None and len(knets[name]) != 1:
+        errors.append(f"{r}.{p} should be unconnected, is on {name} with {sorted(knets[name])}")
+for name, nodes in knets.items():
+    if name not in seen and len(nodes) > 1:
+        errors.append(f"KiCad net {name} {sorted(nodes)} was not drawn on purpose")
+if set(comps) != set(intent["parts"]):
+    errors.append(f"part lists differ: {sorted(set(comps) ^ set(intent['parts']))}")
+
+
+# ---------------------------------------------------------------- part 2: design rules
+def net(ref, pin):
+    return pin2net.get((ref, str(pin)), "<none>")
+
+
+def expect(ref, pin, name):
+    got = net(ref, pin)
+    if got != name:
+        errors.append(f"{ref}.{pin}: expected {name}, got {got}")
+
+
+def two_pin_parts(a, b):
+    """2-pin parts between nets a and b (either way round)."""
+    out = []
+    for ref, c in comps.items():
+        ns = {p: nm for (r, p), nm in pin2net.items() if r == ref}
+        if len(ns) == 2 and set(ns.values()) == {a, b}:
+            out.append((ref, c["value"]))
+    return out
+
+
+def between(a, b, value, count=1):
+    got = [v for _, v in two_pin_parts(a, b)]
+    if got.count(value) != count:
+        errors.append(f"expected {count}x {value} between {a} and {b}, found {got}")
+
+
+ESP, J1, PATCH = roles["ESP32"], roles["J1"], roles["PATCH"]
+# J1: every pin has the job the pin map gives it
+for p, (kind, short, desc) in D.J1.items():
+    want = {"sig": f"J1_{p}", "pwr": "+5V_AMP", "gnd": "GND", "agnd": "AMP_AGND"}.get(kind)
+    if kind == "tp":
+        want = D.TP_NETS[p]
+    if kind == "nc":
+        if not net(J1, p).startswith("unconnected"):
+            errors.append(f"J1.{p} should be unconnected")
+    else:
+        expect(J1, p, want)
+# patch panel and test row
+for k, (n, func) in enumerate(D.PATCH, start=1):
+    expect(PATCH, 2 * k - 1, f"J1_{n}")
+    expect(PATCH, 2 * k, func)
+    expect(roles["TAPROW"], k, f"J1_{n}")
+for i, f in enumerate(D.SPARE_DRIVERS, start=1):
+    expect(roles["SPAREHDR"], i, f)
+expect(roles["JP2"], 1, "AMP_AGND")
+expect(roles["JP2"], 2, "GND")
+# no amp rail can reach anything but a test pad
+for nm in ("AMP_14VA", "AMP_3V3"):
+    if len(knets[nm]) != 2:
+        errors.append(f"{nm} should only reach J1 and its test pad: {sorted(knets[nm])}")
+# power path: +5V_AMP -> JP1 -> F1 -> (TVS) -> LM66100 -> +5V; USB VBUS -> Schottky -> +5V
+JP1, F, U_ID = roles["JP1"], roles["F_IN"], roles["IDEAL_DIODE"]
+expect(JP1, 1, "+5V_AMP")
+if net(JP1, 2) != net(F, 1):
+    errors.append("JP1 must feed the fuse")
+vin = net(F, 2)
+expect(U_ID, 1, vin)
+expect(roles["TVS"], 1, vin)
+expect(roles["TVS"], 2, "GND")
+expect(U_ID, 6, "+5V")
+expect(U_ID, 3, "+5V")          # CE tied to VOUT: always on, reverse-current blocking
+expect(U_ID, 2, "GND")
+expect(U_ID, 5, "GND")
+expect(roles["D_USB"], 1, "+5V")
+expect(roles["D_USB"], 2, "VBUS")
+expect(roles["USB"], "A4", "VBUS")
+expect(roles["USB_ESD"], 5, "VBUS")
+LDO = roles["LDO"]
+expect(LDO, 1, "+5V")
+expect(LDO, 3, "+5V")
+expect(LDO, 5, "+3V3")
+expect(LDO, 2, "GND")
+# ESP32 module: every pad by name
+from sexp import pins as sympins, resolved
+special = {"EN": "ESP_EN", "TXD0": "UART_TX", "RXD0": "UART_RX", "GND": "GND", "3V3": "+3V3"}
+for p in sympins(resolved("RF_Module", "ESP32-S3-WROOM-1")):
+    nm = p["name"]
+    if nm in special:
+        expect(ESP, p["num"], special[nm])
+        continue
+    g = int(nm[2:])
+    if g in D.NC_GPIO:
+        if not net(ESP, p["num"]).startswith("unconnected"):
+            errors.append(f"U1 IO{g} should be open")
+    else:
+        expect(ESP, p["num"], D.GPIO[g])
+for a, b in D.SERIES.items():
+    between(a, b, "33R")
+between("ADC_DOUT", "I2S_DIN", "33R")
+# DAC
+DAC = roles["DAC"]
+for num, w in ((1, "+3V3"), (8, "+3V3"), (20, "+3V3"), (3, "GND"), (9, "GND"), (19, "GND"), (10, "GND"),
+               (11, "GND"), (12, "GND"), (16, "GND"), (13, "I2S_BCK"), (14, "I2S_DOUT"), (15, "I2S_LRCK"),
+               (17, "DAC_XSMT")):
+    expect(DAC, num, w)
+between("DAC_XSMT", "GND", "100k")
+# ADC: slave mode, I2S format, clocks shared with the DAC
+ADC = roles["ADC"]
+for num, w in ((3, "+5VA"), (4, "+3V3"), (2, "GND"), (5, "GND"), (10, "GND"), (11, "GND"), (12, "GND"),
+               (6, "I2S_MCLK"), (7, "I2S_LRCK"), (8, "I2S_BCK"), (9, "ADC_DOUT"), (13, "ADC_VINL"), (14, "ADC_VINR")):
+    expect(ADC, num, w)
+expect(roles["FB_5VA"], 1, "+5V")
+expect(roles["FB_5VA"], 2, "+5VA")
+expect(roles["SENSE"], 1, "SENSE_L_IN")
+expect(roles["SENSE"], 2, "SENSE_R_IN")
+# speaker-sense divider: 100k from the terminal, 8.2k to GND on the same node, 1uF on to the ADC
+for side in ("L", "R"):
+    hi = [r for r, c in comps.items() if c["value"] == "100k" and f"SENSE_{side}_IN" in
+          {nm for (rr, p), nm in pin2net.items() if rr == r}]
+    if len(hi) != 1:
+        errors.append(f"SENSE_{side}: expected one 100k from the terminal, found {hi}")
+        continue
+    node = [nm for (rr, p), nm in pin2net.items() if rr == hi[0] and nm != f"SENSE_{side}_IN"][0]
+    between(node, "GND", "8.2k")
+    between(node, "GND", "1nF")
+    if not any(v == "1uF" for _, v in two_pin_parts(node, f"ADC_VIN{side}")):
+        errors.append(f"SENSE_{side}: no 1uF from the divider to the ADC")
+    if comps[hi[0]]["fp"] != "Resistor_SMD:R_1206_3216Metric":
+        errors.append(f"{hi[0]} should be 1206 (sees up to 36 V)")
+# mic
+for pin, n in D.MIC.items():
+    expect(roles["MIC"], pin, n)
+between("MIC_SD", "GND", "100k")
+# expander
+EXP = roles["EXPANDER"]
+from sexp import pins as _p
+names = {p["name"]: p["num"] for p in _p(resolved("Interface_Expansion", "PCAL6416APW"))}
+for port, n in D.EXPANDER.items():
+    expect(EXP, names[port], n)
+for nm, w in (("SCL", "I2C_SCL"), ("SDA", "I2C_SDA"), ("~{INT}", "EXP_INT"), ("~{RESET}", "ESP_EN"),
+              ("ADDR", "GND"), ("VSS", "GND"), ("VDD_I2C", "+3V3"), ("VDD_P", "+3V3")):
+    expect(EXP, names[nm], w)
+between("I2C_SDA", "+3V3", "4.7k")
+between("I2C_SCL", "+3V3", "4.7k")
+between("EXP_INT", "+3V3", "10k")
+between("DH_OE_N", "+3V3", "10k")
+# 74AHCT244: drive-high outputs off (high-Z) by default, LED half always on, all inputs pulled low
+AH = roles["AHCT"]
+bn = {p["name"]: p["num"] for p in _p(resolved("74xx", "74AHCT244"))}
+expect(AH, bn["VCC"], "+5V")
+expect(AH, bn["GND"], "GND")
+expect(AH, bn["1OE"], "DH_OE_N")
+expect(AH, bn["2OE"], "GND")
+for a_, y_, cnet, onet, rv in D.AHCT:
+    expect(AH, bn[a_], cnet)
+    expect(AH, bn[y_], onet + "_B")
+    between(onet + "_B", onet, rv)
+    between(cnet, "GND", "100k")
+# pull-low drivers: control -> 100R -> gate (100k to GND) -> 2N7002, drain -> 220R -> output
+for i in range(1, 5):
+    ctl, out = f"PL{i}_CTL", f"PL{i}"
+    rg = [r for r, c in comps.items() if c["value"] == "100R" and ctl in {nm for (rr, p), nm in pin2net.items() if rr == r}]
+    if len(rg) != 1:
+        errors.append(f"{ctl}: expected one 100R gate resistor, found {rg}")
+        continue
+    gate = [nm for (rr, p), nm in pin2net.items() if rr == rg[0] and nm != ctl][0]
+    between(gate, "GND", "100k")
+    q = [r for (r, p), nm in pin2net.items() if nm == gate and p == "1" and r.startswith("Q")]
+    if len(q) != 1:
+        errors.append(f"{ctl}: gate net reaches {q}")
+        continue
+    expect(q[0], 2, "GND")
+    between(net(q[0], 3), out, "220R")
+    between(out, "+5V", "10k")       # DNP pad
+# input channels
+for name, (kind, where) in D.INPUTS.items():
+    between(name, f"{name}_S", "20k")
+    between(name, "+3V3", "10k")     # pad (fitted only on IN8)
+    dio = [r for (r, p), nm in pin2net.items() if nm == f"{name}_S" and p == "3" and comps[r]["value"] == "BAT54S"]
+    if len(dio) != 1:
+        errors.append(f"{name}: expected one BAT54S clamp, found {dio}")
+    else:
+        expect(dio[0], 1, "GND")
+        expect(dio[0], 2, "+3V3")
+dnp = {r for r in intent["parts"] if intent["parts"][r]["dnp"]}
+for name in D.INPUTS:
+    for r, v in two_pin_parts(name, "+3V3"):
+        if (r in dnp) == (name in D.INPUT_PULLUP_FITTED):
+            errors.append(f"{r} on {name}: fitted/DNP state is wrong")
+# front panel
+for p, n in D.PANEL.items():
+    expect("J2", p, n)
+    expect(roles["J2ALT"], p, n)
+for fp, btn, _ in D.BUTTONS:
+    between(fp, btn, "1k")
+    between(fp, "+3V3", "10k")
+# BOM: every SMD part has an LCSC number; connectors are picked at order time
+for ref, c in comps.items():
+    info = intent["parts"][ref]
+    if not info["in_bom"] or info["dnp"]:
+        continue
+    if "LCSC" not in c["fields"] and not ref.startswith(("J", "JP")):
+        errors.append(f"{ref} ({c['value']}) has no LCSC number")
+
+print(f"{len(comps)} parts, {len(knets)} KiCad nets, {len(intent['groups'])} intended nets")
+if errors:
+    print("\n".join(errors))
+    sys.exit(1)
+print("netlist matches the drawing record and the design tables")
