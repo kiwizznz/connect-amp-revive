@@ -51,9 +51,33 @@ Pins 4 and 5 are **not** wired straight to the TC2001's MUTE pin (~21 MΩ), so a
 - The exact job of 2, 11, 13, 21 and 22.
 - The job of 31 (no visible effect high or low) and 32.
 - Whether 17 and 18 react to a speaker being plugged or unplugged while the amp is on (every test so far used a power cycle), and what 18 does when unmuted with a speaker missing.
-- The pinout of the 10-pin front-panel ribbon (J15007): 3 buttons and a status LED.
+- Front-panel ribbon J15007: which button is which, which LED colour is which, and what ribbon 10 does (see below).
 
 The carrier board reads every unknown pin and never drives one. The first powered test then answers most of these in software. See [`hardware/carrier/README.md`](../hardware/carrier/README.md).
+
+## Front-panel ribbon J15007 (14 Dec 2026, unpowered)
+
+10-pin, ~1.25 mm pitch, on the CPU board next to J15503. With the CPU board chip side up and J15503 pin 31/32 at the top, ribbon pin 1 is the top pin (by the white silkscreen dot) and 10 is the bottom pin (by the mounting hole).
+
+![J15007 and J15503 pin numbers](images/cpu-board-J15007.jpg)
+
+| Ribbon pin | Role | Confidence | Evidence |
+|---|---|---|---|
+| 1 | Button input | probable | 6.9 k to ground (after a climb), no fixed path to 3.3V; matches 8 and 9 |
+| 2 | LED drive | probable | Collector of PNP T1 (top "2F" MMBT2907A beside J15503) |
+| 3 | LED drive | probable | Collector of PNP T2 |
+| 4 | LED drive | probable | Collector of PNP T3 |
+| 5 | LED drive | probable | Collector of PNP T4 |
+| 6, 7 | Ground | confirmed | Beep to J15503 9, 10, 15, 16, 20, 23, 24, 25 and to the 74LVC06 ground |
+| 8 | Button input | probable | 6.9 k to ground, like 1 and 9 |
+| 9 | Button input | probable | 6.9 k to ground, like 1 and 8 |
+| 10 | Unknown | — | Open to ground and to 3.3V in Ohms and diode mode, both directions. Possibly not connected on this board |
+
+No ribbon pin reaches J15503 except ground, and none reaches the 74LVC06 (U15508). The buttons and LEDs go to the CPU on inner layers.
+
+The PNPs source current into the LEDs (high-side switches), so the LEDs return to ground through 6/7 on the front board. Three button lines plus four LED lines fit the firmware (mute/play, volume up, volume down, and a multi-colour status LED plus the mute light). Which button and which colour is which is easiest to settle in software on the new board, or by beeping the front-panel board itself.
+
+For the carrier: route ribbon 1, 8, 9 and 10 to GPIOs with pull-up and pull-down pads, and drive 2 to 5 with high-side switches (or GPIO plus series resistor after checking the LED current).
 
 ## Powered findings (12–13 Dec 2026)
 
