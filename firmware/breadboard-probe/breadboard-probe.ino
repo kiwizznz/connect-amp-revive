@@ -35,6 +35,10 @@
 //   v-40       tone level in dBFS, -60 to -10 (start: -40, about 20 mV at the DAC output)
 //   t0         stop the tone
 //   f          raw flip count per input pin since start (spots floating or busy pins)
+//   q          I2C scan on J1-11 and J1-13 (bit-banged, about 5 kHz, through the 20-22k series
+//              resistors with the ESP32's internal pull-ups). Tries both ways round (SDA on 11
+//              and on 13), lists every address that answers, and reads a temperature from any
+//              LM75-style sensor at 0x48-0x4F. Never drives either line HIGH, only low or released.
 //   i          info: board, IP address, Wi-Fi signal, uptime
 //   wifi-reset forget the stored Wi-Fi network and restart into setup
 //
@@ -102,6 +106,7 @@ float toneAmp = 327.7f;       // -40 dBFS
 char toneMode = '0';          // '0' off, 'l', 'r', 'b'
 uint32_t releaseAt = 0;       // millis() when a pull ends (0 = none)
 String line;
+void i2cScan();
 
 // ---- output: everything goes to serial, and to a reply buffer while a web command runs ----
 String *capture = nullptr;
@@ -237,6 +242,7 @@ void command(String c) {
   if (c == "i") { info(); return; }
   if (c == "f") { flipReport(); return; }
   if (c == "w") { watching = !watching; out("watch %s\n", watching ? "on" : "off"); return; }
+  if (c == "q") { i2cScan(); return; }
   if (c == "r") { releaseAll(); out("All control pins released (safe state).\n"); return; }
   if (c == "wifi-reset") {
     prefs.begin("wifi", false); prefs.clear(); prefs.end();
@@ -298,7 +304,96 @@ void command(String c) {
     if (capture) *capture += logLine[(logCount - 1) % LOG_N];
     return;
   }
-  out("Commands: s, i, f, w, p4/p5/p29/p31, h4/h5/h29/h31, c4.., u4.., d21.., x21.., r, tl/tr/tb/t0, v-40, wifi-reset\n");
+  out("Commands: s, i, f, w, p4/p5/p29/p31, h4/h5/h29/h31, c4.., u4.., d21.., x21.., q, r, tl/tr/tb/t0, v-40, wifi-reset\n");
+}
+
+
+// ---- I2C scan on two input pins (open-drain emulation: drive LOW, or release to the pull-up) ----
+// The lines reach J1 through 20-22k, so a device pulling low shows about 1 V at the GPIO with the
+// internal ~45k pull-up. The ESP32 reads that as LOW in practice; if every address "answers",
+// the reading is not trustworthy and the scan says so.
+int i2cSda, i2cScl;
+const int I2C_HALF_US = 100;
+void lineLow(int g)  { pinMode(g, OUTPUT); digitalWrite(g, LOW); }
+void lineRel(int g)  { pinMode(g, INPUT_PULLUP); }
+bool sclHigh() {                                     // release SCL, allow clock stretching up to 2 ms
+  lineRel(i2cScl);
+  uint32_t t = micros();
+  while (!digitalRead(i2cScl)) { if (micros() - t > 2000) return false; }
+  delayMicroseconds(I2C_HALF_US);
+  return true;
+}
+void i2cStart() { lineRel(i2cSda); sclHigh(); lineLow(i2cSda); delayMicroseconds(I2C_HALF_US); lineLow(i2cScl); delayMicroseconds(I2C_HALF_US); }
+void i2cStop()  { lineLow(i2cSda); delayMicroseconds(I2C_HALF_US); sclHigh(); lineRel(i2cSda); delayMicroseconds(I2C_HALF_US); }
+bool i2cWrite(uint8_t b) {                           // true = ACK
+  for (int i = 7; i >= 0; i--) {
+    if (b & (1 << i)) lineRel(i2cSda); else lineLow(i2cSda);
+    delayMicroseconds(I2C_HALF_US); sclHigh(); lineLow(i2cScl);
+  }
+  lineRel(i2cSda); delayMicroseconds(I2C_HALF_US);
+  sclHigh();
+  bool ack = !digitalRead(i2cSda);
+  lineLow(i2cScl); delayMicroseconds(I2C_HALF_US);
+  return ack;
+}
+uint8_t i2cRead(bool ack) {
+  uint8_t b = 0;
+  lineRel(i2cSda);
+  for (int i = 7; i >= 0; i--) {
+    delayMicroseconds(I2C_HALF_US); sclHigh();
+    if (digitalRead(i2cSda)) b |= (1 << i);
+    lineLow(i2cScl);
+  }
+  if (ack) lineLow(i2cSda); else lineRel(i2cSda);
+  delayMicroseconds(I2C_HALF_US); sclHigh(); lineLow(i2cScl); lineRel(i2cSda);
+  return b;
+}
+void i2cScanOne(int sdaJ1, int sclJ1) {
+  int a = findIn(sdaJ1), b = findIn(sclJ1);
+  i2cSda = INS[a].gpio; i2cScl = INS[b].gpio;
+  out("\nSDA = J1-%d, SCL = J1-%d\n", sdaJ1, sclJ1);
+  lineRel(i2cSda); lineRel(i2cScl); delay(5);
+  int ids = digitalRead(i2cSda), idc = digitalRead(i2cScl);
+  out("  idle with pull-ups: SDA %s, SCL %s\n", ids ? "HIGH" : "LOW", idc ? "HIGH" : "LOW");
+  if (!ids || !idc) { out("  a line is held low, so no I2C bus can work this way round. Skipped.\n"); }
+  else {
+    int found[120], nf = 0; bool stuck = false;
+    for (int ad = 0x08; ad <= 0x77; ad++) {
+      i2cStart();
+      bool ack = i2cWrite(ad << 1);
+      i2cStop();
+      if (!digitalRead(i2cScl)) { stuck = true; break; }
+      if (ack && nf < 120) found[nf++] = ad;
+      delayMicroseconds(300);
+    }
+    if (stuck) out("  SCL stuck low during the scan (something holds the clock). Stopped.\n");
+    else if (nf == 0) out("  no address answered.\n");
+    else if (nf > 30) out("  %d addresses 'answered': the reading is not trustworthy (the low level through 20k is too weak).\n", nf);
+    else {
+      out("  answered:");
+      for (int i = 0; i < nf; i++) out(" 0x%02X", found[i]);
+      out("\n");
+      for (int i = 0; i < nf; i++) if (found[i] >= 0x48 && found[i] <= 0x4F) {
+        i2cStart(); bool ok = i2cWrite(found[i] << 1) && i2cWrite(0x00);   // pointer = temperature
+        i2cStart(); ok = ok && i2cWrite((found[i] << 1) | 1);
+        uint8_t hi = ok ? i2cRead(true) : 0, lo = ok ? i2cRead(false) : 0;
+        i2cStop();
+        if (ok) out("  0x%02X temperature register: %02X %02X = %.1f C (if it is an LM75-style sensor)\n",
+                    found[i], hi, lo, ((int16_t)((hi << 8) | lo) >> 7) * 0.5f);
+        else    out("  0x%02X did not answer the temperature read.\n", found[i]);
+      }
+    }
+  }
+  lineRel(i2cSda); lineRel(i2cScl); delay(2);
+  pinMode(i2cSda, INPUT); pinMode(i2cScl, INPUT);      // back to plain inputs
+}
+void i2cScan() {
+  int a = findIn(11), b = findIn(13);
+  if (a < 0 || b < 0 || !INS[a].pulls || !INS[b].pulls) { out("J1-11/13 need normal GPIOs with pull-ups.\n"); return; }
+  if (drvOn[a] || drvOn[b]) { out("Stop the d-drive on 11/13 first (x11, x13).\n"); return; }
+  out("I2C scan on J1-11 and J1-13, both ways round:\n");
+  i2cScanOne(11, 13);
+  i2cScanOne(13, 11);
 }
 
 // ---- web pages ----

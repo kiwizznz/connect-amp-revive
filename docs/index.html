@@ -166,7 +166,7 @@ svg text{font-family:"Chakra Petch",sans-serif}
   <h2>Can you help?</h2>
   <ul class="help">
    <li><h3>Review the schematic</h3><p>It's small and deliberately boring: two modules, two buffers, four MOSFETs. Fresh eyes are welcome.</p></li>
-   <li><h3>Know the ZP120 inside?</h3><p>Notes or photos would settle the remaining unknown pins (2, 11, 13, 18, 21, 22, 32) and what pin 31 does.</p></li>
+   <li><h3>Know the ZP120 inside?</h3><p>Notes or photos would settle the remaining unknown pins (2, 11, 13, 18, 21, 22, 32) and what pins 11 and 13 carry.</p></li>
    <li><h3>Own a working unit?</h3><p>Logic levels on pins 29 and 31 at power-on and while playing would confirm the start-up sequence the old board used.</p></li>
    <li><h3>Layout and firmware</h3><p>The 2-layer routing is still to do. On the firmware side, the receiver stack (AirPlay, Squeezelite, Snapcast…) is still open.</p></li>
   </ul>
@@ -175,7 +175,7 @@ svg text{font-family:"Chakra Petch",sans-serif}
 </section>
 
 <footer class="band foot">
- <div class="wrap">Hobby project, not affiliated with, endorsed by or connected to Sonos, Inc. "Sonos", "ZP120" and "Connect:Amp" are its trademarks, used only to say what this fits. Hardware CERN-OHL-S-2.0, software MIT. Last updated 13 December 2026.</div>
+ <div class="wrap">Hobby project, not affiliated with, endorsed by or connected to Sonos, Inc. "Sonos", "ZP120" and "Connect:Amp" are its trademarks, used only to say what this fits. Hardware CERN-OHL-S-2.0, software MIT. Last updated 14 December 2026.</div>
 </footer>
 
 <script>
@@ -191,9 +191,9 @@ const PINS={
 8:["power","confirmed","+5V from the amp board","0 Ω to pin 7."],
 9:["ground","confirmed","Second ground (must be joined)","0.10 Ω to pin 23 on the old CPU board, but on the amp side it is a separate ground sitting 1.7 V away. The old board joined the two. Left open, the amp stayed silent; joined, it played."],
 10:["ground","confirmed","Second ground","Joined to 9, 15, 16, 20. Tie this group to 23–25."],
-11:["unknown","unknown","Unknown, maybe I2C data","Matched pair with 13 at 540k. There are temperature sensors that would fit."],
+11:["unknown","unknown","Unknown, follows the 36V rail","Matched pair with 13 at 540k. Powered test: sits near 1.8V with the rail on, low in standby. An I2C scan (through 20k and through 1k) found no device, so a sensor bus is now less likely."],
 12:["audio","confirmed","Audio, right speaker","Traced through a film cap on the middle board to the TC2001 input. Line level, single-ended. Powered test: plays on the right speaker."],
-13:["unknown","unknown","Unknown, maybe I2C clock","Matched pair with 11."],
+13:["unknown","unknown","Unknown, follows the 36V rail","Matched pair with 11. Same readings: about 1.8V with the rail on, no I2C device answered."],
 14:["audio","confirmed","Audio, left speaker","Through the second film cap to the other TC2001 input. Powered test: plays on the left speaker."],
 15:["ground","confirmed","Ground","Joined to 9, 10, 16, 20."],
 16:["ground","confirmed","Ground","Joined to 9, 10, 15, 20."],
@@ -211,8 +211,8 @@ const PINS={
 28:["nc","probable","Amp board's 3.3V rail","As pin 26."],
 29:["control","confirmed","36V enable: drive high to switch on","Powered test: pulling it to 5V through 1k brings the main 36V rail up within half a second (every speaker terminal goes from 6.6V to 18.2V). Pulling it low is standby. Nothing on the amp side pulls it up, so the new board must drive it high."],
 30:["status","probable","36V rail OK","Stops at the middle board's supply circuit. Powered test: low in standby, high whenever the 36V rail is up."],
-31:["control","guess","Second supply control, job unknown","The matched twin of 29: 114.5k to Enable. Powered test: pulling it low neither drops the rail nor clears a latched mute. Next: try driving it high."],
-32:["status","guess","Power-supply status","Stops at the middle board's supply circuit."]};
+31:["control","guess","Second supply line, no effect seen","The matched twin of 29: 114.5k to Enable. Powered tests: held low or pulled high through 1k, nothing changed (rail, status pins, sound). The new board can leave it unconnected."],
+32:["status","guess","Power-supply status","Stops at the middle board's supply circuit. Powered test: about 2.3V with the 36V rail on, floating in standby (one reading so far)."]};
 const FN={power:["+5V","#c9a0ff"],ground:["Ground","#9aa7a0"],audio:["Audio","#5fd0e6"],control:["Control out","#f2c14e"],status:["Status in","#8fb6ff"],unknown:["Unknown","#ff6f59"],nc:["Not used","#3d6b54"]};
 const CF={confirmed:["Confirmed","#e0b04c"],probable:["Probable","#b9a26a"],guess:["Educated guess","#7f8f6a"],unknown:["Unknown","#ff6f59"]};
 const STEPS=[["Identify the boards and chips",1],["Map the 32-pin connector",.9],["Read the datasheets, set design rules",1],["Breadboard rig and first powered test",1],["Carrier schematic",.9],["PCB layout",.3],["Build the carrier board",0],["Firmware",.1]];
