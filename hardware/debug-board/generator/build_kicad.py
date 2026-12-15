@@ -50,7 +50,7 @@ RES = {"10k": "C25804", "100k": "C25803", "1k": "C21190", "470R": "C23179", "100
        "20k": "C4184", "15k": "C22809", "220R": "C22962", "33R": "C23140", "2.2k": "C4190", "4.7k": "C23162"}
 CAP = {"100nF": ("C14663", C0603), "100nF/100V": ("C28233", C0805), "1uF": ("C15849", C0603), "2.2uF": ("C23630", C0603),
        "10uF": ("C15850", C0805), "22uF": ("C45783", C0805), "2.2nF": ("C1604", C0603), "1nF": ("C1588", C0603)}
-LEDS = {"red": ("red", "C2286", "KENTO KT-0603R"), "yg": ("yel-grn", "C2289", "KENTO KT-0603YG")}
+LEDS = {"red": ("red", "C2286", "KENTO KT-0603R"), "white": ("white", "C2290", "KENTO KT-0603W")}
 
 
 # ------------------------------------------------------------------ small part helpers
@@ -186,7 +186,7 @@ def sheet_amp():
     s.W(a, (rp, 1))
     xk = s.N((PX + 17.78, PY), j=True)
     s.W((rp, 2), xk)
-    dok = s.P("Device:LED", "D", "yel-grn", LED0603, PX + 27.94, PY, r=180, lcsc="C2289", mpn="KENTO KT-0603YG",
+    dok = s.P("Device:LED", "D", "white", LED0603, PX + 27.94, PY, r=180, lcsc="C2290", mpn="KENTO KT-0603W",
               role="LED_POL_OK", ref_at=(PX + 27.94, PY - 3.81), val_at=(PX + 27.94, PY - 6.35))
     s.W(xk, (dok, 2))
     xb = s.N((PX + 38.1, PY), j=True)
@@ -199,7 +199,7 @@ def sheet_amp():
               role="LED_POL_REV", ref_at=(PX + 27.94, y2 + 3.81), val_at=(PX + 27.94, y2 + 6.35))
     s.W(xk, (xk.xy[0], y2), (drv, 1))
     s.W((drv, 2), (xb.xy[0], y2), xb)
-    s.text((PX - 7.62, PY - 12.7), "Ribbon check: green = right way round, red = REVERSED", 1.524, True)
+    s.text((PX - 7.62, PY - 12.7), "Ribbon check: white = right way round, red = REVERSED", 1.524, True)
     s.text((PX - 7.62, PY + 20.32),
            f"{dok.ref} lights from the amp's own 5V when J1-8 = 5V and J1-25 = GND. A reversed ribbon\n"
            f"(pin n -> 33 - n) swaps them and lights {drv.ref} instead. The board takes 5V from J1-7 only and\n"
@@ -227,7 +227,7 @@ def sheet_power():
               lcsc="C49257", mpn="2.54 mm 1x03 pin header, THT (jumper shunt bought separately)", role="JP1", ref_at=(53.34, 43.18), val_at=(43.18, 40.64))
     s.W(a, n0, (jp1, 1))
     s.power((35.56, Y), "PWR_FLAG", "up")
-    ra, la = led_chain(s, n0, 35.56, Y, "2.2k", "yg")
+    ra, la = led_chain(s, n0, 35.56, Y, "2.2k", "red")
     vb = s.N((68.58, Y))
     s.W((jp1, 3), vb)
     s.L(vb, "ESP_5V", 0)
@@ -250,7 +250,7 @@ def sheet_power():
     s.power(c2.xy, "PWR_FLAG", "up")
     c3 = s.N((x + 20.32, YF), j=True)
     s.W(c2, c3)
-    r5, l5 = led_chain(s, c3, x + 20.32, YF, "2.2k", "yg")
+    r5, l5 = led_chain(s, c3, x + 20.32, YF, "2.2k", "red")
     p5 = s.N((x + 30.48, YF))
     s.W(c3, p5)
     s.PW(p5, "+5V")
@@ -292,7 +292,7 @@ def sheet_power():
     s.PW((co2, 2), "GND")
     Q3 = s.N((Q2.xy[0] + 10.16, vout[1]), j=True)
     s.W(Q2, Q3)
-    r3, l3 = led_chain(s, Q3, Q3.xy[0], vout[1], "1k", "yg")
+    r3, l3 = led_chain(s, Q3, Q3.xy[0], vout[1], "1k", "red")
     p3 = s.N((Q3.xy[0] + 10.16, vout[1]))
     s.W(Q3, p3)
     s.PW(p3, "+3V3")
@@ -627,7 +627,7 @@ def sheet_audio():
         s.PW((cf, 2), "GND")
         nC = s.N((x0 + 48.26, y), j=True)
         s.W(nB, nC)
-        dc = s.P("Diode:BAT54S", "D", "BAT54S", SOT23, nC.xy[0], y + 7.62, r=180, lcsc="C916425",
+        dc = s.P("Diode:BAT54S", "D", "BAT54S", SOT23, nC.xy[0], y + 7.62, r=180, lcsc="C7420333",
                  ref_at=(nC.xy[0] + 2.54, y + 12.7), val_at=(nC.xy[0] + 2.54, y + 15.24))
         s.W(nC, (dc, 3))
         s.PW((dc, 2), "+3V3", "left")
@@ -827,7 +827,7 @@ def sheet_inputs():
         s.W(a, nl, (rs, 1))
         ns = s.N((x0 + 30.48, y), j=True)
         s.W((rs, 2), ns)
-        dc = s.P("Diode:BAT54S", "D", "BAT54S", SOT23, ns.xy[0], y + 7.62, r=180, lcsc="C916425",
+        dc = s.P("Diode:BAT54S", "D", "BAT54S", SOT23, ns.xy[0], y + 7.62, r=180, lcsc="C7420333",
                  ref_at=(ns.xy[0] + 5.08, y + 11.43), val_at=(ns.xy[0] + 5.08, y + 13.97))
         s.W(ns, (dc, 3))
         s.PW((dc, 2), "+3V3", "left")

@@ -87,7 +87,7 @@ def build():
     s.blk(450, 180, 290, 175, "J1 + patch panel J3", [
         "J1: keyed 2x16 2.0 mm box header", "J3: 18 jumpers join each J1 line",
         "  to its default function", "J4: every J1 line on a test pin",
-        "Ribbon LEDs: green = right way,", "  red = reversed (nothing shorted)"], "#e8f0fe")
+        "Ribbon LEDs: white = right way,", "  red = reversed (nothing shorted)"], "#e8f0fe")
     s.blk(450, 380, 290, 180, "Amp drivers", [
         "Q1-Q4 pull-low: 2N7002 + 220R", "U8 74AHCT244 on 5V:",
         "  DH1-DH4 drive high via 1k,", "  high-Z until enabled,",

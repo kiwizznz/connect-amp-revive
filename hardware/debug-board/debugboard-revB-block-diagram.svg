@@ -41,7 +41,7 @@
 <text x='462' y='245' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>J3: 18 jumpers join each J1 line</text>
 <text x='462' y='262' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>  to its default function</text>
 <text x='462' y='279' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>J4: every J1 line on a test pin</text>
-<text x='462' y='296' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Ribbon LEDs: green = right way,</text>
+<text x='462' y='296' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Ribbon LEDs: white = right way,</text>
 <text x='462' y='313' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>  red = reversed (nothing shorted)</text>
 <rect x='450' y='380' width='290' height='180' rx='8' fill='#fff4e5' stroke='#1a1a1a' stroke-width='2'/>
 <text x='595.0' y='404' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>Amp drivers</text>

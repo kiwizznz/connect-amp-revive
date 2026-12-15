@@ -69,9 +69,11 @@ with zipfile.ZipFile(os.path.join(out, f"{NAME}-gerbers.zip"), "w", zipfile.ZIP_
         zi.compress_type = zipfile.ZIP_DEFLATED
         z.writestr(zi, open(os.path.join(gdir, f), "rb").read())
 
-# JLC part-model rotation corrections (KiCad 0 deg -> JLC 0 deg), from the rev A / rev 1 previews
+# JLC part-model rotation corrections (KiCad 0 deg -> JLC 0 deg), from the rev A / rev 1 previews.
+# SOT-23-5 (the AP2112K regulators U3, U9) is -90, not the 3-pin SOT-23's 180: JLC's 15 Dec 2026
+# preview with 180 drew both regulators turned 90 degrees on their pads (pin-1 dot beside pad 5).
 ROT_FIX = {"Molex_PicoBlade_53261-1071_1x10-1MP_P1.25mm_Horizontal": 90}
-ROT_PREFIX = [("SOIC-", -90), ("SSOP-", -90), ("TSSOP-", -90), ("SOT-23", 180), ("SOT-363", 180)]
+ROT_PREFIX = [("SOIC-", -90), ("SSOP-", -90), ("TSSOP-", -90), ("SOT-23-5", -90), ("SOT-23", 180), ("SOT-363", 180)]
 bom = collections.OrderedDict()
 rows = []
 

@@ -148,14 +148,14 @@ for role, out in (("LDO", "+3V3"), ("LDO_A", "+3V3A")):
     expect(roles[role], 3, "+5V")
     expect(roles[role], 5, out)
     expect(roles[role], 2, "GND")
-# ribbon polarity check: POL_A -> 1k -> X; green LED X -> POL_B, red LED POL_B -> X
+# ribbon polarity check: POL_A -> 1k -> X; white LED X -> POL_B, red LED POL_B -> X
 RP, DOK, DREV = roles["R_POL"], roles["LED_POL_OK"], roles["LED_POL_REV"]
 if {net(RP, 1), net(RP, 2)} != {"POL_A", net(DOK, 2)}:
-    errors.append("R_POL must join POL_A to the green LED's anode")
+    errors.append("R_POL must join POL_A to the white LED's anode")
 expect(DOK, 1, "POL_B")
 expect(DREV, 2, "POL_B")
 if net(DREV, 1) != net(DOK, 2):
-    errors.append("the red LED's cathode must sit on the green LED's anode (anti-parallel pair)")
+    errors.append("the red LED's cathode must sit on the white LED's anode (anti-parallel pair)")
 for nm in ("POL_A", "POL_B"):
     if {r for r, p in knets[nm]} - {J1, RP, DOK, DREV}:
         errors.append(f"{nm} must feed only the polarity LEDs: {sorted(knets[nm])}")

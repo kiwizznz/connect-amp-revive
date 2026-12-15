@@ -5904,7 +5904,7 @@
       (type default))
     (uuid "2ae03ccd-8a86-5eb8-a131-a3f8eaff87d0"))
   (text
-    "Ribbon check: green = right way round, red = REVERSED"
+    "Ribbon check: white = right way round, red = REVERSED"
     (at 101.6 200.66 0)
     (effects
       (font
@@ -6693,7 +6693,7 @@
         (justify left)))
     (property
       "Value"
-      "yel-grn"
+      "white"
       (at 137.16 207.01 0)
       (effects
         (font
@@ -6719,7 +6719,7 @@
         hide))
     (property
       "LCSC"
-      "C2289"
+      "C2290"
       (at 137.16 213.36 0)
       (effects
         (font
@@ -6728,7 +6728,7 @@
         hide))
     (property
       "MPN"
-      "KENTO KT-0603YG"
+      "KENTO KT-0603W"
       (at 137.16 213.36 0)
       (effects
         (font

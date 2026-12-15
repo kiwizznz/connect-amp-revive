@@ -92,7 +92,7 @@ U7 (TCA6416A, I2C address 0x20): P0_0-P0_3 = PL1-PL4, P0_4-P0_7 = DH1-DH4, P1_0 
 - **Drive-high drivers** are a 74AHCT244 on 5 V with 1k in series. On the breadboard rig, 5 V through 1k on pin 29 turned the rail on. The chip's TTL inputs take 3.3 V logic.
 - **Input channels** copy the breadboard rig: 20k series, BAT54S clamp to 0/3.3 V, 1 nF, then an ADC pin. Firmware switches the ESP32's own pull-up or pull-down (~45k) and reads weak and strong levels, as on the rig. Each channel has a 10k pull-up pad on the amp side (fitted only on IN8, the thermistor bias). The 1 nF keeps Wi-Fi picked up by the ribbon out of the clamp and the ADC. IN11/IN12 go to expander inputs, which have no pulls of their own, so they get 100k pull-downs.
 - **Power.** JP1 picks where +5V comes from: the amp (J1-7) or the DevKit's USB port. It is one jumper, so only one source at a time: USB can never back-feed the amp's 5 V rail, and the amp can never back-feed a PC. F1 (1.1 A PTC) follows the jumper. With JP1 on AMP, the DevKit runs from +5V through D6, a Schottky into its 5V pin, so a USB cable left in the DevKit can't push current into the amp. The DevKit's own regulator powers the ESP32. U3 makes +3V3 for this board's parts (expander, clamps, pull-ups, the ADC's logic side), and the DevKit's 3V3 pins stay open so the two regulators never fight. U9, a second AP2112K, makes +3V3A for the DAC alone so Wi-Fi current steps stay out of the audio. No switching regulator on the board.
-- **Ribbon polarity.** +5V is taken from J1-7 only and ground from J1-23/24 only. A reversed ribbon maps pin n to pin 33 − n, so with this choice no two amp rails meet through the board. J1-8 (5 V) and J1-25 (ground) only feed a green/red LED pair through 1k: green = right way round, red = reversed.
+- **Ribbon polarity.** +5V is taken from J1-7 only and ground from J1-23/24 only. A reversed ribbon maps pin n to pin 33 − n, so with this choice no two amp rails meet through the board. J1-8 (5 V) and J1-25 (ground) only feed a white/red LED pair through 1k: white = right way round, red = reversed.
 - **Speaker sense.** The amp's outputs are bridged (BTL): both terminals of a channel sit at about 18 V with the rail on and swing 0-36 V. A 100 nF 100 V capacitor comes first, so no DC flows from the terminals. Then 100k into a node held at 1.65 V by 15k/15k: 36 Vpp becomes 2.5 Vpp, under the PCM1808's 3 Vpp full scale. 1 nF, a BAT54S clamp and 1 µF follow. J8 has no ground pin on purpose: grounding a speaker terminal would short an output.
 - **One I2S port, full duplex.** U5 and U6 share BCK, LRCK and MCLK; U6 runs as a slave. Firmware must use 32-bit slots (64 BCK per frame) because the PCM1808 doesn't accept 32 BCK per frame.
 - **Audio is about 6 dB hotter than the old DAC.** Firmware caps the volume at -6 dB. The DAC outputs have 470R + 2.2 nF (TI's filter), then 1k in series, which also protects the DAC if a misplugged ribbon puts J1-14 on +14VA. A 1k shunt pad per channel (not fitted) makes a fixed pad.
@@ -125,7 +125,9 @@ The outside review didn't happen, so each question was worked through against th
 
 Two ways to get it made. Both use the same gerber zip, `fab/debugboard-revB-gerbers.zip` (RS-274X + Excellon drill).
 
-**JLCPCB, Economic PCBA, top side:** upload the gerber zip, then `debugboard-revB-jlc-bom.csv` and `debugboard-revB-jlc-cpl.csv`. JLC fits every part, the through-hole sockets, headers and the screw terminal included (169 joints a board), so nothing needs soldering. U1 is listed as U1A and U1B, the DevKit's two 1x22 sockets. Through-hole parts are placed at the centre of their pads. In JLC's placement preview, check that J1's notch is on the side of the notch printed on the board (the bottom edge) and that J8's wire openings face the left board edge; turn them there if not. Ticking "Confirm Parts Placement" has a JLC engineer check them as well.
+**JLCPCB, Economic PCBA, top side:** upload the gerber zip, then `debugboard-revB-jlc-bom.csv` and `debugboard-revB-jlc-cpl.csv`, and pick **Economic** as the PCBA type. The board fits every Economic limit (one side, 2 layers, 1.6 mm, 2 to 50 boards, through-hole allowed) and JLC lists every part here as Economic-capable; Standard costs about $57 more for the same 5 boards (see the cost table). JLC fits every part, the through-hole sockets, headers and the screw terminal included (169 joints a board), so nothing needs soldering. U1 is listed as U1A and U1B, the DevKit's two 1x22 sockets. Through-hole parts are placed at the centre of their pads. In JLC's placement preview, check that J1's notch is on the side of the notch printed on the board (the bottom edge) and that J8's wire openings face the left board edge; turn them there if not. JLC's preview has no 3D model for J1, so it shows bare holes there. Ticking "Confirm Parts Placement" has a JLC engineer check them as well, and JLC shows the final placement to confirm before it builds.
+
+The placement file's rotations were checked part by part against JLC's preview of 15 Dec 2026 (the pin-1 dot of every IC, transistor and diode on its pad 1). That check found the two AP2112K regulators (U3, U9, SOT-23-5) turned 90° on their pads; `fab.py` now turns SOT-23-5 parts by -90° instead of the 3-pin SOT-23's 180°.
 
 **PCBWay or any other assembler:** upload the gerber zip, `debugboard-revB-assembly-bom.xlsx` (or the `.csv`) and `debugboard-revB-centroid.csv`. The BOM uses PCBWay's template columns and gives every part's maker and maker part number (the LCSC number is in the last column). Through-hole parts are marked THT, with a note asking for them to be fitted. The centroid lists the same parts with KiCad's own rotations, in the gerbers' coordinates; through-hole parts sit at the centre of their pads, and U1 is its two sockets U1A and U1B. The DNP pads (optional 10k pull-ups, the DAC's -6 dB shunts, the logic header J11) stay empty on purpose and are in neither file; the full BOM lists them.
 
@@ -150,30 +152,32 @@ The 20 jumper shunts (18 on J3, one each on JP1 and JP2) just push on, so they a
 
 **Also needed:** the DevKit, an Espressif ESP32-S3-DevKitC-1-N16R8 (or N8R8; not a "V" version), about US$15-20 from Espressif's distributors, two if you want a spare; a 2.0 mm 32-way IDC ribbon, socket to socket, pin 1 to pin 1 (for example Samtec TCSD-16-D, or two 2.0 mm 2x16 IDC sockets crimped onto 1.0 mm grey ribbon); an INMP441 microphone module; 4 M3 standoffs; about 20 jumper shunts. A 2.4 GHz antenna with a u.FL lead only for a -1U DevKit.
 
-**Cost estimate** for 5 boards fully assembled at JLCPCB, through-hole connectors included (USD, prices from 14-15 Dec 2026):
+**Cost** for 5 boards fully assembled at JLCPCB, through-hole connectors included (USD). The Standard column is Chris's JLC quote of 15 Dec 2026; the Economic column applies JLC's Economic prices to the same order:
 
-| Item | 5 boards |
-|---|---|
-| Bare PCB: 2 layers, 100 × 100 mm, 1.6 mm, HASL | ~$4 |
-| Assembly setup and stencil | ~$10 |
-| Loading fee for the 9 "extended" parts (~$3 each) | ~$27 |
-| Solder joints (446 SMD pads a board at $0.0016) | ~$4 |
-| Parts, about $5.50 a board (DAC ~$1.60, expander ~$1.40, ADC ~$0.35, the rest ~$2) | ~$28 |
-| Through-hole soldering (169 joints a board at about $0.016, plus a ~$3.60 fee per order; no loading fee for through-hole parts) | ~$18 |
-| Through-hole parts, about $0.80 a board (sockets, box header, headers, terminal) | ~$4 |
-| Shipping to Australia (cheapest courier) | ~$20 |
-| GST (10%) | ~$11 |
-| **Total** | **~$125, about $25 a board** |
+| Item | Standard (quoted) | Economic |
+|---|---|---|
+| Setup and stencil | $34.02 | ~$9.80 |
+| Part loading | $52.70 (all 34 SMD part types at $1.55) | ~$22 (only the 7 extended SMD types at ~$3.09; basic and preferred parts load free) |
+| Parts (44 BOM lines, through-hole parts included) | $46.39 | ~$46 |
+| SMD joints (446 a board) | $4.77 | ~$3.60 |
+| Through-hole joints (169 a board) and the per-order soldering fee | $15.49 | $15.49 |
+| Confirm parts placement | $0.45 | $0.45 |
+| Packaging | $0.51 | free |
+| **Assembly** | **$154.33** | **~$97** |
+| Bare PCB (5 boards) | $9.30 | $9.30 |
 
-- Assembling only 2 of the 5 boards (the rest bare): about $92.
-- Leaving the through-hole parts off saves about $25, but then they have to be soldered by hand.
+Shipping to Australia (about $20 by the cheapest courier) and 10% GST come on top: **about $139 in all with Economic (about $28 a board)**, against about $202 with Standard.
+
+- The 7 extended SMD types left are the PTC fuse, the AP2112K regulators, the DAC, the ADC, the I/O expander, the '244 driver and the PicoBlade socket. None has a basic or preferred drop-in. The LEDs (red, and white for RIBBON OK) and the BAT54S (a preferred part) were picked to load free; the earlier yellow-green LEDs and the other BAT54S brand cost about $6 more in loading fees.
+- Assembling only 2 of the 5 boards (the other 3 come bare): about $60 for assembly instead of about $97.
+- Leaving the through-hole parts off saves about $20, but then they have to be soldered by hand.
 - Not included: the DevKits (about $15-20 each), and the shunts, ribbon and mic (about $20-30 together).
 - PCBWay quotes assembly by hand after the files are uploaded. It advertises prototype assembly from $29 (labour, up to 20 boards), with the parts, the PCB and shipping on top, so expect a total in the same range as JLC or somewhat higher.
 
 ## Bring-up plan (after the board is built)
 
 1. **Board alone on USB** (no ribbon). Plug the DevKit in with its USB ports to the right, as printed, JP1 on USB, and a USB cable in either of the DevKit's ports. The 5V and 3V3 LEDs light. Flash through the DevKit's USB, then check that the expander answers at 0x20, a DAC test tone (a meter on AC volts, or a scope, at J3's DAC R and DAC L pins), the mic and the ADC.
-2. **Ribbon check, amp mains on, JP1 off, JP2 off, USB power.** The green RIBBON OK LED lights if the ribbon is the right way round, the red one if it is reversed. A reversed ribbon shorts nothing on this board: unplug and turn the cable.
+2. **Ribbon check, amp mains on, JP1 off, JP2 off, USB power.** The white RIBBON OK LED lights if the ribbon is the right way round, the red one if it is reversed. A reversed ribbon shorts nothing on this board: unplug and turn the cable.
 3. **Mains off, then JP2 on and JP1 on AMP, speakers off, mains on.** The firmware starts in the safe state. Log every input, then work through the known sequence: rail on while muted, then play and unmute, with test tones at -20 dBFS or quieter. A USB cable in the DevKit is fine now (for logs): D6 keeps it off the amp's 5 V.
 4. **Speaker sense and mic:** compare the speaker-present readings with and without J8 clipped on, then calibrate the gain with a known tone.
 

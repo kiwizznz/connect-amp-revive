@@ -8,7 +8,7 @@ through a 32-way 2.0 mm IDC ribbon, so pin n here is pin n on the amp.
 # ------------------------------------------------------------------ J1: amp header
 # kind: sig = signal line (goes to the patch panel), pwr = +5V from the amp,
 # gnd = logic ground, agnd = the amp's ground group (9-group), tp = test pad only, nc = not connected,
-# pol = ribbon polarity check only (pins 8 and 25 light a green/red LED pair and feed nothing else)
+# pol = ribbon polarity check only (pins 8 and 25 light a white/red LED pair and feed nothing else)
 J1 = {
     1: ("sig", "FAULT", "Fault flag: low only when the amp latched a fault (13.8k pull-up to 5V, amp side)"),
     2: ("sig", "?", "Unknown, never changed in tests (13.8k pull-up to 5V, amp side)"),
@@ -46,7 +46,7 @@ J1 = {
 TP_NETS = {19: "AMP_14VA", 26: "AMP_3V3"}
 # A reversed ribbon maps pin n to pin 33 - n. Taking 5V from pin 7 alone and ground from 23 and 24
 # alone means a reversed ribbon bridges no two amp rails; pins 8 (5V) and 25 (GND) then swap ends
-# and light the red LED instead of the green one.
+# and light the red LED instead of the white one.
 POL_NETS = {8: "POL_A", 25: "POL_B"}
 
 # ------------------------------------------------------------------ patch panel

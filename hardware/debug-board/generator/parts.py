@@ -29,10 +29,10 @@ PARTS = {
     "C22935": ("UNI-ROYAL", "0603WAF1004T5E", "Resistor 1M 1% 0.1W 0603"),
     "C17900": ("UNI-ROYAL", "1206W4F1003T5E", "Resistor 100k 1% 0.25W 200V 1206"),
     # diodes, LEDs, fuse, ferrite, transistors
-    "C2289": ("Hubei KENTO Elec", "KT-0603YG", "LED yellow-green 0603"),
+    "C2290": ("Hubei KENTO Elec", "KT-0603W", "LED white 0603"),
     "C2286": ("Hubei KENTO Elec", "KT-0603R", "LED red 0603"),
     "C8598": ("JSCJ", "B5819W SL", "Schottky diode 40V 1A SOD-123"),
-    "C916425": ("JSMSEMI", "BAT54S", "Dual Schottky diode, series pair, 30V, SOT-23"),
+    "C7420333": ("R+O", "BAT54S", "Dual Schottky diode, series pair, 30V, SOT-23"),
     "C20801": ("RUILON", "SMD1206P110TF", "PTC resettable fuse 1.1A hold 6V 1206"),
     "C1002": ("Sunlord", "GZ1608D601TF", "Ferrite bead 600R at 100MHz 200mA 0603"),
     "C8545": ("JSCJ", "2N7002", "N-channel MOSFET 60V 115mA SOT-23"),

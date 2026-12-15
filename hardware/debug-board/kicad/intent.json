@@ -3508,11 +3508,11 @@
   },
   "D1": {
    "lib": "Device:LED",
-   "value": "yel-grn",
+   "value": "white",
    "dnp": false,
    "fields": {
-    "LCSC": "C2289",
-    "MPN": "KENTO KT-0603YG"
+    "LCSC": "C2290",
+    "MPN": "KENTO KT-0603W"
    },
    "in_bom": true,
    "fp": "LED_SMD:LED_0603_1608Metric"
@@ -3599,11 +3599,11 @@
   },
   "D3": {
    "lib": "Device:LED",
-   "value": "yel-grn",
+   "value": "red",
    "dnp": false,
    "fields": {
-    "LCSC": "C2289",
-    "MPN": "KENTO KT-0603YG"
+    "LCSC": "C2286",
+    "MPN": "KENTO KT-0603R"
    },
    "in_bom": true,
    "fp": "LED_SMD:LED_0603_1608Metric"
@@ -3650,11 +3650,11 @@
   },
   "D4": {
    "lib": "Device:LED",
-   "value": "yel-grn",
+   "value": "red",
    "dnp": false,
    "fields": {
-    "LCSC": "C2289",
-    "MPN": "KENTO KT-0603YG"
+    "LCSC": "C2286",
+    "MPN": "KENTO KT-0603R"
    },
    "in_bom": true,
    "fp": "LED_SMD:LED_0603_1608Metric"
@@ -3711,11 +3711,11 @@
   },
   "D5": {
    "lib": "Device:LED",
-   "value": "yel-grn",
+   "value": "red",
    "dnp": false,
    "fields": {
-    "LCSC": "C2289",
-    "MPN": "KENTO KT-0603YG"
+    "LCSC": "C2286",
+    "MPN": "KENTO KT-0603R"
    },
    "in_bom": true,
    "fp": "LED_SMD:LED_0603_1608Metric"
@@ -4216,7 +4216,7 @@
    "value": "BAT54S",
    "dnp": false,
    "fields": {
-    "LCSC": "C916425"
+    "LCSC": "C7420333"
    },
    "in_bom": true,
    "fp": "Package_TO_SOT_SMD:SOT-23"
@@ -4286,7 +4286,7 @@
    "value": "BAT54S",
    "dnp": false,
    "fields": {
-    "LCSC": "C916425"
+    "LCSC": "C7420333"
    },
    "in_bom": true,
    "fp": "Package_TO_SOT_SMD:SOT-23"
@@ -4997,7 +4997,7 @@
    "value": "BAT54S",
    "dnp": false,
    "fields": {
-    "LCSC": "C916425"
+    "LCSC": "C7420333"
    },
    "in_bom": true,
    "fp": "Package_TO_SOT_SMD:SOT-23"
@@ -5037,7 +5037,7 @@
    "value": "BAT54S",
    "dnp": false,
    "fields": {
-    "LCSC": "C916425"
+    "LCSC": "C7420333"
    },
    "in_bom": true,
    "fp": "Package_TO_SOT_SMD:SOT-23"
@@ -5077,7 +5077,7 @@
    "value": "BAT54S",
    "dnp": false,
    "fields": {
-    "LCSC": "C916425"
+    "LCSC": "C7420333"
    },
    "in_bom": true,
    "fp": "Package_TO_SOT_SMD:SOT-23"
@@ -5117,7 +5117,7 @@
    "value": "BAT54S",
    "dnp": false,
    "fields": {
-    "LCSC": "C916425"
+    "LCSC": "C7420333"
    },
    "in_bom": true,
    "fp": "Package_TO_SOT_SMD:SOT-23"
@@ -5157,7 +5157,7 @@
    "value": "BAT54S",
    "dnp": false,
    "fields": {
-    "LCSC": "C916425"
+    "LCSC": "C7420333"
    },
    "in_bom": true,
    "fp": "Package_TO_SOT_SMD:SOT-23"
@@ -5197,7 +5197,7 @@
    "value": "BAT54S",
    "dnp": false,
    "fields": {
-    "LCSC": "C916425"
+    "LCSC": "C7420333"
    },
    "in_bom": true,
    "fp": "Package_TO_SOT_SMD:SOT-23"
@@ -5237,7 +5237,7 @@
    "value": "BAT54S",
    "dnp": false,
    "fields": {
-    "LCSC": "C916425"
+    "LCSC": "C7420333"
    },
    "in_bom": true,
    "fp": "Package_TO_SOT_SMD:SOT-23"
@@ -5277,7 +5277,7 @@
    "value": "BAT54S",
    "dnp": false,
    "fields": {
-    "LCSC": "C916425"
+    "LCSC": "C7420333"
    },
    "in_bom": true,
    "fp": "Package_TO_SOT_SMD:SOT-23"
@@ -5317,7 +5317,7 @@
    "value": "BAT54S",
    "dnp": false,
    "fields": {
-    "LCSC": "C916425"
+    "LCSC": "C7420333"
    },
    "in_bom": true,
    "fp": "Package_TO_SOT_SMD:SOT-23"
@@ -5357,7 +5357,7 @@
    "value": "BAT54S",
    "dnp": false,
    "fields": {
-    "LCSC": "C916425"
+    "LCSC": "C7420333"
    },
    "in_bom": true,
    "fp": "Package_TO_SOT_SMD:SOT-23"
@@ -5397,7 +5397,7 @@
    "value": "BAT54S",
    "dnp": false,
    "fields": {
-    "LCSC": "C916425"
+    "LCSC": "C7420333"
    },
    "in_bom": true,
    "fp": "Package_TO_SOT_SMD:SOT-23"
@@ -5447,7 +5447,7 @@
    "value": "BAT54S",
    "dnp": false,
    "fields": {
-    "LCSC": "C916425"
+    "LCSC": "C7420333"
    },
    "in_bom": true,
    "fp": "Package_TO_SOT_SMD:SOT-23"

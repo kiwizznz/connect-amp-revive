@@ -274,7 +274,7 @@ put("U5", 54.5, 16.6, 270)     # DAC under the DevKit, I2S pins (bottom row) fac
 put("U6", 24.75, 50.0, 0)      # speaker-sense ADC next to J8
 put("U7", 73.0, 8.6, 0)        # expander, right of the DevKit's USB end
 put("U8", 73.0, 23.0, 0)       # 5 V buffer
-# ribbon polarity LEDs in a labelled row under J5: R1, then green OK, then red REV
+# ribbon polarity LEDs in a labelled row under J5: R1, then white OK, then red REV
 put("R1", 76.8, 97.6, 0)
 put("D1", 80.8, 97.6, 0)
 put("D2", 86.0, 97.6, 0)

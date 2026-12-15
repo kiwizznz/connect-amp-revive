@@ -2977,7 +2977,7 @@
         (justify left)))
     (property
       "Value"
-      "yel-grn"
+      "red"
       (at 33.02 71.12 90)
       (effects
         (font
@@ -3003,7 +3003,7 @@
         hide))
     (property
       "LCSC"
-      "C2289"
+      "C2286"
       (at 35.56 69.85 90)
       (effects
         (font
@@ -3012,7 +3012,7 @@
         hide))
     (property
       "MPN"
-      "KENTO KT-0603YG"
+      "KENTO KT-0603R"
       (at 35.56 69.85 90)
       (effects
         (font
@@ -3306,7 +3306,7 @@
         (justify left)))
     (property
       "Value"
-      "yel-grn"
+      "red"
       (at 96.52 83.82 90)
       (effects
         (font
@@ -3332,7 +3332,7 @@
         hide))
     (property
       "LCSC"
-      "C2289"
+      "C2286"
       (at 99.06 82.55 90)
       (effects
         (font
@@ -3341,7 +3341,7 @@
         hide))
     (property
       "MPN"
-      "KENTO KT-0603YG"
+      "KENTO KT-0603R"
       (at 99.06 82.55 90)
       (effects
         (font
@@ -3708,7 +3708,7 @@
         (justify left)))
     (property
       "Value"
-      "yel-grn"
+      "red"
       (at 114.3 165.1 90)
       (effects
         (font
@@ -3734,7 +3734,7 @@
         hide))
     (property
       "LCSC"
-      "C2289"
+      "C2286"
       (at 116.84 163.83 90)
       (effects
         (font
@@ -3743,7 +3743,7 @@
         hide))
     (property
       "MPN"
-      "KENTO KT-0603YG"
+      "KENTO KT-0603R"
       (at 116.84 163.83 90)
       (effects
         (font
