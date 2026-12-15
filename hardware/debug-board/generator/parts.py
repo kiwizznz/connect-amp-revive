@@ -44,7 +44,9 @@ PARTS = {
     "C484743": ("Texas Instruments", "SN74AHCT244PWR", "Octal buffer, 3-state, TTL inputs, TSSOP-20"),
     # connectors
     "C564042": ("Molex", "53261-1071", "PicoBlade 1.25 mm 10-pin header, right angle, SMD"),
-    "C53058878": ("Kinghelm", "KH-2.0DC3-2X16P-H5.7", "2.0 mm 2x16 shrouded (box) header, vertical, THT"),
+    # J1: JLC lists the Kinghelm KH-2.0DC3-2X16P-H5.7 (C53058878) as Standard-PCBA only, so the
+    # Economic order uses this one (same 2.0 mm 2x16 box header, same holes)
+    "C56524906": ("YIXINYING", "YXY-JN2.0-32PIN-DIP-H5.7", "2.0 mm 2x16 shrouded (box) header, vertical, THT"),
     "C50981": ("BOOMELE", "2.54-1*20P", "2.54 mm 1x20 pin header, vertical, THT"),
     "C57369": ("BOOMELE", "2.54-1*10P", "2.54 mm 1x10 pin header, vertical, THT"),
     "C37208": ("BOOMELE", "2.54-1x6P", "2.54 mm 1x6 pin header, vertical, THT"),

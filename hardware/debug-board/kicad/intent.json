@@ -3446,8 +3446,8 @@
    "value": "2x16 2.0 mm box header",
    "dnp": false,
    "fields": {
-    "LCSC": "C53058878",
-    "MPN": "kinghelm KH-2.0DC3-2X16P-H5.7: 2.0 mm 2x16 keyed IDC box header, THT"
+    "LCSC": "C56524906",
+    "MPN": "YIXINYING YXY-JN2.0-32PIN-DIP-H5.7: 2.0 mm 2x16 keyed IDC box header, THT"
    },
    "in_bom": true,
    "fp": "debugboard:BoxHeader_2x16_P2.00mm_Vertical"

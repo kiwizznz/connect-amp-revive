@@ -13,7 +13,7 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package/Footpr
 12,"D7,D8,D17,D18,D19,D20,D21,D22,D23,D24,D25,D26,D27,D28",14,R+O,BAT54S,"BAT54S: Dual Schottky diode, series pair, 30V, SOT-23",SOT-23,SMD,,C7420333
 13,F1,1,RUILON,SMD1206P110TF,PTC 1.1A hold: PTC resettable fuse 1.1A hold 6V 1206,Fuse_1206_3216Metric,SMD,,C20801
 14,FB1,1,Sunlord,GZ1608D601TF,600R@100MHz: Ferrite bead 600R at 100MHz 200mA 0603,L_0603_1608Metric,SMD,,C1002
-15,J1,1,Kinghelm,KH-2.0DC3-2X16P-H5.7,"2x16 2.0 mm box header: 2.0 mm 2x16 shrouded (box) header, vertical, THT",BoxHeader_2x16_P2.00mm_Vertical,THT,Through-hole: please fit and solder,C53058878
+15,J1,1,YIXINYING,YXY-JN2.0-32PIN-DIP-H5.7,"2x16 2.0 mm box header: 2.0 mm 2x16 shrouded (box) header, vertical, THT",BoxHeader_2x16_P2.00mm_Vertical,THT,Through-hole: please fit and solder,C56524906
 16,J2,1,Molex,53261-1071,"PicoBlade 10-pin: PicoBlade 1.25 mm 10-pin header, right angle, SMD",Molex_PicoBlade_53261-1071_1x10-1MP_P1.25mm_Horizontal,SMD,,C564042
 17,J3,1,Ckmtw (Shenzhen Cankemeng),B-2100S36P-B110,"Patch panel: 2.54 mm 2x18 pin header, vertical, THT",PinHeader_2x18_P2.54mm_Vertical,THT,Through-hole: please fit and solder,C168945
 18,J4,1,BOOMELE,2.54-1*20P,"Test row: 2.54 mm 1x20 pin header, vertical, THT",PinHeader_1x20_P2.54mm_Vertical,THT,Through-hole: please fit and solder,C50981

@@ -13,7 +13,7 @@ Qty,Value,Designators,Footprint,Type,Manufacturer,MPN,LCSC,Description,Notes,Fit
 14,BAT54S,D7 D8 D17 D18 D19 D20 D21 D22 D23 D24 D25 D26 D27 D28,SOT-23,SMD,R+O,BAT54S,C7420333,"Dual Schottky diode, series pair, 30V, SOT-23",,yes
 1,PTC 1.1A hold,F1,Fuse_1206_3216Metric,SMD,RUILON,SMD1206P110TF,C20801,PTC resettable fuse 1.1A hold 6V 1206,,yes
 1,600R@100MHz,FB1,L_0603_1608Metric,SMD,Sunlord,GZ1608D601TF,C1002,Ferrite bead 600R at 100MHz 200mA 0603,,yes
-1,2x16 2.0 mm box header,J1,BoxHeader_2x16_P2.00mm_Vertical,THT,Kinghelm,KH-2.0DC3-2X16P-H5.7,C53058878,"2.0 mm 2x16 shrouded (box) header, vertical, THT","kinghelm KH-2.0DC3-2X16P-H5.7: 2.0 mm 2x16 keyed IDC box header, THT",yes
+1,2x16 2.0 mm box header,J1,BoxHeader_2x16_P2.00mm_Vertical,THT,YIXINYING,YXY-JN2.0-32PIN-DIP-H5.7,C56524906,"2.0 mm 2x16 shrouded (box) header, vertical, THT","YIXINYING YXY-JN2.0-32PIN-DIP-H5.7: 2.0 mm 2x16 keyed IDC box header, THT",yes
 1,PicoBlade 10-pin,J2,Molex_PicoBlade_53261-1071_1x10-1MP_P1.25mm_Horizontal,SMD,Molex,53261-1071,C564042,"PicoBlade 1.25 mm 10-pin header, right angle, SMD",Molex 53261-1071,yes
 1,Patch panel,J3,PinHeader_2x18_P2.54mm_Vertical,THT,Ckmtw (Shenzhen Cankemeng),B-2100S36P-B110,C168945,"2.54 mm 2x18 pin header, vertical, THT","2.54 mm 2x18 pin header, THT (18 jumper shunts bought separately)",yes
 1,Test row,J4,PinHeader_1x20_P2.54mm_Vertical,THT,BOOMELE,2.54-1*20P,C50981,"2.54 mm 1x20 pin header, vertical, THT","2.54 mm 1x20 pin header, THT",yes

@@ -112,7 +112,7 @@ def sheet_amp():
     s = Sheet("Amp connector and patch panel", "amp_patch.kicad_sch",
               "1. Amp connector J1, patch panel J3, test headers J4/J5")
     j1 = s.P("debugboard:J1_Amp_2x16", "J", "2x16 2.0 mm box header", FP_J1, 50.8, 106.68, ref="J1",
-             lcsc="C53058878", mpn="kinghelm KH-2.0DC3-2X16P-H5.7: 2.0 mm 2x16 keyed IDC box header, THT", role="J1",
+             lcsc="C56524906", mpn="YIXINYING YXY-JN2.0-32PIN-DIP-H5.7: 2.0 mm 2x16 keyed IDC box header, THT", role="J1",
              ref_at=(43.18, 63.5), val_at=(43.18, 149.86))
     for p in range(1, 33):
         kind, short, desc = D.J1[p]

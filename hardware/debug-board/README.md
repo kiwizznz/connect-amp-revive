@@ -125,7 +125,7 @@ The outside review didn't happen, so each question was worked through against th
 
 Two ways to get it made. Both use the same gerber zip, `fab/debugboard-revB-gerbers.zip` (RS-274X + Excellon drill).
 
-**JLCPCB, Economic PCBA, top side:** upload the gerber zip, then `debugboard-revB-jlc-bom.csv` and `debugboard-revB-jlc-cpl.csv`, and pick **Economic** as the PCBA type. The board fits every Economic limit (one side, 2 layers, 1.6 mm, 2 to 50 boards, through-hole allowed) and JLC lists every part here as Economic-capable; Standard costs about $57 more for the same 5 boards (see the cost table). JLC fits every part, the through-hole sockets, headers and the screw terminal included (169 joints a board), so nothing needs soldering. U1 is listed as U1A and U1B, the DevKit's two 1x22 sockets. Through-hole parts are placed at the centre of their pads. In JLC's placement preview, check that J1's notch is on the side of the notch printed on the board (the bottom edge) and that J8's wire openings face the left board edge; turn them there if not. JLC's preview has no 3D model for J1, so it shows bare holes there. Ticking "Confirm Parts Placement" has a JLC engineer check them as well, and JLC shows the final placement to confirm before it builds.
+**JLCPCB, Economic PCBA, top side:** upload the gerber zip, then `debugboard-revB-jlc-bom.csv` and `debugboard-revB-jlc-cpl.csv`, and pick **Economic** as the PCBA type. The board fits every Economic limit (one side, 2 layers, 1.6 mm, 2 to 50 boards, through-hole allowed) and JLC lists every part here as Economic-capable; Standard cost about $64 more for the same 5 boards (see the cost table). Three things on JLC's site (15 Dec 2026): pick the **HASL (with lead)** finish (or lead-free HASL or ENIG), because JLC's new default finish, OSP, only goes with Standard assembly; if the parts page leaves the U1A,U1B row unticked ("there may be multiple types of parts"), tick it; and in the dialog that opens when Confirm Parts Placement is set to Yes, tick "Do not confirm automatically", so nothing is built before you have seen the placement. J1 is the YIXINYING box header C56524906, because JLC takes the Kinghelm one (C53058878) for Standard assembly only. JLC draws that part's footprint after payment, which adds a day to the build. JLC fits every part, the through-hole sockets, headers and the screw terminal included (169 joints a board), so nothing needs soldering. U1 is listed as U1A and U1B, the DevKit's two 1x22 sockets. Through-hole parts are placed at the centre of their pads. In JLC's placement preview, check that J1's notch is on the side of the notch printed on the board (the bottom edge) and that J8's wire openings face the left board edge; turn them there if not. JLC's preview has no model for J1 yet, so it shows a placeholder there. Ticking "Confirm Parts Placement" has a JLC engineer check them as well, and JLC shows the final placement for you to confirm before it builds. Economic assembles all 5 boards or just 2 of them; the rest come bare.
 
 The placement file's rotations were checked part by part against JLC's preview of 15 Dec 2026 (the pin-1 dot of every IC, transistor and diode on its pad 1). That check found the two AP2112K regulators (U3, U9, SOT-23-5) turned 90° on their pads; `fab.py` now turns SOT-23-5 parts by -90° instead of the 3-pin SOT-23's 180°.
 
@@ -138,7 +138,7 @@ The placement file's rotations were checked part by part against JLC's preview o
 | Ref | Part | LCSC |
 |---|---|---|
 | U1A, U1B | 2.54 mm 1x22 female socket header, 8.5 mm (the DevKit's sockets) | C7499337 (Megastar ZX-PM2.54-1-22PY; JLC had no Hong Cheng C41376161 left) |
-| J1 | 2.0 mm 2x16 shrouded IDC box header, vertical | C53058878 (kinghelm KH-2.0DC3-2X16P-H5.7; only 10 left, so if it runs out a plain 2.0 mm 2x16 pin header fits the same holes) |
+| J1 | 2.0 mm 2x16 shrouded IDC box header, vertical | C56524906 (YIXINYING YXY-JN2.0-32PIN-DIP-H5.7). The Kinghelm KH-2.0DC3-2X16P-H5.7 (C53058878) fits too, but JLC fits it only with Standard assembly; a plain 2.0 mm 2x16 pin header also fits the same holes |
 | J3 | 2.54 mm 2x18 pin header | C168945 (Ckmtw B-2100S36P-B110) |
 | J4 | 2.54 mm 1x20 pin header | C50981 |
 | J5, J9 | 2.54 mm 1x6 pin header | C37208 |
@@ -152,24 +152,26 @@ The 20 jumper shunts (18 on J3, one each on JP1 and JP2) just push on, so they a
 
 **Also needed:** the DevKit, an Espressif ESP32-S3-DevKitC-1-N16R8 (or N8R8; not a "V" version), about US$15-20 from Espressif's distributors, two if you want a spare; a 2.0 mm 32-way IDC ribbon, socket to socket, pin 1 to pin 1 (for example Samtec TCSD-16-D, or two 2.0 mm 2x16 IDC sockets crimped onto 1.0 mm grey ribbon); an INMP441 microphone module; 4 M3 standoffs; about 20 jumper shunts. A 2.4 GHz antenna with a u.FL lead only for a -1U DevKit.
 
-**Cost** for 5 boards fully assembled at JLCPCB, through-hole connectors included (USD). The Standard column is Chris's JLC quote of 15 Dec 2026; the Economic column applies JLC's Economic prices to the same order:
+**Cost** for 5 boards fully assembled at JLCPCB, through-hole connectors included (USD). Both columns are JLC quotes of 15 Dec 2026 for the same order: Standard as Chris first got it, Economic after the changes above. JLC showed the Economic one in Australian dollars (A$154.97 in all); it is converted here at JLC's own rate (1 USD = 1.548 AUD), and JLC charges in USD.
 
-| Item | Standard (quoted) | Economic |
+| Item | Standard (quoted) | Economic (quoted) |
 |---|---|---|
-| Setup and stencil | $34.02 | ~$9.80 |
-| Part loading | $52.70 (all 34 SMD part types at $1.55) | ~$22 (only the 7 extended SMD types at ~$3.09; basic and preferred parts load free) |
-| Parts (44 BOM lines, through-hole parts included) | $46.39 | ~$46 |
-| SMD joints (446 a board) | $4.77 | ~$3.60 |
+| Setup and stencil | $34.02 | $9.79 |
+| Part loading | $52.70 (all 34 SMD part types at $1.55) | $21.63 (only the 7 extended SMD types at $3.09; basic and preferred parts load free) |
+| Parts (44 BOM lines, through-hole parts included) | $46.39 | $44.01 |
+| SMD joints (446 a board) | $4.77 | $3.83 |
 | Through-hole joints (169 a board) and the per-order soldering fee | $15.49 | $15.49 |
 | Confirm parts placement | $0.45 | $0.45 |
+| Nitrogen reflow (optional) | | $0.91 |
 | Packaging | $0.51 | free |
-| **Assembly** | **$154.33** | **~$97** |
-| Bare PCB (5 boards) | $9.30 | $9.30 |
+| **Assembly** | **$154.33** | **$96.11** |
+| Bare PCB (5 boards) | $9.30 | $4.00 |
+| **Total before shipping and GST** | **$163.63** | **$100.11** |
 
-Shipping to Australia (about $20 by the cheapest courier) and 10% GST come on top: **about $139 in all with Economic (about $28 a board)**, against about $202 with Standard.
+Shipping to Australia (about $20-25 by courier) and 10% GST come on top: **about $135 in all with Economic (about $27 a board)**, against about $202 with Standard.
 
 - The 7 extended SMD types left are the PTC fuse, the AP2112K regulators, the DAC, the ADC, the I/O expander, the '244 driver and the PicoBlade socket. None has a basic or preferred drop-in. The LEDs (red, and white for RIBBON OK) and the BAT54S (a preferred part) were picked to load free; the earlier yellow-green LEDs and the other BAT54S brand cost about $6 more in loading fees.
-- Assembling only 2 of the 5 boards (the other 3 come bare): about $60 for assembly instead of about $97.
+- Assembling only 2 of the 5 boards (Economic's smallest batch; the other 3 come bare): JLC quoted $60.81 for assembly and $64.81 with the PCB (A$100.33), so about $95 in all with shipping and GST. Setup, stencil and loading fees stay the same; the parts drop to $18.05 and the joints to $6.41. Each extra assembled board therefore costs about $12 in the same order, while ordering more later pays those fixed fees (about $31) again.
 - Leaving the through-hole parts off saves about $20, but then they have to be soldered by hand.
 - Not included: the DevKits (about $15-20 each), and the shunts, ribbon and mic (about $20-30 together).
 - PCBWay quotes assembly by hand after the files are uploaded. It advertises prototype assembly from $29 (labour, up to 20 boards), with the parts, the PCB and shipping on top, so expect a total in the same range as JLC or somewhat higher.
