@@ -65,7 +65,11 @@ FUNC_TEXT = {
 
 # ------------------------------------------------------------------ input channels
 # 20k series + BAT54S clamp to 3V3/GND, then a GPIO (ADC1) or an expander input
-INPUTS = {f"IN{i}": ("gpio", i) for i in range(1, 11)}      # GPIO1-10 = ADC1_CH0-9
+# IN1-IN10 use the ten ADC1 pins (GPIO1-10 = ADC1_CH0-9; ADC2 stops while Wi-Fi is on). The order
+# follows the DevKit's header pins from its antenna end (GPIO1/2 on its far header, then GPIO4-7, 8, 3,
+# 9, 10 along the near one), so the row of input channels fans in to the headers without crossings.
+INPUT_GPIO = {1: 1, 2: 2, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 3, 9: 9, 10: 10}
+INPUTS = {f"IN{i}": ("gpio", g) for i, g in INPUT_GPIO.items()}
 INPUTS["IN11"] = ("exp", "P1_4")
 INPUTS["IN12"] = ("exp", "P1_5")
 INPUT_PULLUP_FITTED = {"IN8": "10k fitted: bias for the J1-21 thermistor"}
@@ -90,21 +94,36 @@ AHCT = [
     ("2A2", "2Y2", "LED_W_CTL", "FP_LED_W", "470R"), ("2A3", "2Y3", "LED_R_CTL", "FP_LED_R", "470R"),
 ]
 
-# ------------------------------------------------------------------ ESP32-S3-WROOM-1U-N8R8
+# ------------------------------------------------------------------ ESP32-S3-DevKitC-1 (plugs into U1)
+# The ESP32 is an Espressif ESP32-S3-DevKitC-1 v1.1 (N8R8; the -1U-N8R8 has a u.FL socket instead of
+# the PCB antenna) on two 1x22 female headers 22.86 mm (0.9 in) apart, so a fried one is swapped in
+# seconds. The DevKit brings its own USB ports (native USB + USB-UART), BOOT/RESET buttons, 3.3 V
+# regulator and RGB LED (GPIO38). U1's pads 1-22 are the DevKit's J1 header, pads 23-44 its J3.
+DEVKIT_J1 = ["3V3", "3V3", "RST", "GPIO4", "GPIO5", "GPIO6", "GPIO7", "GPIO15", "GPIO16", "GPIO17", "GPIO18",
+             "GPIO8", "GPIO3", "GPIO46", "GPIO9", "GPIO10", "GPIO11", "GPIO12", "GPIO13", "GPIO14", "5V", "GND"]
+DEVKIT_J3 = ["GND", "TX", "RX", "GPIO1", "GPIO2", "GPIO42", "GPIO41", "GPIO40", "GPIO39", "GPIO38", "GPIO37",
+             "GPIO36", "GPIO35", "GPIO0", "GPIO45", "GPIO48", "GPIO47", "GPIO21", "GPIO20", "GPIO19", "GND", "GND"]
+DEVKIT = {**{i + 1: n for i, n in enumerate(DEVKIT_J1)}, **{i + 23: n for i, n in enumerate(DEVKIT_J3)}}
+# the DevKit's non-GPIO pins: its own 3.3 V stays on the DevKit (the board makes its own +3V3), its
+# 5V pin takes the board's 5 V through a Schottky (or gives USB power to the board, JP1 on USB),
+# RST (EN) also resets the expander, TX/RX belong to its USB-UART chip
+DEVKIT_POWER = {"3V3": None, "5V": "ESP_5V", "GND": "GND", "RST": "ESP_EN", "TX": None, "RX": None}
+
 # GPIO -> net. Nets starting U1_ go through a 33R series resistor to the net in SERIES.
 GPIO = {
-    0: "ESP_BOOT",
-    **{i: f"IN{i}_S" for i in range(1, 11)},
-    11: "U1_MCLK", 12: "U1_BCK", 13: "U1_LRCK", 14: "U1_DOUT", 15: "I2S_DIN",
+    **{g: f"IN{i}_S" for i, g in INPUT_GPIO.items()},
+    # 12-14 in the DAC's own pin order (BCK, DIN, LRCK), so the three lines reach it without crossing
+    11: "U1_MCLK", 12: "U1_BCK", 13: "U1_DOUT", 14: "U1_LRCK", 15: "I2S_DIN",
     16: "U1_MIC_SCK", 17: "U1_MIC_WS", 18: "MIC_SD",
-    19: "USB_DN", 20: "USB_DP", 21: "EXP_INT",
-    38: "I2C_SDA", 39: "I2C_SCL", 40: "LED_G_CTL", 41: "LED_O_CTL", 42: "LED_W_CTL",
-    43: "UART_TX", 44: "UART_RX", 46: "DAC_XSMT", 47: "LED_R_CTL", 48: "GPIO48",
+    21: "I2C_SCL", 47: "I2C_SDA", 48: "EXP_INT",
+    39: "LED_R_CTL", 40: "LED_W_CTL", 41: "LED_O_CTL", 42: "LED_G_CTL", 46: "DAC_XSMT",
 }
 SERIES = {"U1_MCLK": "I2S_MCLK", "U1_BCK": "I2S_BCK", "U1_LRCK": "I2S_LRCK", "U1_DOUT": "I2S_DOUT",
           "U1_MIC_SCK": "MIC_SCK", "U1_MIC_WS": "MIC_WS"}
-NC_GPIO = {35: "octal PSRAM", 36: "octal PSRAM", 37: "octal PSRAM", 45: "strap, leave open"}
-MODULE_GPIOS = set(range(0, 22)) | set(range(35, 49))
+NC_GPIO = {0: "BOOT button on the DevKit", 19: "the DevKit's USB D-", 20: "the DevKit's USB D+",
+           35: "octal PSRAM", 36: "octal PSRAM", 37: "octal PSRAM", 38: "the DevKit's RGB LED",
+           45: "strap, leave open"}
+MODULE_GPIOS = {int(n[4:]) for n in DEVKIT.values() if n.startswith("GPIO")}
 STRAPS = {0, 3, 45, 46}
 
 # ------------------------------------------------------------------ front panel J2 (same pinout as J15007)
@@ -118,9 +137,8 @@ BUTTONS = [("FP_MUTE", "BTN_MUTE", "mute"), ("FP_VOLUP", "BTN_VOLUP", "volume up
 # logic-analyser header (not fitted): the I2S and I2C lines on 2.54 mm pins
 LOGIC = {1: "I2S_MCLK", 2: "I2S_BCK", 3: "I2S_LRCK", 4: "I2S_DOUT", 5: "I2S_DIN", 6: "I2C_SDA", 7: "I2C_SCL", 8: "GND"}
 
-# ------------------------------------------------------------------ expansion header J (2x6)
-EXPANSION = {1: "+3V3", 2: "+5V", 3: "GND", 4: "GND", 5: "I2C_SDA", 6: "I2C_SCL", 7: "UART_TX",
-             8: "UART_RX", 9: "GPIO48", 10: "EXP_P16", 11: "EXP_P17", 12: "GND"}
+# ------------------------------------------------------------------ expansion header J (2x4)
+EXPANSION = {1: "+3V3", 2: "+5V", 3: "GND", 4: "GND", 5: "I2C_SDA", 6: "I2C_SCL", 7: "EXP_P16", 8: "EXP_P17"}
 MIC = {1: "+3V3", 2: "GND", 3: "MIC_SCK", 4: "MIC_WS", 5: "MIC_SD", 6: "GND"}
 
 
@@ -151,12 +169,22 @@ def check():
         assert u in nets
     # nothing that must stay quiet at boot sits on a strapping pin except the DAC mute (pulled low)
     for g in STRAPS & set(GPIO):
-        assert GPIO[g] in ("ESP_BOOT", "DAC_XSMT", "IN3_S"), g
-    used = [g for g in GPIO if g not in (0, 19, 20, 43, 44, 46)]
+        assert GPIO[g] in ("DAC_XSMT", "IN8_S"), g
+    assert sorted(DEVKIT) == list(range(1, 45))
+    used = [g for g in GPIO if g != 46]
     return len(used)
 
 
 if __name__ == "__main__":
-    print("GPIOs in use (besides BOOT, USB, UART, DAC mute):", check())
+    print("GPIOs in use (besides the DAC mute):", check())
     for g, n in sorted(GPIO.items()):
         print(f"GPIO{g:<3} {SERIES.get(n, n)}")
+
+
+# Board net classes: track width (mm), clearance (mm), nets. build_pcb.py and dsn_classes.py
+# read this. HV = the speaker-sense inputs (DC 18 V + up to 36 Vpp before the 100 V caps).
+NET_CLASSES = {
+    "Power": (0.4, 0.2, ["+5V", "+3V3", "+3V3A", "+5VA", "AMP_AGND"]),
+    "Supply": (0.6, 0.2, ["+5V_AMP", "ESP_5V", "Net-(JP1-C)"]),
+    "HV": (0.3, 0.5, ["SENSE_L_IN", "SENSE_R_IN", "SENSE_L_AC", "SENSE_R_AC"]),
+}

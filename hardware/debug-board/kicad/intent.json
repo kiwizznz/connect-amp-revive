@@ -470,14 +470,6 @@
      "2"
     ],
     [
-     "C7",
-     "2"
-    ],
-    [
-     "C8",
-     "2"
-    ],
-    [
      "C9",
      "2"
     ],
@@ -570,10 +562,6 @@
      "1"
     ],
     [
-     "D6",
-     "1"
-    ],
-    [
      "D7",
      "1"
     ],
@@ -630,30 +618,6 @@
      "6"
     ],
     [
-     "J6",
-     "A1"
-    ],
-    [
-     "J6",
-     "A12"
-    ],
-    [
-     "J6",
-     "B1"
-    ],
-    [
-     "J6",
-     "B12"
-    ],
-    [
-     "J6",
-     "S1"
-    ],
-    [
-     "J7",
-     "12"
-    ],
-    [
      "J7",
      "3"
     ],
@@ -694,11 +658,7 @@
      "2"
     ],
     [
-     "R13",
-     "2"
-    ],
-    [
-     "R14",
+     "R12",
      "2"
     ],
     [
@@ -778,14 +738,6 @@
      "2"
     ],
     [
-     "SW1",
-     "1"
-    ],
-    [
-     "SW2",
-     "1"
-    ],
-    [
      "TP6",
      "1"
     ],
@@ -795,22 +747,22 @@
     ],
     [
      "U1",
-     "1"
+     "22"
     ],
     [
      "U1",
-     "40"
+     "23"
     ],
     [
      "U1",
-     "41"
+     "43"
+    ],
+    [
+     "U1",
+     "44"
     ],
     [
      "U3",
-     "2"
-    ],
-    [
-     "U4",
      "2"
     ],
     [
@@ -1370,31 +1322,19 @@
    ]
   },
   {
-   "net": "VBUS",
+   "net": "ESP_5V",
    "pins": [
     [
-     "J6",
-     "A4"
-    ],
-    [
-     "J6",
-     "A9"
-    ],
-    [
-     "J6",
-     "B4"
-    ],
-    [
-     "J6",
-     "B9"
+     "D6",
+     "1"
     ],
     [
      "JP1",
      "3"
     ],
     [
-     "U4",
-     "5"
+     "U1",
+     "21"
     ]
    ]
   },
@@ -1433,6 +1373,10 @@
     [
      "C34",
      "1"
+    ],
+    [
+     "D6",
+     "2"
     ],
     [
      "F1",
@@ -1537,14 +1481,6 @@
      "1"
     ],
     [
-     "C6",
-     "1"
-    ],
-    [
-     "C7",
-     "1"
-    ],
-    [
      "C9",
      "1"
     ],
@@ -1622,14 +1558,6 @@
     ],
     [
      "R105",
-     "1"
-    ],
-    [
-     "R11",
-     "1"
-    ],
-    [
-     "R12",
      "1"
     ],
     [
@@ -1713,10 +1641,6 @@
      "1"
     ],
     [
-     "U1",
-     "2"
-    ],
-    [
      "U3",
      "5"
     ],
@@ -1756,79 +1680,15 @@
    ]
   },
   {
-   "net": "U1_MIC_WS",
+   "net": "ESP_EN",
    "pins": [
     [
-     "R10",
+     "R11",
      "1"
     ],
     [
      "U1",
-     "10"
-    ]
-   ]
-  },
-  {
-   "net": "MIC_SD",
-   "pins": [
-    [
-     "J9",
-     "5"
-    ],
-    [
-     "R30",
-     "1"
-    ],
-    [
-     "U1",
-     "11"
-    ]
-   ]
-  },
-  {
-   "net": "IN8_S",
-   "pins": [
-    [
-     "C42",
-     "1"
-    ],
-    [
-     "D24",
      "3"
-    ],
-    [
-     "R90",
-     "2"
-    ],
-    [
-     "U1",
-     "12"
-    ]
-   ]
-  },
-  {
-   "net": "USB_DN",
-   "pins": [
-    [
-     "U1",
-     "13"
-    ],
-    [
-     "U4",
-     "6"
-    ]
-   ]
-  },
-  {
-   "net": "USB_DP",
-   "pins": [
-    [
-     "U1",
-     "14"
-    ],
-    [
-     "U4",
-     "4"
     ]
    ]
   },
@@ -1849,380 +1709,7 @@
     ],
     [
      "U1",
-     "15"
-    ]
-   ]
-  },
-  {
-   "net": "DAC_XSMT",
-   "pins": [
-    [
-     "R16",
-     "1"
-    ],
-    [
-     "U1",
-     "16"
-    ],
-    [
-     "U5",
-     "17"
-    ]
-   ]
-  },
-  {
-   "net": "IN9_S",
-   "pins": [
-    [
-     "C43",
-     "1"
-    ],
-    [
-     "D25",
-     "3"
-    ],
-    [
-     "R92",
-     "2"
-    ],
-    [
-     "U1",
-     "17"
-    ]
-   ]
-  },
-  {
-   "net": "IN10_S",
-   "pins": [
-    [
-     "C44",
-     "1"
-    ],
-    [
-     "D26",
-     "3"
-    ],
-    [
-     "R94",
-     "2"
-    ],
-    [
-     "U1",
-     "18"
-    ]
-   ]
-  },
-  {
-   "net": "U1_MCLK",
-   "pins": [
-    [
-     "R5",
-     "1"
-    ],
-    [
-     "U1",
-     "19"
-    ]
-   ]
-  },
-  {
-   "net": "U1_BCK",
-   "pins": [
-    [
-     "R6",
-     "1"
-    ],
-    [
-     "U1",
-     "20"
-    ]
-   ]
-  },
-  {
-   "net": "U1_LRCK",
-   "pins": [
-    [
-     "R7",
-     "1"
-    ],
-    [
-     "U1",
-     "21"
-    ]
-   ]
-  },
-  {
-   "net": "U1_DOUT",
-   "pins": [
-    [
-     "R8",
-     "1"
-    ],
-    [
-     "U1",
-     "22"
-    ]
-   ]
-  },
-  {
-   "net": "EXP_INT",
-   "pins": [
-    [
-     "R33",
-     "2"
-    ],
-    [
-     "U1",
-     "23"
-    ],
-    [
-     "U7",
-     "1"
-    ]
-   ]
-  },
-  {
-   "net": "LED_R_CTL",
-   "pins": [
-    [
-     "R70",
-     "1"
-    ],
-    [
-     "U1",
-     "24"
-    ],
-    [
-     "U8",
-     "11"
-    ]
-   ]
-  },
-  {
-   "net": "GPIO48",
-   "pins": [
-    [
-     "J7",
-     "9"
-    ],
-    [
-     "R15",
-     "1"
-    ],
-    [
-     "U1",
-     "25"
-    ]
-   ]
-  },
-  {
-   "net": "ESP_BOOT",
-   "pins": [
-    [
-     "R12",
-     "2"
-    ],
-    [
-     "SW2",
-     "2"
-    ],
-    [
-     "U1",
-     "27"
-    ]
-   ]
-  },
-  {
-   "net": "ESP_EN",
-   "pins": [
-    [
-     "C8",
-     "1"
-    ],
-    [
-     "R11",
-     "2"
-    ],
-    [
-     "SW1",
-     "2"
-    ],
-    [
-     "U1",
-     "3"
-    ],
-    [
-     "U7",
-     "3"
-    ]
-   ]
-  },
-  {
-   "net": "I2C_SDA",
-   "pins": [
-    [
-     "J11",
-     "6"
-    ],
-    [
-     "J7",
-     "5"
-    ],
-    [
-     "R31",
-     "2"
-    ],
-    [
-     "U1",
-     "31"
-    ],
-    [
-     "U7",
-     "23"
-    ]
-   ]
-  },
-  {
-   "net": "I2C_SCL",
-   "pins": [
-    [
-     "J11",
-     "7"
-    ],
-    [
-     "J7",
-     "6"
-    ],
-    [
-     "R32",
-     "2"
-    ],
-    [
-     "U1",
-     "32"
-    ],
-    [
-     "U7",
-     "22"
-    ]
-   ]
-  },
-  {
-   "net": "LED_G_CTL",
-   "pins": [
-    [
-     "R67",
-     "1"
-    ],
-    [
-     "U1",
-     "33"
-    ],
-    [
-     "U8",
-     "17"
-    ]
-   ]
-  },
-  {
-   "net": "LED_O_CTL",
-   "pins": [
-    [
-     "R68",
-     "1"
-    ],
-    [
-     "U1",
-     "34"
-    ],
-    [
-     "U8",
-     "15"
-    ]
-   ]
-  },
-  {
-   "net": "LED_W_CTL",
-   "pins": [
-    [
-     "R69",
-     "1"
-    ],
-    [
-     "U1",
-     "35"
-    ],
-    [
-     "U8",
-     "13"
-    ]
-   ]
-  },
-  {
-   "net": "UART_RX",
-   "pins": [
-    [
-     "J7",
-     "8"
-    ],
-    [
-     "U1",
-     "36"
-    ]
-   ]
-  },
-  {
-   "net": "UART_TX",
-   "pins": [
-    [
-     "J7",
-     "7"
-    ],
-    [
-     "U1",
-     "37"
-    ]
-   ]
-  },
-  {
-   "net": "IN2_S",
-   "pins": [
-    [
-     "C36",
-     "1"
-    ],
-    [
-     "D18",
-     "3"
-    ],
-    [
-     "R78",
-     "2"
-    ],
-    [
-     "U1",
-     "38"
-    ]
-   ]
-  },
-  {
-   "net": "IN1_S",
-   "pins": [
-    [
-     "C35",
-     "1"
-    ],
-    [
-     "D17",
-     "3"
-    ],
-    [
-     "R76",
-     "2"
-    ],
-    [
-     "U1",
-     "39"
+     "4"
     ]
    ]
   },
@@ -2243,7 +1730,7 @@
     ],
     [
      "U1",
-     "4"
+     "5"
     ]
    ]
   },
@@ -2264,7 +1751,7 @@
     ],
     [
      "U1",
-     "5"
+     "6"
     ]
    ]
   },
@@ -2281,27 +1768,6 @@
     ],
     [
      "R86",
-     "2"
-    ],
-    [
-     "U1",
-     "6"
-    ]
-   ]
-  },
-  {
-   "net": "IN7_S",
-   "pins": [
-    [
-     "C41",
-     "1"
-    ],
-    [
-     "D23",
-     "3"
-    ],
-    [
-     "R88",
      "2"
     ],
     [
@@ -2337,6 +1803,366 @@
     [
      "U1",
      "9"
+    ]
+   ]
+  },
+  {
+   "net": "U1_MIC_WS",
+   "pins": [
+    [
+     "R10",
+     "1"
+    ],
+    [
+     "U1",
+     "10"
+    ]
+   ]
+  },
+  {
+   "net": "MIC_SD",
+   "pins": [
+    [
+     "J9",
+     "5"
+    ],
+    [
+     "R30",
+     "1"
+    ],
+    [
+     "U1",
+     "11"
+    ]
+   ]
+  },
+  {
+   "net": "IN7_S",
+   "pins": [
+    [
+     "C41",
+     "1"
+    ],
+    [
+     "D23",
+     "3"
+    ],
+    [
+     "R88",
+     "2"
+    ],
+    [
+     "U1",
+     "12"
+    ]
+   ]
+  },
+  {
+   "net": "IN8_S",
+   "pins": [
+    [
+     "C42",
+     "1"
+    ],
+    [
+     "D24",
+     "3"
+    ],
+    [
+     "R90",
+     "2"
+    ],
+    [
+     "U1",
+     "13"
+    ]
+   ]
+  },
+  {
+   "net": "DAC_XSMT",
+   "pins": [
+    [
+     "R16",
+     "1"
+    ],
+    [
+     "U1",
+     "14"
+    ],
+    [
+     "U5",
+     "17"
+    ]
+   ]
+  },
+  {
+   "net": "IN9_S",
+   "pins": [
+    [
+     "C43",
+     "1"
+    ],
+    [
+     "D25",
+     "3"
+    ],
+    [
+     "R92",
+     "2"
+    ],
+    [
+     "U1",
+     "15"
+    ]
+   ]
+  },
+  {
+   "net": "IN10_S",
+   "pins": [
+    [
+     "C44",
+     "1"
+    ],
+    [
+     "D26",
+     "3"
+    ],
+    [
+     "R94",
+     "2"
+    ],
+    [
+     "U1",
+     "16"
+    ]
+   ]
+  },
+  {
+   "net": "U1_MCLK",
+   "pins": [
+    [
+     "R5",
+     "1"
+    ],
+    [
+     "U1",
+     "17"
+    ]
+   ]
+  },
+  {
+   "net": "U1_BCK",
+   "pins": [
+    [
+     "R6",
+     "1"
+    ],
+    [
+     "U1",
+     "18"
+    ]
+   ]
+  },
+  {
+   "net": "U1_DOUT",
+   "pins": [
+    [
+     "R8",
+     "1"
+    ],
+    [
+     "U1",
+     "19"
+    ]
+   ]
+  },
+  {
+   "net": "U1_LRCK",
+   "pins": [
+    [
+     "R7",
+     "1"
+    ],
+    [
+     "U1",
+     "20"
+    ]
+   ]
+  },
+  {
+   "net": "IN1_S",
+   "pins": [
+    [
+     "C35",
+     "1"
+    ],
+    [
+     "D17",
+     "3"
+    ],
+    [
+     "R76",
+     "2"
+    ],
+    [
+     "U1",
+     "26"
+    ]
+   ]
+  },
+  {
+   "net": "IN2_S",
+   "pins": [
+    [
+     "C36",
+     "1"
+    ],
+    [
+     "D18",
+     "3"
+    ],
+    [
+     "R78",
+     "2"
+    ],
+    [
+     "U1",
+     "27"
+    ]
+   ]
+  },
+  {
+   "net": "LED_G_CTL",
+   "pins": [
+    [
+     "R67",
+     "1"
+    ],
+    [
+     "U1",
+     "28"
+    ],
+    [
+     "U8",
+     "17"
+    ]
+   ]
+  },
+  {
+   "net": "LED_O_CTL",
+   "pins": [
+    [
+     "R68",
+     "1"
+    ],
+    [
+     "U1",
+     "29"
+    ],
+    [
+     "U8",
+     "15"
+    ]
+   ]
+  },
+  {
+   "net": "LED_W_CTL",
+   "pins": [
+    [
+     "R69",
+     "1"
+    ],
+    [
+     "U1",
+     "30"
+    ],
+    [
+     "U8",
+     "13"
+    ]
+   ]
+  },
+  {
+   "net": "LED_R_CTL",
+   "pins": [
+    [
+     "R70",
+     "1"
+    ],
+    [
+     "U1",
+     "31"
+    ],
+    [
+     "U8",
+     "11"
+    ]
+   ]
+  },
+  {
+   "net": "EXP_INT",
+   "pins": [
+    [
+     "R33",
+     "2"
+    ],
+    [
+     "U1",
+     "38"
+    ],
+    [
+     "U7",
+     "1"
+    ]
+   ]
+  },
+  {
+   "net": "I2C_SDA",
+   "pins": [
+    [
+     "J11",
+     "6"
+    ],
+    [
+     "J7",
+     "5"
+    ],
+    [
+     "R31",
+     "2"
+    ],
+    [
+     "U1",
+     "39"
+    ],
+    [
+     "U7",
+     "23"
+    ]
+   ]
+  },
+  {
+   "net": "I2C_SCL",
+   "pins": [
+    [
+     "J11",
+     "7"
+    ],
+    [
+     "J7",
+     "6"
+    ],
+    [
+     "R32",
+     "2"
+    ],
+    [
+     "U1",
+     "40"
+    ],
+    [
+     "U7",
+     "22"
     ]
    ]
   },
@@ -2443,75 +2269,23 @@
    ]
   },
   {
-   "net": null,
+   "net": "EXP_RST_N",
    "pins": [
     [
-     "J6",
-     "A5"
-    ],
-    [
-     "R13",
+     "C6",
      "1"
-    ]
-   ]
-  },
-  {
-   "net": null,
-   "pins": [
-    [
-     "J6",
-     "A6"
     ],
     [
-     "J6",
-     "B6"
+     "R11",
+     "2"
     ],
     [
-     "U4",
+     "R12",
+     "1"
+    ],
+    [
+     "U7",
      "3"
-    ]
-   ]
-  },
-  {
-   "net": null,
-   "pins": [
-    [
-     "J6",
-     "A7"
-    ],
-    [
-     "J6",
-     "B7"
-    ],
-    [
-     "U4",
-     "1"
-    ]
-   ]
-  },
-  {
-   "net": null,
-   "pins": [
-    [
-     "J6",
-     "B5"
-    ],
-    [
-     "R14",
-     "1"
-    ]
-   ]
-  },
-  {
-   "net": null,
-   "pins": [
-    [
-     "D6",
-     "2"
-    ],
-    [
-     "R15",
-     "2"
     ]
    ]
   },
@@ -2520,7 +2294,7 @@
    "pins": [
     [
      "J7",
-     "10"
+     "7"
     ],
     [
      "U7",
@@ -2533,7 +2307,7 @@
    "pins": [
     [
      "J7",
-     "11"
+     "8"
     ],
     [
      "U7",
@@ -2785,7 +2559,7 @@
    ]
   },
   {
-   "net": null,
+   "net": "SENSE_L_AC",
    "pins": [
     [
      "C27",
@@ -2840,7 +2614,7 @@
    ]
   },
   {
-   "net": null,
+   "net": "SENSE_R_AC",
    "pins": [
     [
      "C30",
@@ -3610,28 +3384,52 @@
    "28"
   ],
   [
-   "J6",
-   "A8"
-  ],
-  [
-   "J6",
-   "B8"
+   "U1",
+   "1"
   ],
   [
    "U1",
-   "26"
+   "2"
   ],
   [
    "U1",
-   "28"
+   "24"
   ],
   [
    "U1",
-   "29"
+   "25"
   ],
   [
    "U1",
-   "30"
+   "32"
+  ],
+  [
+   "U1",
+   "33"
+  ],
+  [
+   "U1",
+   "34"
+  ],
+  [
+   "U1",
+   "35"
+  ],
+  [
+   "U1",
+   "36"
+  ],
+  [
+   "U1",
+   "37"
+  ],
+  [
+   "U1",
+   "41"
+  ],
+  [
+   "U1",
+   "42"
   ],
   [
    "U3",
@@ -3648,17 +3446,18 @@
    "value": "2x16 2.0 mm box header",
    "dnp": false,
    "fields": {
-    "MPN": "2.0 mm 2x16 shrouded (keyed) IDC box header, vertical THT"
+    "LCSC": "C53058878",
+    "MPN": "kinghelm KH-2.0DC3-2X16P-H5.7: 2.0 mm 2x16 keyed IDC box header, THT, hand-soldered"
    },
    "in_bom": true,
-   "fp": "Connector_PinHeader_2.00mm:PinHeader_2x16_P2.00mm_Vertical"
+   "fp": "debugboard:BoxHeader_2x16_P2.00mm_Vertical"
   },
   "J3": {
    "lib": "Connector_Generic:Conn_02x18_Odd_Even",
    "value": "Patch panel",
    "dnp": false,
    "fields": {
-    "MPN": "2.54 mm 2x18 pin header + 18 jumper shunts"
+    "MPN": "2.54 mm 2x18 pin header + 18 jumper shunts, hand-soldered"
    },
    "in_bom": true,
    "fp": "Connector_PinHeader_2.54mm:PinHeader_2x18_P2.54mm_Vertical"
@@ -3668,7 +3467,8 @@
    "value": "Test row",
    "dnp": false,
    "fields": {
-    "MPN": "2.54 mm 1x20 pin header"
+    "LCSC": "C50981",
+    "MPN": "2.54 mm 1x20 pin header, hand-soldered"
    },
    "in_bom": true,
    "fp": "Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical"
@@ -3678,7 +3478,8 @@
    "value": "Spare drivers",
    "dnp": false,
    "fields": {
-    "MPN": "2.54 mm 1x06 pin header"
+    "LCSC": "C37208",
+    "MPN": "2.54 mm 1x06 pin header, hand-soldered"
    },
    "in_bom": true,
    "fp": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
@@ -3688,7 +3489,7 @@
    "value": "GND link (fit jumper)",
    "dnp": false,
    "fields": {
-    "MPN": "2.54 mm 1x02 pin header + jumper shunt"
+    "MPN": "2.54 mm 1x02 pin header + jumper shunt, hand-soldered"
    },
    "in_bom": true,
    "fp": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
@@ -3775,10 +3576,11 @@
   },
   "JP1": {
    "lib": "Jumper:Jumper_3_Open",
-   "value": "5V source: AMP | USB",
+   "value": "5V source: AMP | ESP USB",
    "dnp": false,
    "fields": {
-    "MPN": "2.54 mm 1x03 pin header + jumper shunt"
+    "LCSC": "C49257",
+    "MPN": "2.54 mm 1x03 pin header + jumper shunt, hand-soldered"
    },
    "in_bom": true,
    "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
@@ -3916,6 +3718,16 @@
    "in_bom": true,
    "fp": "LED_SMD:LED_0603_1608Metric"
   },
+  "D6": {
+   "lib": "Device:D_Schottky",
+   "value": "B5819W",
+   "dnp": false,
+   "fields": {
+    "LCSC": "C8598"
+   },
+   "in_bom": true,
+   "fp": "Diode_SMD:D_SOD-123"
+  },
   "TP3": {
    "lib": "Connector:TestPoint",
    "value": "AMP 5V",
@@ -3957,34 +3769,14 @@
    "fp": "TestPoint:TestPoint_Pad_D1.5mm"
   },
   "U1": {
-   "lib": "RF_Module:ESP32-S3-WROOM-1",
-   "value": "ESP32-S3-WROOM-1U-N8R8",
+   "lib": "debugboard:ESP32-S3-DevKitC-1",
+   "value": "ESP32-S3-DevKitC-1 (plug-in)",
    "dnp": false,
    "fields": {
-    "LCSC": "C2980300"
+    "MPN": "Espressif ESP32-S3-DevKitC-1-N8R8 (or -1U-N8R8) on 2x 1x22 2.54 mm female headers"
    },
    "in_bom": true,
-   "fp": "RF_Module:ESP32-S3-WROOM-1U"
-  },
-  "C6": {
-   "lib": "Device:C",
-   "value": "10uF",
-   "dnp": false,
-   "fields": {
-    "LCSC": "C15850"
-   },
-   "in_bom": true,
-   "fp": "Capacitor_SMD:C_0805_2012Metric"
-  },
-  "C7": {
-   "lib": "Device:C",
-   "value": "100nF",
-   "dnp": false,
-   "fields": {
-    "LCSC": "C14663"
-   },
-   "in_bom": true,
-   "fp": "Capacitor_SMD:C_0603_1608Metric"
+   "fp": "debugboard:ESP32-S3-DevKitC-1_Socket"
   },
   "R5": {
    "lib": "Device:R",
@@ -4048,114 +3840,33 @@
   },
   "R11": {
    "lib": "Device:R",
-   "value": "10k",
+   "value": "100k",
    "dnp": false,
    "fields": {
-    "LCSC": "C25804"
+    "LCSC": "C25803"
    },
    "in_bom": true,
    "fp": "Resistor_SMD:R_0603_1608Metric"
-  },
-  "C8": {
-   "lib": "Device:C",
-   "value": "1uF",
-   "dnp": false,
-   "fields": {
-    "LCSC": "C15849"
-   },
-   "in_bom": true,
-   "fp": "Capacitor_SMD:C_0603_1608Metric"
-  },
-  "SW1": {
-   "lib": "Switch:SW_Push",
-   "value": "RESET",
-   "dnp": false,
-   "fields": {
-    "LCSC": "C318884"
-   },
-   "in_bom": true,
-   "fp": "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
   },
   "R12": {
    "lib": "Device:R",
-   "value": "10k",
+   "value": "1M",
    "dnp": false,
    "fields": {
-    "LCSC": "C25804"
+    "LCSC": "C22935"
    },
    "in_bom": true,
    "fp": "Resistor_SMD:R_0603_1608Metric"
   },
-  "SW2": {
-   "lib": "Switch:SW_Push",
-   "value": "BOOT",
+  "C6": {
+   "lib": "Device:C",
+   "value": "100nF",
    "dnp": false,
    "fields": {
-    "LCSC": "C318884"
+    "LCSC": "C14663"
    },
    "in_bom": true,
-   "fp": "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
-  },
-  "J6": {
-   "lib": "Connector:USB_C_Receptacle_USB2.0_16P",
-   "value": "USB-C",
-   "dnp": false,
-   "fields": {
-    "LCSC": "C165948"
-   },
-   "in_bom": true,
-   "fp": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
-  },
-  "R13": {
-   "lib": "Device:R",
-   "value": "5.1k",
-   "dnp": false,
-   "fields": {
-    "LCSC": "C23186"
-   },
-   "in_bom": true,
-   "fp": "Resistor_SMD:R_0603_1608Metric"
-  },
-  "R14": {
-   "lib": "Device:R",
-   "value": "5.1k",
-   "dnp": false,
-   "fields": {
-    "LCSC": "C23186"
-   },
-   "in_bom": true,
-   "fp": "Resistor_SMD:R_0603_1608Metric"
-  },
-  "U4": {
-   "lib": "Power_Protection:USBLC6-2SC6",
-   "value": "USBLC6-2SC6",
-   "dnp": false,
-   "fields": {
-    "LCSC": "C7519"
-   },
-   "in_bom": true,
-   "fp": "Package_TO_SOT_SMD:SOT-23-6"
-  },
-  "R15": {
-   "lib": "Device:R",
-   "value": "1k",
-   "dnp": false,
-   "fields": {
-    "LCSC": "C21190"
-   },
-   "in_bom": true,
-   "fp": "Resistor_SMD:R_0603_1608Metric"
-  },
-  "D6": {
-   "lib": "Device:LED",
-   "value": "yel-grn",
-   "dnp": false,
-   "fields": {
-    "LCSC": "C2289",
-    "MPN": "KENTO KT-0603YG"
-   },
-   "in_bom": true,
-   "fp": "LED_SMD:LED_0603_1608Metric"
+   "fp": "Capacitor_SMD:C_0603_1608Metric"
   },
   "J11": {
    "lib": "Connector_Generic:Conn_01x08",
@@ -4168,14 +3879,14 @@
    "fp": "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical"
   },
   "J7": {
-   "lib": "Connector_Generic:Conn_02x06_Odd_Even",
+   "lib": "Connector_Generic:Conn_02x04_Odd_Even",
    "value": "Expansion",
    "dnp": false,
    "fields": {
-    "MPN": "2.54 mm 2x06 pin header"
+    "MPN": "2.54 mm 2x04 pin header, hand-soldered"
    },
    "in_bom": true,
-   "fp": "Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Vertical"
+   "fp": "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical"
   },
   "U5": {
    "lib": "Audio:PCM5102A",
@@ -4602,7 +4313,8 @@
    "value": "SENSE (L+, R+)",
    "dnp": false,
    "fields": {
-    "MPN": "2-pin 5.08 mm screw terminal"
+    "LCSC": "C8465",
+    "MPN": "2-pin 5.08 mm screw terminal, hand-soldered"
    },
    "in_bom": true,
    "fp": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
@@ -4612,7 +4324,8 @@
    "value": "I2S mic (INMP441 module)",
    "dnp": false,
    "fields": {
-    "MPN": "2.54 mm 1x06 pin header"
+    "LCSC": "C37208",
+    "MPN": "2.54 mm 1x06 pin header, hand-soldered"
    },
    "in_bom": true,
    "fp": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
@@ -5772,7 +5485,8 @@
    "value": "Front panel (2.54 mm)",
    "dnp": false,
    "fields": {
-    "MPN": "2.54 mm 1x10 pin header"
+    "LCSC": "C57369",
+    "MPN": "2.54 mm 1x10 pin header, hand-soldered"
    },
    "in_bom": true,
    "fp": "Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical"

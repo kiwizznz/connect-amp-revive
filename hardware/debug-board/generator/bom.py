@@ -2,13 +2,20 @@
 
     python3 bom.py ../kicad/intent.json ../debugboard-revB-bom.csv
 
-One row per (value, footprint, LCSC, MPN, fitted). DNP rows are listed so the pads are
-known, with Qty 0. Test points and mounting holes (not in the BOM) are left out.
+One row per (value, footprint, LCSC, fitted), with the maker and maker part number from parts.py
+so any assembler can source the parts. DNP rows are listed so the pads are known, with Qty 0.
+Test points and mounting holes (not in the BOM) are left out.
+
+fab.py also calls assembly_rows() for the assembler-neutral BOM in ../fab (PCBWay's column names).
 """
 import csv
 import json
 import re
 import sys
+
+from parts import PARTS, GENERIC, DEVKIT_SOCKET, DEVKIT_NOTE
+
+THT_FP = ("PinHeader", "BoxHeader", "TerminalBlock", "DevKitC-1_Socket")
 
 
 def natural(ref):
@@ -16,28 +23,85 @@ def natural(ref):
     return (m.group(1), int(m.group(2))) if m else (ref, 0)
 
 
-def main(src, out):
+def kind(fp):
+    return "THT" if any(k in fp for k in THT_FP) else "SMD"
+
+
+def groups(src):
+    """[(value, footprint, lcsc, notes, fitted, refs)] in a stable order: fitted first, by reference."""
     parts = json.load(open(src))["parts"]
     rows = {}
     for ref, p in parts.items():
         if not p["in_bom"]:
             continue
         f = p["fields"]
-        key = (p["value"], p["fp"].split(":")[-1], f.get("LCSC", ""), f.get("MPN", ""), not p["dnp"])
+        lcsc = f.get("LCSC", "")
+        if ref == "U1":
+            lcsc = DEVKIT_SOCKET
+        key = (p["value"], p["fp"].split(":")[-1], lcsc, f.get("MPN", ""), not p["dnp"])
         rows.setdefault(key, []).append(ref)
-    table = []
-    for (value, fp, lcsc, mpn, fitted), refs in rows.items():
+    out = []
+    for (value, fp, lcsc, notes, fitted), refs in rows.items():
         refs.sort(key=natural)
-        table.append({"Qty": len(refs) if fitted else 0, "Value": value, "Designators": " ".join(refs),
-                      "Footprint": fp, "LCSC": lcsc or "pick at order time", "MPN / notes": mpn,
+        out.append((value, fp, lcsc, notes, fitted, refs))
+    out.sort(key=lambda r: (not r[4], natural(r[5][0])))
+    return out
+
+
+def maker(lcsc, fp):
+    """(manufacturer, part number, description) for a row."""
+    if lcsc in PARTS:
+        return PARTS[lcsc]
+    return ("any", "", GENERIC.get(fp, ""))
+
+
+def per_board(refs):
+    """Physical parts per board: U1 is two 1x22 female headers."""
+    return sum(2 if r == "U1" else 1 for r in refs)
+
+
+def main(src, out):
+    table = []
+    for value, fp, lcsc, notes, fitted, refs in groups(src):
+        mk, mpn, desc = maker(lcsc, fp)
+        if refs == ["U1"]:
+            notes = DEVKIT_NOTE
+        table.append({"Qty": per_board(refs) if fitted else 0, "Value": value, "Designators": " ".join(refs),
+                      "Footprint": fp, "Type": kind(fp), "Manufacturer": mk, "MPN": mpn,
+                      "LCSC": lcsc or "any (hand-soldered)", "Description": desc, "Notes": notes,
                       "Fitted": "yes" if fitted else "no (DNP pad)"})
-    table.sort(key=lambda r: (r["Fitted"] != "yes", natural(r["Designators"].split()[0])))
     with open(out, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(table[0]))
         w.writeheader()
         w.writerows(table)
     fitted = sum(r["Qty"] for r in table)
     print(f"wrote {out}: {len(table)} lines, {fitted} fitted parts")
+
+
+def assembly_rows(src, hand):
+    """Rows for an assembler's BOM, PCBWay's template columns. Through-hole parts are listed (Type THT)
+    with a note: quote them both ways, or leave them for hand soldering (refs in `hand`)."""
+    rows = []
+    item = 0
+    for value, fp, lcsc, notes, fitted, refs in groups(src):
+        mk, mpn, desc = maker(lcsc, fp)
+        t = kind(fp)
+        if not fitted:
+            note = "Do not place (DNP): pads only"
+        elif refs == ["U1"]:
+            note = ("Two 1x22 female headers, 22.86 mm apart, for a plug-in ESP32-S3-DevKitC-1 "
+                    "(not supplied). Through-hole: fit, or leave for hand soldering")
+        elif t == "THT" or set(refs) & hand:
+            note = "Through-hole: fit, or leave for hand soldering"
+        else:
+            note = ""
+        item += 1
+        rows.append({"Item #": item, "Designator": ",".join(refs), "Qty": per_board(refs) if fitted else 0,
+                     "Manufacturer": mk, "Mfg Part #": mpn,
+                     "Description / Value": f"{value}: {desc}" if desc and value not in desc else (desc or value),
+                     "Package/Footprint": fp, "Type": t, "Your Instructions / Notes": note,
+                     "LCSC Part #": lcsc})
+    return rows
 
 
 if __name__ == "__main__":

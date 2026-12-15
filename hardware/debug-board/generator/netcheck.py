@@ -123,20 +123,23 @@ expect(roles["JP2"], 2, "GND")
 for nm in ("AMP_14VA", "AMP_3V3"):
     if len(knets[nm]) != 2:
         errors.append(f"{nm} should only reach J1 and its test pad: {sorted(knets[nm])}")
-# power path: JP1 picks the source (1 = amp 5V, 3 = USB VBUS), centre -> F1 -> +5V
+# power path: JP1 picks the source (1 = amp 5V, 3 = the DevKit's 5V pin), centre -> F1 -> +5V
 JP1, F = roles["JP1"], roles["F_IN"]
 expect(JP1, 1, "+5V_AMP")
-expect(JP1, 3, "VBUS")
+expect(JP1, 3, "ESP_5V")
 if net(JP1, 2) != net(F, 1):
     errors.append("JP1's centre pin must feed the fuse")
 if len(knets.get(net(JP1, 2), ())) != 2:
     errors.append(f"JP1 centre net should reach only the fuse: {sorted(knets.get(net(JP1, 2), ()))}")
 expect(F, 2, "+5V")
-expect(roles["USB"], "A4", "VBUS")
-expect(roles["USB_ESD"], 5, "VBUS")
-vb = {r for r, p in knets["VBUS"]}
-if vb != {roles["USB"], roles["USB_ESD"], JP1}:
-    errors.append(f"VBUS must reach only the USB-C socket, its ESD part and JP1: {sorted(vb)}")
+# the DevKit's 5V pin: fed from +5V through the Schottky (cathode on ESP_5V), or feeds JP1
+DS = roles["D_ESP5V"]
+expect(DS, 1, "ESP_5V")
+expect(DS, 2, "+5V")
+vb = {(r, p) for r, p in knets["ESP_5V"]}
+want5 = {(JP1, "3"), (DS, "1")} | {(roles["ESP32"], str(n)) for n, nm in D.DEVKIT.items() if nm == "5V"}
+if vb != want5:
+    errors.append(f"ESP_5V must reach only JP1, the Schottky and the DevKit's 5V pin: {sorted(vb)}")
 amp5 = {r for r, p in knets["+5V_AMP"] if not r.startswith("TP")}
 if not {J1, JP1} <= amp5 or len(amp5) != 3:
     errors.append(f"+5V_AMP should reach J1-7, JP1, its LED resistor and a test pad only: {sorted(knets['+5V_AMP'])}")
@@ -156,20 +159,27 @@ if net(DREV, 1) != net(DOK, 2):
 for nm in ("POL_A", "POL_B"):
     if {r for r, p in knets[nm]} - {J1, RP, DOK, DREV}:
         errors.append(f"{nm} must feed only the polarity LEDs: {sorted(knets[nm])}")
-# ESP32 module: every pad by name
-from sexp import pins as sympins, resolved
-special = {"EN": "ESP_EN", "TXD0": "UART_TX", "RXD0": "UART_RX", "GND": "GND", "3V3": "+3V3"}
-for p in sympins(resolved("RF_Module", "ESP32-S3-WROOM-1")):
-    nm = p["name"]
-    if nm in special:
-        expect(ESP, p["num"], special[nm])
-        continue
-    g = int(nm[2:])
-    if g in D.NC_GPIO:
-        if not net(ESP, p["num"]).startswith("unconnected"):
-            errors.append(f"U1 IO{g} should be open")
+# ESP32 DevKit socket: every pad by name (pads 1-22 = its J1 header, 23-44 = its J3)
+from sexp import resolved
+for num, nm in D.DEVKIT.items():
+    if nm.startswith("GPIO"):
+        g = int(nm[4:])
+        want = None if g in D.NC_GPIO else D.GPIO[g]
     else:
-        expect(ESP, p["num"], D.GPIO[g])
+        want = D.DEVKIT_POWER[nm]
+    if want is None:
+        if not net(ESP, num).startswith("unconnected"):
+            errors.append(f"U1 pad {num} ({nm}) should be open")
+    else:
+        expect(ESP, num, want)
+if comps[ESP]["fp"] != "debugboard:ESP32-S3-DevKitC-1_Socket":
+    errors.append(f"U1 should use the DevKit socket footprint, has {comps[ESP]['fp']}")
+# the expander's reset follows the DevKit's EN through 100k, with 1M down and 100 nF
+between("ESP_EN", "EXP_RST_N", "100k")
+between("EXP_RST_N", "GND", "1M")
+between("EXP_RST_N", "GND", "100nF")
+if {r for r, p in knets["ESP_EN"]} != {ESP} | {r for r, _ in two_pin_parts("ESP_EN", "EXP_RST_N")}:
+    errors.append(f"ESP_EN should reach only the DevKit's RST pin and the 100k: {sorted(knets['ESP_EN'])}")
 for a, b in D.SERIES.items():
     between(a, b, "33R")
 between("ADC_DOUT", "I2S_DIN", "33R")
@@ -231,7 +241,7 @@ from sexp import pins as _p
 names = {p["name"]: p["num"] for p in _p(resolved("Interface_Expansion", "PCAL6416APW"))}
 for port, n in D.EXPANDER.items():
     expect(EXP, names[port], n)
-for nm, w in (("SCL", "I2C_SCL"), ("SDA", "I2C_SDA"), ("~{INT}", "EXP_INT"), ("~{RESET}", "ESP_EN"),
+for nm, w in (("SCL", "I2C_SCL"), ("SDA", "I2C_SDA"), ("~{INT}", "EXP_INT"), ("~{RESET}", "EXP_RST_N"),
               ("ADDR", "GND"), ("VSS", "GND"), ("VDD_I2C", "+3V3"), ("VDD_P", "+3V3")):
     expect(EXP, names[nm], w)
 between("I2C_SDA", "+3V3", "4.7k")
@@ -284,10 +294,7 @@ for name in D.INPUTS:
     for r, v in two_pin_parts(name, "+3V3"):
         if (r in dnp) == (name in D.INPUT_PULLUP_FITTED):
             errors.append(f"{r} on {name}: fitted/DNP state is wrong")
-# status LED and logic-analyser header
-if not any(v == "1k" for _, v in two_pin_parts("GPIO48", net([r for (r, p), nm in pin2net.items()
-                                                                 if nm == "GPIO48" and r.startswith("R")][0], 2))):
-    errors.append("GPIO48 should drive a 1k + LED")
+# logic-analyser header
 for pin, n in D.LOGIC.items():
     expect(roles["LOGIC"], pin, n)
 # front panel
@@ -297,12 +304,15 @@ for p, n in D.PANEL.items():
 for fp, btn, _ in D.BUTTONS:
     between(fp, btn, "1k")
     between(fp, "+3V3", "10k")
-# BOM: every SMD part has an LCSC number; connectors are picked at order time
+# expansion header
+for pin, n in D.EXPANSION.items():
+    expect(roles["EXPANSION"], pin, n)
+# BOM: every SMD part has an LCSC number; connectors (and the DevKit's sockets) are picked at order time
 for ref, c in comps.items():
     info = intent["parts"][ref]
     if not info["in_bom"] or info["dnp"]:
         continue
-    if "LCSC" not in c["fields"] and not ref.startswith(("J", "JP")):
+    if "LCSC" not in c["fields"] and not ref.startswith(("J", "JP")) and ref != ESP:
         errors.append(f"{ref} ({c['value']}) has no LCSC number")
 
 print(f"{len(comps)} parts, {len(knets)} KiCad nets, {len(intent['groups'])} intended nets")

@@ -19,10 +19,13 @@ import design as D
 # references fixed by hand (the rest are numbered in drawing order)
 draw.RESERVED.update({"J1", "J2", "J3", "J4", "J5", "JP1", "JP2", "U1"})
 # the main parts keep the names they had in the review draft (U2 was the LM66100, now gone)
-draw.FIXED_REFS.update({"LDO": "U3", "USB_ESD": "U4", "DAC": "U5", "ADC": "U6", "EXPANDER": "U7", "AHCT": "U8",
-                        "LDO_A": "U9", "USB": "J6", "EXPANSION": "J7", "SENSE": "J8", "MIC": "J9", "J2ALT": "J10",
+draw.FIXED_REFS.update({"LDO": "U3", "DAC": "U5", "ADC": "U6", "EXPANDER": "U7", "AHCT": "U8",
+                        "LDO_A": "U9", "EXPANSION": "J7", "SENSE": "J8", "MIC": "J9", "J2ALT": "J10",
                         "LOGIC": "J11"})
 draw.RESERVED.update(draw.FIXED_REFS.values())
+# numbers freed when the soldered module (and its USB-C, buttons and status LED) became a plug-in
+# DevKit: left unused so every later part keeps the name it had in the review draft
+draw.RESERVED.update({"U4", "J6", "R13", "R14", "R15", "C7", "C8"})
 
 D.check()
 
@@ -33,10 +36,9 @@ C0805 = "Capacitor_SMD:C_0805_2012Metric"
 LED0603 = "LED_SMD:LED_0603_1608Metric"
 SOT23 = "Package_TO_SOT_SMD:SOT-23"
 TP_FP = "TestPoint:TestPoint_Pad_D1.5mm"
-FP_J1 = "Connector_PinHeader_2.00mm:PinHeader_2x16_P2.00mm_Vertical"
+FP_J1 = "debugboard:BoxHeader_2x16_P2.00mm_Vertical"   # generator/footprints.py
 FP_J2 = "Connector_Molex:Molex_PicoBlade_53261-1071_1x10-1MP_P1.25mm_Horizontal"
-FP_SW = "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
-FP_USB = "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
+FP_DEVKIT = "debugboard:ESP32-S3-DevKitC-1_Socket"   # generator/footprints.py
 FP_TERM = "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
 
 
@@ -95,6 +97,9 @@ register("debugboard:J1_Amp_2x16", box_symbol(
 register("debugboard:J2_FrontPanel_10", box_symbol(
     "J2_FrontPanel_10", "J", [], [(p, D.PANEL_TEXT[p]) for p in range(1, 11)], width=12.7, pitch=5.08,
     desc="10-pin 1.25 mm PicoBlade socket for the front-panel cable (same pinout as the old J15007)"))
+register("debugboard:ESP32-S3-DevKitC-1", box_symbol(
+    "ESP32-S3-DevKitC-1", "U", [(i, D.DEVKIT[i]) for i in range(1, 23)], [(i, D.DEVKIT[i]) for i in range(23, 45)],
+    width=20.32, desc="Espressif ESP32-S3-DevKitC-1 on two 1x22 female headers (pads 1-22 = its J1, 23-44 = its J3)"))
 register("debugboard:PCM1808", box_symbol(
     "PCM1808", "U",
     [(4, "VDD"), (6, "SCKI"), (8, "BCK"), (7, "LRCK"), (9, "DOUT"), (10, "MD0"), (11, "MD1"), (12, "FMT"), (5, "DGND")],
@@ -107,7 +112,7 @@ def sheet_amp():
     s = Sheet("Amp connector and patch panel", "amp_patch.kicad_sch",
               "1. Amp connector J1, patch panel J3, test headers J4/J5")
     j1 = s.P("debugboard:J1_Amp_2x16", "J", "2x16 2.0 mm box header", FP_J1, 50.8, 106.68, ref="J1",
-             mpn="2.0 mm 2x16 shrouded (keyed) IDC box header, vertical THT", role="J1",
+             lcsc="C53058878", mpn="kinghelm KH-2.0DC3-2X16P-H5.7: 2.0 mm 2x16 keyed IDC box header, THT, hand-soldered", role="J1",
              ref_at=(43.18, 63.5), val_at=(43.18, 149.86))
     for p in range(1, 33):
         kind, short, desc = D.J1[p]
@@ -135,7 +140,7 @@ def sheet_amp():
     # patch panel
     XP, YP = 248.92, 106.68
     jp = s.P("Connector_Generic:Conn_02x18_Odd_Even", "J", "Patch panel", HDR("2x18"), XP, YP, ref="J3",
-             mpn="2.54 mm 2x18 pin header + 18 jumper shunts", role="PATCH",
+             mpn="2.54 mm 2x18 pin header + 18 jumper shunts, hand-soldered", role="PATCH",
              ref_at=(XP - 3.81, YP - 24.13), val_at=(XP - 3.81, YP + 26.67))
     for k, (n, func) in enumerate(D.PATCH, start=1):
         s.stub(jp, 2 * k - 1, f"J1_{n}")
@@ -150,14 +155,14 @@ def sheet_amp():
 
     # test row: every J1 signal line again, for a meter or scope probe
     jt = s.P("Connector_Generic:Conn_01x20", "J", "Test row", HDR("1x20"), 337.82, 106.68, ref="J4",
-             mpn="2.54 mm 1x20 pin header", role="TAPROW", ref_at=(334.01, 80.01), val_at=(334.01, 135.89))
+             lcsc="C50981", mpn="2.54 mm 1x20 pin header, hand-soldered", role="TAPROW", ref_at=(334.01, 80.01), val_at=(334.01, 135.89))
     for k, (n, _) in enumerate(D.PATCH, start=1):
         s.stub(jt, k, f"J1_{n}")
     s.stub(jt, 19, "GND", side="left")
     s.stub(jt, 20, "GND", side="left")
 
     js = s.P("Connector_Generic:Conn_01x06", "J", "Spare drivers", HDR("1x06"), 337.82, 162.56, ref="J5",
-             mpn="2.54 mm 1x06 pin header", role="SPAREHDR", ref_at=(334.01, 153.67), val_at=(334.01, 175.26))
+             lcsc="C37208", mpn="2.54 mm 1x06 pin header, hand-soldered", role="SPAREHDR", ref_at=(334.01, 153.67), val_at=(334.01, 175.26))
     for i, f in enumerate(D.SPARE_DRIVERS, start=1):
         s.stub(js, i, f)
     s.stub(js, 5, "GND", side="left")
@@ -166,7 +171,7 @@ def sheet_amp():
 
     # ground link and amp-rail test pads
     jp2 = s.P("Jumper:Jumper_2_Bridged", "JP", "GND link (fit jumper)", HDR("1x02"), 63.5, 177.8, ref="JP2",
-              mpn="2.54 mm 1x02 pin header + jumper shunt", role="JP2", ref_at=(58.42, 172.72), val_at=(55.88, 182.88))
+              mpn="2.54 mm 1x02 pin header + jumper shunt, hand-soldered", role="JP2", ref_at=(58.42, 172.72), val_at=(55.88, 182.88))
     s.stub(jp2, 1, "AMP_AGND")
     s.stub(jp2, 2, "GND")
     s.text((25.4, 190.5),
@@ -218,14 +223,14 @@ def sheet_power():
     a = s.N((30.48, Y))
     s.L(a, "+5V_AMP", 180)
     n0 = s.N((35.56, Y), j=True)
-    jp1 = s.P("Jumper:Jumper_3_Open", "JP", "5V source: AMP | USB", HDR("1x03"), 55.88, Y, ref="JP1",
-              mpn="2.54 mm 1x03 pin header + jumper shunt", role="JP1", ref_at=(53.34, 43.18), val_at=(43.18, 40.64))
+    jp1 = s.P("Jumper:Jumper_3_Open", "JP", "5V source: AMP | ESP USB", HDR("1x03"), 55.88, Y, ref="JP1",
+              lcsc="C49257", mpn="2.54 mm 1x03 pin header + jumper shunt, hand-soldered", role="JP1", ref_at=(53.34, 43.18), val_at=(43.18, 40.64))
     s.W(a, n0, (jp1, 1))
     s.power((35.56, Y), "PWR_FLAG", "up")
     ra, la = led_chain(s, n0, 35.56, Y, "2.2k", "yg")
     vb = s.N((68.58, Y))
     s.W((jp1, 3), vb)
-    s.L(vb, "VBUS", 0)
+    s.L(vb, "ESP_5V", 0)
     YF = 63.5
     cx, cy = jp1.pin(2)
     f1 = s.P("Device:Polyfuse", "F", "PTC 1.1A hold", "Fuse:Fuse_1206_3216Metric", cx + 10.16, YF, r=90, lcsc="C20801",
@@ -249,12 +254,11 @@ def sheet_power():
     p5 = s.N((x + 30.48, YF))
     s.W(c3, p5)
     s.PW(p5, "+5V")
-    s.text((25.4, 25.4), "5V: source jumper JP1 (amp or USB), then a fuse", 2.0, True)
+    s.text((25.4, 25.4), "5V: source jumper JP1 (amp or the DevKit's USB), then a fuse", 2.0, True)
     s.text((25.4, 100.33),
            f"{jp1.ref} picks where the board's 5V comes from. Jumper on AMP + centre = the amp's 5V (J1-7); on centre + USB =\n"
-           f"the USB-C port. Use one jumper only. The two sources are never joined, so USB can't back-feed the amp's 5V\n"
-           f"rail and the amp can't push current into the computer, and the 5V parts get a full 5 V (no diode drop).\n"
-           f"USB data (flashing, serial log) works with either source. With the jumper off, a multimeter on mA between\n"
+           f"the DevKit's 5V pin, i.e. a USB cable in either of the DevKit's ports. Use one jumper only. The two sources\n"
+           f"are never joined, so USB can't back-feed the amp's 5V rail. With the jumper off, a multimeter on mA between\n"
            f"the centre pin and AMP measures what the board draws from the amp.\n"
            f"{f1.ref}: a fault on this board can't take down the amp's 5V rail (or the computer's USB port).\n"
            f"{la.ref}: the amp's 5V is present on J1-7 (whatever {jp1.ref} says). {l5.ref}: the board's 5V is up.", 1.524)
@@ -292,11 +296,27 @@ def sheet_power():
     p3 = s.N((Q3.xy[0] + 10.16, vout[1]))
     s.W(Q3, p3)
     s.PW(p3, "+3V3")
-    s.text((25.4, 127.0), "3.3 V regulator", 2.0, True)
+    s.text((25.4, 127.0), "3.3 V regulator, and 5V for the DevKit", 2.0, True)
     s.text((25.4, 182.88),
-           f"{u2.ref} AP2112K-3.3: 600 mA LDO, 0.25 V dropout. Feeds the ESP32 module (Wi-Fi peaks ~350 mA), both\n"
-           f"audio chips' digital sides, the expander, the mic and the indicator LEDs. No switching regulator on\n"
-           f"this board, so nothing switches near the audio. {l3.ref} lights when 3.3 V is up.", 1.524)
+           f"{u2.ref} AP2112K-3.3: 600 mA LDO, 0.25 V dropout. Feeds this board's 3.3V parts: both audio chips' digital\n"
+           f"sides, the expander, the mic, the input clamps and the indicator LEDs (well under 100 mA). The DevKit runs\n"
+           f"on its own 3.3V regulator, so a fried DevKit can't pull this rail down (and the other way round).\n"
+           f"No switching regulator on this board, so nothing switches near the audio. {l3.ref} lights when 3.3 V is up.", 1.524)
+    # the DevKit's 5V pin, fed through a Schottky so neither its USB nor the amp can back-feed the other
+    YD = 223.52
+    a5 = s.N((60.96, YD))
+    s.PW(a5, "+5V", "left")
+    dsk = s.P("Device:D_Schottky", "D", "B5819W", "Diode_SMD:D_SOD-123", 76.2, YD, r=180, lcsc="C8598",
+              role="D_ESP5V", ref_at=(76.2, YD - 3.81), val_at=(76.2, YD + 3.81))
+    s.W(a5, (dsk, 2))
+    k5 = s.N((91.44, YD))
+    s.W((dsk, 1), k5)
+    s.L(k5, "ESP_5V", 0)
+    s.text((25.4, 208.28), "The DevKit's 5V", 2.0, True)
+    s.text((25.4, 236.22),
+           f"{dsk.ref} feeds the DevKit's 5V pin from +5V when {jp1.ref} is on AMP. With a USB cable in the DevKit as well,\n"
+           f"its own diodes stop the board's 5V reaching the computer and {dsk.ref} stops USB reaching the amp. With {jp1.ref}\n"
+           f"on USB the board runs from the DevKit's USB 5V and {dsk.ref} sits shorted out by the jumper.", 1.524)
 
     # test points: positive rails pointing up, ground pointing down
     s.text((215.9, 25.4), "Test points", 2.0, True)
@@ -312,37 +332,48 @@ def sheet_power():
     return s
 
 
-# ------------------------------------------------------------------ sheet 3: ESP32 module, USB, buttons, expansion
+# ------------------------------------------------------------------ sheet 3: ESP32 DevKit (plug-in), expansion
 def sheet_mcu():
-    s = Sheet("ESP32-S3 module, USB and expansion", "mcu.kicad_sch",
-              "3. ESP32-S3 module, USB-C, BOOT/RESET, expansion")
-    UX, UY = 152.4, 127.0
-    u1 = s.P("RF_Module:ESP32-S3-WROOM-1", "U", "ESP32-S3-WROOM-1U-N8R8", "RF_Module:ESP32-S3-WROOM-1U", UX, UY,
-             ref="U1", lcsc="C2980300", role="ESP32", ref_at=(UX - 10.16, UY - 33.02), val_at=(UX - 10.16, UY + 33.02))
-    special = {"EN": "ESP_EN", "TXD0": "UART_TX", "RXD0": "UART_RX"}
-    for num, p in sorted(u1.pins.items(), key=lambda t: int(t[0])):
-        if p["hidden"]:
-            continue
-        nm = p["name"]
-        if nm == "GND":
-            s.PW((u1, num), "GND")
-        elif nm == "3V3":
-            s.PW((u1, num), "+3V3")
-        elif nm in special:
-            s.stub(u1, num, special[nm])
-        else:
-            g = int(nm[2:])
+    s = Sheet("ESP32-S3 DevKit (plug-in) and expansion", "mcu.kicad_sch",
+              "3. ESP32-S3 DevKit (plug-in), expansion")
+    UX, UY = 152.4, 116.84
+    u1 = s.P("debugboard:ESP32-S3-DevKitC-1", "U", "ESP32-S3-DevKitC-1 (plug-in)", FP_DEVKIT, UX, UY, ref="U1",
+             role="ESP32", mpn="Espressif ESP32-S3-DevKitC-1-N8R8 (or -1U-N8R8) on 2x 1x22 2.54 mm female headers",
+             ref_at=(UX - 10.16, UY - 31.75), val_at=(UX - 10.16, UY + 31.75))
+    for num in range(1, 45):
+        nm = D.DEVKIT[num]
+        right = num > 22
+        if nm.startswith("GPIO"):
+            g = int(nm[4:])
             if g in D.NC_GPIO:
-                s.NCP(u1, num, D.NC_GPIO[g])
+                s.NCP(u1, num, D.NC_GPIO[g] if right else None)
             else:
-                s.stub(u1, num, D.GPIO[g])
-    for i, (val, x) in enumerate((("10uF", 175.26), ("100nF", 185.42))):
-        c = C(s, val, x, 76.2)
-        s.PW((c, 1), "+3V3")
-        s.PW((c, 2), "GND")
-    s.text((172.72, 63.5), "At U1's 3V3 pin", 1.27)
+                s.stub(u1, num, D.GPIO[g], L=7.62)
+        else:
+            net = D.DEVKIT_POWER[nm]
+            if net is None:
+                s.NCP(u1, num, {"3V3": None, "TX": "its USB-UART", "RX": "its USB-UART"}[nm] if right else None)
+            elif net == "GND":
+                s.PW((u1, num), "GND", "left" if not right else "right")
+            else:
+                s.stub(u1, num, net, L=7.62)
+    s.text((101.6, 25.4), "U1: the ESP32 is a plug-in Espressif ESP32-S3-DevKitC-1", 2.0, True)
+    s.text((101.6, 33.02),
+           "Two 1x22 female headers, 22.86 mm (0.9 in) apart, take an ESP32-S3-DevKitC-1 v1.1: N8R8 (PCB antenna) or\n"
+           "-1U-N8R8 (u.FL socket). If it gets fried, unplug it and plug in another. It brings its own USB ports (native\n"
+           "USB on GPIO19/20, USB-UART on TX/RX), BOOT and RESET buttons, 3.3V regulator and RGB LED (GPIO38), so\n"
+           "none of that is on this board. 8 MB octal PSRAM (squeezelite-esp32, ESPHome / Music Assistant) uses\n"
+           "GPIO35-37. Don't use an 'R8V' board: its GPIO47/48 run at 1.8V. Plug it in with its USB ports at the end\n"
+           "marked USB on the silkscreen: turned round, it would put 5V on a GPIO and short its own 3.3V.", 1.524)
+    s.text((101.6, 200.66),
+           "Its 3V3 pins stay open: the board's own +3V3 (sheet 2) powers everything else, so either side can fail\n"
+           "without taking the other down. Its 5V pin (ESP_5V) is fed from +5V through a Schottky, or powers the\n"
+           "board when JP1 is on USB (sheet 2). GPIO46 (DAC_XSMT) is a boot strap that must be low for download\n"
+           "mode; its 100k pull-down on sheet 4 holds it low. IN8 sits on GPIO3, a strap that only matters if its\n"
+           "JTAG eFuse is burned. An older v1.0 DevKit has its RGB LED on GPIO48 (EXP_INT here): it still works,\n"
+           "the LED may flicker.", 1.524)
 
-    # 33R series resistors on the fast outputs (place them at U1 on the board)
+    # 33R series resistors on the fast outputs (place them at the DevKit's pins on the board)
     s.text((25.4, 154.94), "33R series resistors at U1 (source termination)", 1.524, True)
     for i, (a, b) in enumerate(D.SERIES.items()):
         y = 165.1 + i * 7.62
@@ -350,82 +381,32 @@ def sheet_mcu():
         s.stub(r, 1, a, L=5.08)
         s.stub(r, 2, b, L=5.08)
 
-    # RESET: EN with 10k pull-up and 1uF (Espressif reference RC), button to GND
-    X = 45.72
-    en = s.N((X, 76.2), j=True)
-    lab = s.N((X + 10.16, 76.2))
-    r = R(s, "10k", X, 66.04)
-    s.PW((r, 1), "+3V3")
-    s.W((r, 2), en, lab)
-    s.L(lab, "ESP_EN", 0)
-    c = C(s, "1uF", X, 86.36)
-    s.W(en, (c, 1))
-    s.PW((c, 2), "GND")
-    sw = s.P("Switch:SW_Push", "SW", "RESET", FP_SW, X - 12.7, 76.2, lcsc="C318884", role="SW_RESET",
-             ref_at=(X - 15.24, 71.12), val_at=(X - 15.24, 80.01))
-    s.W((sw, 2), en)
-    s.PW((sw, 1), "GND", "left")
-    # BOOT: IO0 with 10k pull-up, button to GND
-    Yb = 116.84
-    bn = s.N((X, Yb), j=True)
-    lab = s.N((X + 10.16, Yb))
-    r = R(s, "10k", X, Yb - 10.16)
-    s.PW((r, 1), "+3V3")
-    s.W((r, 2), bn, lab)
-    s.L(lab, "ESP_BOOT", 0)
-    sw = s.P("Switch:SW_Push", "SW", "BOOT", FP_SW, X - 12.7, Yb, lcsc="C318884", role="SW_BOOT",
-             ref_at=(X - 15.24, Yb - 5.08), val_at=(X - 15.24, Yb + 3.81))
-    s.W((sw, 2), bn)
-    s.PW((sw, 1), "GND", "left")
-    s.text((25.4, 129.54), "To load firmware by hand: hold BOOT, tap RESET, release BOOT.\n"
-                           "Normally not needed: the native USB port resets the chip itself.", 1.27)
-
-    # USB-C
-    XU = 254.0
-    j = s.P("Connector:USB_C_Receptacle_USB2.0_16P", "J", "USB-C", FP_USB, XU, 101.6, lcsc="C165948", role="USB",
-            ref_at=(XU - 7.62, 73.66), val_at=(XU - 7.62, 129.54))
-    s.PW((j, "A1"), "GND")
-    s.PW((j, "S1"), "GND")
-    s.NCP(j, "A8")
-    s.NCP(j, "B8")
-    for pin, dx in (("A5", 12.7), ("B5", 20.32)):
-        x, y = j.pin(pin)
-        xx = x + dx
-        rr = R(s, "5.1k", xx, y + 12.7)
-        s.W((j, pin), (xx, y), (rr, 1))
-        s.PW((rr, 2), "GND")
-    dna, dnb, dpa, dpb = j.pin("A7"), j.pin("B7"), j.pin("A6"), j.pin("B6")
-    xj, xk = dpa[0] + 5.08, dpa[0] + 7.62
-    njn = s.N((xj, dnb[1]), j=True)
-    s.W((j, "A7"), (xj, dna[1]), njn)
-    s.W((j, "B7"), njn)
-    njp = s.N((xk, dpb[1]), j=True)
-    s.W((j, "A6"), (xk, dpa[1]), njp)
-    s.W((j, "B6"), njp)
-    u6 = s.P("Power_Protection:USBLC6-2SC6", "U", "USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6", 309.88, 101.6,
-             lcsc="C7519", role="USB_ESD", ref_at=(312.42, 91.44), val_at=(312.42, 111.76))
-    s.W(njn, (xj, 116.84), (297.18, 116.84), (297.18, u6.pin(1)[1]), (u6, 1))
-    s.W(njp, (xk, 119.38), (299.72, 119.38), (299.72, u6.pin(3)[1]), (u6, 3))
-    s.stub(u6, 6, "USB_DN", L=7.62)
-    s.stub(u6, 4, "USB_DP", L=7.62)
-    s.PW((u6, 2), "GND")
-    vb = j.pin("A4")
-    V = s.N((289.56, vb[1]), j=True)
-    s.W((j, "A4"), V)
-    V2 = s.N((289.56, 76.2), j=True)
-    s.W(V, V2)
-    s.W(V2, (309.88, 76.2), (u6, 5))
-    V3 = s.N((289.56, 66.04))
-    s.W(V2, V3)
-    s.L(V3, "VBUS", 90)
-    s.text((238.76, 139.7),
-           f"USB-C goes straight to the S3's native USB (GPIO19/20): flashing and serial console, no USB-UART\n"
-           f"chip. 5.1k on CC1/CC2 asks the host for 5V. {u6.ref} clamps ESD on D+/D-. VBUS powers the board only\n"
-           f"when JP1 (sheet 2) is set to USB, so it never meets the amp's 5V rail.", 1.524)
-
-    # firmware status LED on the one spare GPIO
-    led_chain(s, None, 101.6, 205.74, "1k", "yg", net="GPIO48")
-    s.text((93.98, 236.22), "Status LED (GPIO48)", 1.27)
+    # expander reset follows the DevKit's EN: 100k + 100 nF filter, 1M down (no DevKit = expander in reset)
+    X, Y = 38.1, 88.9
+    a = s.N((X - 10.16, Y))
+    s.L(a, "ESP_EN", 180)
+    r = R(s, "100k", X, Y, h=True)
+    s.W(a, (r, 1))
+    n = s.N((X + 10.16, Y), j=True)
+    s.W((r, 2), n)
+    n2 = s.N((X + 20.32, Y), j=True)
+    s.W(n, n2)
+    e = s.N((X + 30.48, Y))
+    s.W(n2, e)
+    s.L(e, "EXP_RST_N", 0)
+    rd = R(s, "1M", n.xy[0], Y + 10.16, lcsc="C22935")
+    s.W(n, (rd, 1))
+    s.PW((rd, 2), "GND")
+    cr = C(s, "100nF", n2.xy[0], Y + 10.16)
+    s.W(n2, (cr, 1))
+    s.PW((cr, 2), "GND")
+    s.text((25.4, 66.04), "Expander reset follows the DevKit's RESET", 1.524, True)
+    s.text((25.4, 111.76),
+           f"Pressing RESET on the DevKit (or the auto-reset before\n"
+           f"flashing) also resets the expander, so every driver lets go.\n"
+           f"{rd.ref} holds the expander in reset when no DevKit is plugged in.\n"
+           f"{r.ref} keeps the DevKit's EN high (it can still boot) when\n"
+           f"this board is unpowered; {cr.ref} filters glitches.", 1.27)
 
     # logic-analyser header, not fitted: solder a 1x8 header to watch I2S / I2C
     jl = s.P("Connector_Generic:Conn_01x08", "J", "Logic (not fitted)", HDR("1x08"), 342.9, 200.66, dnp=True,
@@ -435,22 +416,15 @@ def sheet_mcu():
     s.text((322.58, 177.8), "Logic-analyser pins (header not fitted)", 1.524, True)
 
     # expansion header
-    je = s.P("Connector_Generic:Conn_02x06_Odd_Even", "J", "Expansion", HDR("2x06"), 132.08, 215.9,
-             mpn="2.54 mm 2x06 pin header", role="EXPANSION", ref_at=(128.27, 203.2), val_at=(128.27, 228.6))
+    je = s.P("Connector_Generic:Conn_02x04_Odd_Even", "J", "Expansion", HDR("2x04"), 265.43, 215.9,
+             mpn="2.54 mm 2x04 pin header, hand-soldered", role="EXPANSION", ref_at=(261.62, 205.74), val_at=(261.62, 226.06))
     for pin, net in D.EXPANSION.items():
         side = None
         if net in ("GND", "+3V3", "+5V"):
             side = "left" if pin % 2 else "right"
         s.stub(je, pin, net, side=side)
-    s.text((165.1, 205.74),
-           "Expansion header: I2C (4.7k pull-ups on sheet 5), UART0 (ROM boot log),\n"
-           "GPIO48 (the one spare GPIO), expander pins P1_6/P1_7, 3.3V, 5V, GND.", 1.524)
-    s.text((101.6, 170.18),
-           "U1: ESP32-S3-WROOM-1U-N8R8: 8 MB flash, 8 MB octal PSRAM (needed by squeezelite-esp32\n"
-           "and the ESPHome / Music Assistant builds). Octal PSRAM uses GPIO35-37, so they stay open.\n"
-           "-1U = u.FL antenna socket: plug in a 2.4 GHz antenna on a pigtail (also lets us try antenna\n"
-           "spots for the final board). GPIO46 (DAC_XSMT) is a boot strap that must be low for download\n"
-           "mode; its 100k pull-down on sheet 4 holds it low.", 1.524)
+    s.text((236.22, 236.22),
+           "Expansion header: I2C (4.7k pull-ups on sheet 5), expander pins P1_6/P1_7, 3.3V, 5V, GND.", 1.524)
     return s
 
 
@@ -664,6 +638,7 @@ def sheet_audio():
         s.W(nC, (rh, 1))
         nM = s.N((x0 + 76.2, y))
         s.W((rh, 2), nM)
+        s.L(nM, f"SENSE_{ch}_AC", 90)    # named: the board gives these nets 0.5 mm clearance
         ch_ = C(s, "100nF/100V", x0 + 83.82, y, h=True, role=f"C_SENSE_IN_{ch}")
         s.W(nM, (ch_, 1))
         e = s.N((x0 + 93.98, y))
@@ -671,7 +646,7 @@ def sheet_audio():
         s.L(e, lab_in, 0)
         clamp.append((rh, rl, cf, dc, cc, ch_, ru))
     jt = s.P("Connector:Screw_Terminal_01x02", "J", "SENSE (L+, R+)", FP_TERM, 368.3, 205.74, ref=None,
-             mpn="2-pin 5.08 mm screw terminal", role="SENSE", ref_at=(365.76, 199.39), val_at=(365.76, 212.09))
+             lcsc="C8465", mpn="2-pin 5.08 mm screw terminal, hand-soldered", role="SENSE", ref_at=(365.76, 199.39), val_at=(365.76, 212.09))
     s.stub(jt, 1, "SENSE_L_IN", L=7.62)
     s.stub(jt, 2, "SENSE_R_IN", L=7.62)
     rh, rl, cf, dc, cc, ch_, ru = clamp[0]
@@ -693,7 +668,7 @@ def sheet_audio():
 
     # mic header (I2S1)
     jm = s.P("Connector_Generic:Conn_01x06", "J", "I2S mic (INMP441 module)", HDR("1x06"), 93.98, 198.12,
-             mpn="2.54 mm 1x06 pin header", role="MIC", ref_at=(90.17, 187.96), val_at=(90.17, 210.82))
+             lcsc="C37208", mpn="2.54 mm 1x06 pin header, hand-soldered", role="MIC", ref_at=(90.17, 187.96), val_at=(90.17, 210.82))
     for pin, net in D.MIC.items():
         side = "left" if net in ("GND", "+3V3") else None
         s.stub(jm, pin, net, side=side)
@@ -719,7 +694,7 @@ def sheet_drivers():
     ue = s.P("Interface_Expansion:PCAL6416APW", "U", "TCA6416APWR", "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm", EX, EY,
              lcsc="C130203", role="EXPANDER", mpn="TI TCA6416APWR (NXP PCAL6416APW fits the same pads)",
              ref_at=(EX + 5.08, EY - 30.48), val_at=(EX + 5.08, EY + 30.48))
-    for pin, net in (("22", "I2C_SCL"), ("23", "I2C_SDA"), ("1", "EXP_INT"), ("3", "ESP_EN")):
+    for pin, net in (("22", "I2C_SCL"), ("23", "I2C_SDA"), ("1", "EXP_INT"), ("3", "EXP_RST_N")):
         s.stub(ue, pin, net, L=7.62)
     s.stub(ue, "21", "GND", L=7.62, side="left")
     pin_by_name = {p["name"]: num for num, p in ue.pins.items()}
@@ -887,8 +862,8 @@ def sheet_inputs():
     s.text((25.4, 248.92),
            f"Each channel: {rs.ref}-style 20k limits current into the clamp ({dc.ref}) to < 0.2 mA, so 5V lines\n"
            f"(J1-1/2 have 13.8k pull-ups to 5V) are safe. Firmware switches the ESP32's own pull-up/pull-down\n"
-           f"(~45k) and reads the ADC: weak vs strong levels, as on the rig. IN1-IN10 use ADC1 (GPIO1-10); ADC2\n"
-           f"stops working while Wi-Fi is on. IN11/IN12 go to expander inputs (digital only).\n"
+           f"(~45k) and reads the ADC: weak vs strong levels, as on the rig. IN1-IN10 use ADC1 (GPIO1-10, in the\n"
+           f"order that routes cleanly to the DevKit's pins); ADC2 stops while Wi-Fi is on. IN11/IN12: expander inputs.\n"
            f"10k pull-up pads on every channel (DNP, except IN8 for the thermistor). 1nF at every ADC pin (fitted):\n"
            f"it keeps Wi-Fi RF picked up by the ribbon out of the clamp diodes and the ADC. IN11/IN12: 100k pull-downs,\n"
            f"because the TCA6416A has no internal pulls (a pulled jumper would leave the input floating).", 1.27)
@@ -900,7 +875,7 @@ def sheet_inputs():
         net = D.PANEL[p]
         s.stub(j2, p, net, side="right" if net == "GND" else None)
     ja = s.P("Connector_Generic:Conn_01x10", "J", "Front panel (2.54 mm)", HDR("1x10"), 299.72, 76.2,
-             mpn="2.54 mm 1x10 pin header", role="J2ALT", ref_at=(295.91, 60.96), val_at=(295.91, 93.98))
+             lcsc="C57369", mpn="2.54 mm 1x10 pin header, hand-soldered", role="J2ALT", ref_at=(295.91, 60.96), val_at=(295.91, 93.98))
     for p in range(1, 11):
         net = D.PANEL[p]
         s.stub(ja, p, net, side="left" if net == "GND" else None)
@@ -942,9 +917,9 @@ def main(out):
          "software. Keeps the unit's amplifier, power supply and front panel. Not affiliated with Sonos, Inc.", 1.8, False),
         ("Sits outside the case on standoffs, joined to the middle board by a 32-way 2.0 mm ribbon. Every amp\n"
          "signal line goes through a jumper patch panel, so pins can be re-mapped with a jumper lead.", 1.8, False),
-        ("Parts: ESP32-S3-WROOM-1U-N8R8, PCM5102A DAC, PCM1808 speaker-sense ADC, TCA6416A I/O expander,\n"
-         "74AHCT244 5V buffer, 4x 2N7002, 2x AP2112K-3.3 LDO, USB-C. 5V comes from the amp or USB (jumper JP1).\n"
-         "Every SMD part carries an LCSC number for JLCPCB assembly.", 1.8, False),
+        ("Parts: a plug-in ESP32-S3-DevKitC-1 (swap it if it gets fried), PCM5102A DAC, PCM1808 speaker-sense ADC,\n"
+         "TCA6416A I/O expander, 74AHCT244 5V buffer, 4x 2N7002, 2x AP2112K-3.3 LDO. 5V comes from the amp or the\n"
+         "DevKit's USB (jumper JP1). Every SMD part carries an LCSC number for JLCPCB assembly.", 1.8, False),
         ("Nets that cross sheets use global labels. J1 pin numbers follow docs/pin-map.md.", 1.8, False),
     ])
     root = open(os.path.join(out, "debugboard.kicad_sch")).read().split('(uuid "', 1)[1].split('"', 1)[0]
@@ -954,6 +929,9 @@ def main(out):
            "sheets": [[root, ""]]}
     open(os.path.join(out, "debugboard.kicad_pro"), "w").write(json.dumps(pro, indent=2) + "\n")
     write_library(os.path.join(out, "debugboard.kicad_sym"))
+    open(os.path.join(out, "fp-lib-table"), "w").write(
+        '(fp_lib_table\n  (lib (name "debugboard")(type "KiCad")(uri "${KIPRJMOD}/debugboard.pretty")'
+        '(options "")(descr "Debug board footprints"))\n)\n')
     open(os.path.join(out, "sym-lib-table"), "w").write(
         '(sym_lib_table\n  (lib (name "debugboard")(type "KiCad")(uri "${KIPRJMOD}/debugboard.kicad_sym")'
         '(options "")(descr "Debug board parts"))\n)\n')

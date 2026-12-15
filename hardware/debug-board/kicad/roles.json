@@ -4,6 +4,7 @@
  "C_SENSE_IN_L": "C27",
  "C_SENSE_IN_R": "C30",
  "DAC": "U5",
+ "D_ESP5V": "D6",
  "ESP32": "U1",
  "EXPANDER": "U7",
  "EXPANSION": "J7",
@@ -36,9 +37,5 @@
  "R_XSMT": "R16",
  "SENSE": "J8",
  "SPAREHDR": "J5",
- "SW_BOOT": "SW2",
- "SW_RESET": "SW1",
- "TAPROW": "J4",
- "USB": "J6",
- "USB_ESD": "U4"
+ "TAPROW": "J4"
 }
