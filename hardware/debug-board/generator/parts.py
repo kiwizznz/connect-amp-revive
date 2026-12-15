@@ -49,15 +49,15 @@ PARTS = {
     "C57369": ("BOOMELE", "2.54-1*10P", "2.54 mm 1x10 pin header, vertical, THT"),
     "C37208": ("BOOMELE", "2.54-1x6P", "2.54 mm 1x6 pin header, vertical, THT"),
     "C49257": ("BOOMELE", "2.54-1*3P", "2.54 mm 1x3 pin header, vertical, THT"),
+    "C53055672": ("LXWCONN", "254PZ-1x2P-V", "2.54 mm 1x2 pin header, vertical, THT"),
+    "C168945": ("Ckmtw (Shenzhen Cankemeng)", "B-2100S36P-B110", "2.54 mm 2x18 pin header, vertical, THT"),
+    "C124386": ("Ckmtw (Shenzhen Cankemeng)", "B-2100S08P-B110", "2.54 mm 2x4 pin header, vertical, THT"),
     "C8465": ("KANGNEX", "WJ500V-5.08-2P", "2-pin 5.08 mm screw terminal, THT"),
     "C41376161": ("Hong Cheng", "HC-PM254-8.5H-1x22PZ", "2.54 mm 1x22 female socket header, 8.5 mm, THT"),
 }
 
 # parts with no single LCSC number in the schematic: generic description per footprint
 GENERIC = {
-    "PinHeader_2x18_P2.54mm_Vertical": "2.54 mm 2x18 pin header, vertical, THT (or cut from a 2x20)",
-    "PinHeader_2x04_P2.54mm_Vertical": "2.54 mm 2x4 pin header, vertical, THT",
-    "PinHeader_1x02_P2.54mm_Vertical": "2.54 mm 1x2 pin header, vertical, THT",
     "PinHeader_1x08_P2.54mm_Vertical": "2.54 mm 1x8 pin header, vertical, THT",
 }
 

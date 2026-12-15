@@ -68,7 +68,7 @@ def main(src, out):
             notes = DEVKIT_NOTE
         table.append({"Qty": per_board(refs) if fitted else 0, "Value": value, "Designators": " ".join(refs),
                       "Footprint": fp, "Type": kind(fp), "Manufacturer": mk, "MPN": mpn,
-                      "LCSC": lcsc or "any (hand-soldered)", "Description": desc, "Notes": notes,
+                      "LCSC": lcsc or "any", "Description": desc, "Notes": notes,
                       "Fitted": "yes" if fitted else "no (DNP pad)"})
     with open(out, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(table[0]))
@@ -78,11 +78,12 @@ def main(src, out):
     print(f"wrote {out}: {len(table)} lines, {fitted} fitted parts")
 
 
-def assembly_rows(src, hand):
-    """Rows for an assembler's BOM, PCBWay's template columns. Through-hole parts are listed (Type THT)
-    with a note: quote them both ways, or leave them for hand soldering (refs in `hand`). DNP pads are
-    left out, so every designator here has a line in the centroid file (an assembler rejects or warns
-    about BOM parts with no position); the full BOM still lists them."""
+def assembly_rows(src):
+    """Rows for an assembler's BOM, PCBWay's template columns. Every fitted part is assembled,
+    through-hole connectors included (Type THT, with a note). U1 is listed as its two sockets U1A
+    (DevKit pads 1-22) and U1B (pads 23-44), as in the centroid file. DNP pads are left out, so every
+    designator here has a line in the centroid file (an assembler rejects or warns about BOM parts
+    with no position); the full BOM still lists them."""
     rows = []
     item = 0
     for value, fp, lcsc, notes, fitted, refs in groups(src):
@@ -91,10 +92,11 @@ def assembly_rows(src, hand):
         if not fitted:
             continue
         if refs == ["U1"]:
-            note = ("Two 1x22 female headers, 22.86 mm apart, for a plug-in ESP32-S3-DevKitC-1 "
-                    "(not supplied). Through-hole: fit, or leave for hand soldering")
-        elif t == "THT" or set(refs) & hand:
-            note = "Through-hole: fit, or leave for hand soldering"
+            refs = ["U1A", "U1B"]
+            note = ("Two 1x22 female headers (U1A, U1B), 22.86 mm apart, for a plug-in ESP32-S3-DevKitC-1 "
+                    "(not supplied). Through-hole: please fit and solder")
+        elif t == "THT":
+            note = "Through-hole: please fit and solder"
         else:
             note = ""
         item += 1

@@ -6041,7 +6041,7 @@
         hide))
     (property
       "MPN"
-      "kinghelm KH-2.0DC3-2X16P-H5.7: 2.0 mm 2x16 keyed IDC box header, THT, hand-soldered"
+      "kinghelm KH-2.0DC3-2X16P-H5.7: 2.0 mm 2x16 keyed IDC box header, THT"
       (at 50.8 106.68 0)
       (effects
         (font
@@ -6194,8 +6194,17 @@
         (justify left)
         hide))
     (property
+      "LCSC"
+      "C168945"
+      (at 248.92 106.68 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)
+        hide))
+    (property
       "MPN"
-      "2.54 mm 2x18 pin header + 18 jumper shunts, hand-soldered"
+      "2.54 mm 2x18 pin header, THT (18 jumper shunts bought separately)"
       (at 248.92 106.68 0)
       (effects
         (font
@@ -6370,7 +6379,7 @@
         hide))
     (property
       "MPN"
-      "2.54 mm 1x20 pin header, hand-soldered"
+      "2.54 mm 1x20 pin header, THT"
       (at 337.82 106.68 0)
       (effects
         (font
@@ -6497,7 +6506,7 @@
         hide))
     (property
       "MPN"
-      "2.54 mm 1x06 pin header, hand-soldered"
+      "2.54 mm 1x06 pin header, THT"
       (at 337.82 162.56 0)
       (effects
         (font
@@ -6572,8 +6581,17 @@
         (justify left)
         hide))
     (property
+      "LCSC"
+      "C53055672"
+      (at 63.5 177.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)
+        hide))
+    (property
       "MPN"
-      "2.54 mm 1x02 pin header + jumper shunt, hand-soldered"
+      "2.54 mm 1x02 pin header, THT (jumper shunt bought separately)"
       (at 63.5 177.8 0)
       (effects
         (font

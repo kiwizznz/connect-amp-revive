@@ -73,17 +73,17 @@ D27,BAT54S,SOT-23,107.900,-112.700,270.0,Top,SMD
 D28,BAT54S,SOT-23,182.900,-112.700,270.0,Top,SMD
 F1,PTC 1.1A hold,Fuse_1206_3216Metric,119.250,-82.500,270.0,Top,SMD
 FB1,600R@100MHz,L_0603_1608Metric,119.250,-97.100,270.0,Top,SMD
-J1,2x16 2.0 mm box header,BoxHeader_2x16_P2.00mm_Vertical,135.000,-146.000,90.0,Top,THT
+J1,2x16 2.0 mm box header,BoxHeader_2x16_P2.00mm_Vertical,150.000,-145.000,90.0,Top,THT
 J2,PicoBlade 10-pin,Molex_PicoBlade_53261-1071_1x10-1MP_P1.25mm_Horizontal,196.400,-71.500,90.0,Top,SMD
-J3,Patch panel,PinHeader_2x18_P2.54mm_Vertical,128.400,-131.000,90.0,Top,THT
-J4,Test row,PinHeader_1x20_P2.54mm_Vertical,128.400,-137.000,90.0,Top,THT
-J5,Spare drivers,PinHeader_1x06_P2.54mm_Vertical,177.000,-143.500,90.0,Top,THT
-J7,Expansion,PinHeader_2x04_P2.54mm_Vertical,184.000,-130.000,90.0,Top,THT
-J8,"SENSE (L+, R+)","TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",105.600,-98.000,270.0,Top,THT
-J9,I2S mic (INMP441 module),PinHeader_1x06_P2.54mm_Vertical,102.600,-80.400,0.0,Top,THT
-J10,Front panel (2.54 mm),PinHeader_1x10_P2.54mm_Vertical,190.000,-59.500,0.0,Top,THT
-JP1,5V source: AMP | ESP USB,PinHeader_1x03_P2.54mm_Vertical,111.000,-81.600,90.0,Top,THT
-JP2,GND link (fit jumper),PinHeader_1x02_P2.54mm_Vertical,123.000,-145.500,90.0,Top,THT
+J3,Patch panel,PinHeader_2x18_P2.54mm_Vertical,149.990,-129.730,90.0,Top,THT
+J4,Test row,PinHeader_1x20_P2.54mm_Vertical,152.530,-137.000,90.0,Top,THT
+J5,Spare drivers,PinHeader_1x06_P2.54mm_Vertical,183.350,-143.500,90.0,Top,THT
+J7,Expansion,PinHeader_2x04_P2.54mm_Vertical,187.810,-128.730,90.0,Top,THT
+J8,"SENSE (L+, R+)","TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",105.600,-100.540,270.0,Top,THT
+J9,I2S mic (INMP441 module),PinHeader_1x06_P2.54mm_Vertical,102.600,-86.750,0.0,Top,THT
+J10,Front panel (2.54 mm),PinHeader_1x10_P2.54mm_Vertical,190.000,-70.930,0.0,Top,THT
+JP1,5V source: AMP | ESP USB,PinHeader_1x03_P2.54mm_Vertical,113.540,-81.600,90.0,Top,THT
+JP2,GND link (fit jumper),PinHeader_1x02_P2.54mm_Vertical,124.270,-145.500,90.0,Top,THT
 Q1,2N7002,SOT-23,156.250,-92.500,0.0,Top,SMD
 Q2,2N7002,SOT-23,161.250,-91.000,0.0,Top,SMD
 Q3,2N7002,SOT-23,165.500,-92.500,0.0,Top,SMD
@@ -174,7 +174,8 @@ R103,10k,R_0603_1608Metric,178.000,-80.750,0.0,Top,SMD
 R104,1k,R_0603_1608Metric,183.000,-75.000,180.0,Top,SMD
 R105,10k,R_0603_1608Metric,180.500,-80.250,90.0,Top,SMD
 R106,1k,R_0603_1608Metric,180.500,-73.250,90.0,Top,SMD
-U1,ESP32-S3-DevKitC-1 (plug-in),ESP32-S3-DevKitC-1_Socket,109.000,-76.860,0.0,Top,THT
+U1A,1x22 female header (DevKit socket),PinSocket_1x22_P2.54mm_Vertical,135.670,-76.860,0.0,Top,THT
+U1B,1x22 female header (DevKit socket),PinSocket_1x22_P2.54mm_Vertical,135.670,-54.000,0.0,Top,THT
 U3,AP2112K-3.3,SOT-23-5,127.750,-69.750,0.0,Top,SMD
 U5,PCM5102APWR,TSSOP-20_4.4x6.5mm_P0.65mm,154.500,-66.600,270.0,Top,SMD
 U6,PCM1808PWR,TSSOP-14_4.4x5mm_P0.65mm,124.750,-100.000,0.0,Top,SMD

@@ -3447,7 +3447,7 @@
    "dnp": false,
    "fields": {
     "LCSC": "C53058878",
-    "MPN": "kinghelm KH-2.0DC3-2X16P-H5.7: 2.0 mm 2x16 keyed IDC box header, THT, hand-soldered"
+    "MPN": "kinghelm KH-2.0DC3-2X16P-H5.7: 2.0 mm 2x16 keyed IDC box header, THT"
    },
    "in_bom": true,
    "fp": "debugboard:BoxHeader_2x16_P2.00mm_Vertical"
@@ -3457,7 +3457,8 @@
    "value": "Patch panel",
    "dnp": false,
    "fields": {
-    "MPN": "2.54 mm 2x18 pin header + 18 jumper shunts, hand-soldered"
+    "LCSC": "C168945",
+    "MPN": "2.54 mm 2x18 pin header, THT (18 jumper shunts bought separately)"
    },
    "in_bom": true,
    "fp": "Connector_PinHeader_2.54mm:PinHeader_2x18_P2.54mm_Vertical"
@@ -3468,7 +3469,7 @@
    "dnp": false,
    "fields": {
     "LCSC": "C50981",
-    "MPN": "2.54 mm 1x20 pin header, hand-soldered"
+    "MPN": "2.54 mm 1x20 pin header, THT"
    },
    "in_bom": true,
    "fp": "Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical"
@@ -3479,7 +3480,7 @@
    "dnp": false,
    "fields": {
     "LCSC": "C37208",
-    "MPN": "2.54 mm 1x06 pin header, hand-soldered"
+    "MPN": "2.54 mm 1x06 pin header, THT"
    },
    "in_bom": true,
    "fp": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
@@ -3489,7 +3490,8 @@
    "value": "GND link (fit jumper)",
    "dnp": false,
    "fields": {
-    "MPN": "2.54 mm 1x02 pin header + jumper shunt, hand-soldered"
+    "LCSC": "C53055672",
+    "MPN": "2.54 mm 1x02 pin header, THT (jumper shunt bought separately)"
    },
    "in_bom": true,
    "fp": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
@@ -3580,7 +3582,7 @@
    "dnp": false,
    "fields": {
     "LCSC": "C49257",
-    "MPN": "2.54 mm 1x03 pin header + jumper shunt, hand-soldered"
+    "MPN": "2.54 mm 1x03 pin header, THT (jumper shunt bought separately)"
    },
    "in_bom": true,
    "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
@@ -3883,7 +3885,8 @@
    "value": "Expansion",
    "dnp": false,
    "fields": {
-    "MPN": "2.54 mm 2x04 pin header, hand-soldered"
+    "LCSC": "C124386",
+    "MPN": "2.54 mm 2x04 pin header, THT"
    },
    "in_bom": true,
    "fp": "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical"
@@ -4314,7 +4317,7 @@
    "dnp": false,
    "fields": {
     "LCSC": "C8465",
-    "MPN": "2-pin 5.08 mm screw terminal, hand-soldered"
+    "MPN": "2-pin 5.08 mm screw terminal, THT"
    },
    "in_bom": true,
    "fp": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
@@ -4325,7 +4328,7 @@
    "dnp": false,
    "fields": {
     "LCSC": "C37208",
-    "MPN": "2.54 mm 1x06 pin header, hand-soldered"
+    "MPN": "2.54 mm 1x06 pin header, THT"
    },
    "in_bom": true,
    "fp": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
@@ -5486,7 +5489,7 @@
    "dnp": false,
    "fields": {
     "LCSC": "C57369",
-    "MPN": "2.54 mm 1x10 pin header, hand-soldered"
+    "MPN": "2.54 mm 1x10 pin header, THT"
    },
    "in_bom": true,
    "fp": "Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical"

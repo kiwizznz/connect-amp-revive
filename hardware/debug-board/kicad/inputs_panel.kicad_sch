@@ -9853,7 +9853,7 @@
         hide))
     (property
       "MPN"
-      "2.54 mm 1x10 pin header, hand-soldered"
+      "2.54 mm 1x10 pin header, THT"
       (at 299.72 76.2 0)
       (effects
         (font

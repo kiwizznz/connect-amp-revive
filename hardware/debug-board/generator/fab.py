@@ -2,15 +2,17 @@
 
     python3 fab.py ../kicad/debugboard.kicad_pcb /tmp/debugboard.net ../fab
 
-JLCPCB: -jlc-bom.csv and -jlc-cpl.csv hold the SMD parts only (Economic PCBA, top side). The
-through-hole connectors in HAND are left out and soldered by hand (U1 is the plug-in DevKit: only
-its two 1x22 female headers are soldered); their suggested parts are in the full BOM
-(../debugboard-revB-bom.csv). JLC rotations carry JLC's usual corrections; check them in JLC's
+JLCPCB: -jlc-bom.csv and -jlc-cpl.csv hold every fitted part (Economic PCBA, top side), the
+through-hole connectors included, so nothing is left to solder by hand. U1 (the plug-in DevKit) is
+listed as its two 1x22 female headers, U1A (DevKit pads 1-22) and U1B (pads 23-44). SMD rotations
+carry JLC's usual corrections. Through-hole parts sit at the centre of their pads (KiCad's origin
+is pin 1) and turn like JLC's library parts: a header row runs to the right from pin 1 at 0 deg, so
+the angle is the direction from pin 1 along its row. Check J1's notch and J8's wire entry in JLC's
 placement preview before paying.
 
 Any other assembler (PCBWay etc.): the same gerber zip, -assembly-bom.csv/.xlsx (PCBWay's template
-columns, maker part numbers, every fitted part including the through-hole ones) and -centroid.csv
-(the same parts, KiCad's own rotations, same origin as the gerbers).
+columns, maker part numbers, every fitted part) and -centroid.csv (the same parts, KiCad's own
+rotations, same origin as the gerbers; through-hole parts at the centre of their pads).
 
 The two sets don't mix: JLC's BOM goes with JLC's CPL, the assembly BOM with the centroid. DNP pads
 are in neither (they stay empty on purpose; the full BOM lists them). Each pair is checked below to
@@ -18,6 +20,7 @@ hold exactly the same designators.
 """
 import collections
 import csv
+import math
 import os
 import shutil
 import sys
@@ -30,7 +33,6 @@ import bom as BOM
 src, netf, out = sys.argv[1:4]
 out = os.path.abspath(out)      # KiCad resolves a relative plot directory against the board's folder
 os.makedirs(out, exist_ok=True)
-HAND = {"U1", "J1", "J3", "J4", "J5", "J7", "J8", "J9", "J10", "J11", "JP1", "JP2"}
 NAME = "debugboard-revB"
 
 LCSC = {}
@@ -79,24 +81,65 @@ def natural(ref):
     return head, int(ref[len(head):] or 0)
 
 
-for m in sorted(b.GetFootprints(), key=lambda m: natural(m.GetReference())):
-    ref = m.GetReference()
-    if m.GetAttributes() & (pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_BOARD_ONLY) or ref in HAND:
-        continue
-    if ref.startswith(("TP", "H")):
-        continue
-    fp = m.GetFPID().GetLibItemName().wx_str()
-    code = LCSC.get(ref, "")
-    e = bom.setdefault(code or (m.GetValue(), fp), [m.GetValue(), fp, code, []])
+def parts():
+    """(designator, value, footprint, LCSC, footprint object, pad numbers) for every fitted part.
+    The DevKit socket U1 is two physical parts: U1A = pads 1-22, U1B = pads 23-44."""
+    for m in sorted(b.GetFootprints(), key=lambda m: natural(m.GetReference())):
+        ref = m.GetReference()
+        if m.GetAttributes() & (pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_BOARD_ONLY) or ref.startswith(("TP", "H")):
+            continue
+        fp = m.GetFPID().GetLibItemName().wx_str()
+        if ref == "U1":
+            for half, nums in (("A", range(1, 23)), ("B", range(23, 45))):
+                yield (ref + half, "1x22 female header (DevKit socket)", "PinSocket_1x22_P2.54mm_Vertical",
+                       BOM.DEVKIT_SOCKET, m, [str(n) for n in nums])
+        else:
+            yield ref, m.GetValue(), fp, LCSC.get(ref, ""), m, None
+
+
+def tht(m):
+    return bool(m.GetAttributes() & pcbnew.FP_THROUGH_HOLE)
+
+
+def centre(m, nums):
+    """Footprint origin for SMD parts (KiCad puts it at the part's centre); for through-hole parts
+    the centre of the pads (KiCad's origin is pin 1, the assembler's is the middle of the part)."""
+    if not tht(m):
+        p = m.GetPosition()
+        return p.x / 1e6, p.y / 1e6
+    ps = [p.GetPosition() for p in m.Pads() if nums is None or p.GetNumber() in nums]
+    xs, ys = [p.x for p in ps], [p.y for p in ps]
+    return (min(xs) + max(xs)) / 2e6, (min(ys) + max(ys)) / 2e6
+
+
+def row_angle(m, nums):
+    """JLC rotation of a through-hole connector: JLC's header, socket and terminal parts lie with
+    their row running to the right from pin 1 at 0 deg, so the angle (counter-clockwise, y up) is the
+    direction from pin 1 to the next pin in the same row (pin 3 on a 2-row odd/even header)."""
+    pads = {p.GetNumber(): p.GetPosition() for p in m.Pads()}
+    nums = nums or sorted((n for n in pads if n.isdigit()), key=int)
+    first = nums[0]
+    # two rows (odd/even numbering) when some pad is off pin 1's line in both x and y
+    rows2 = any(abs(pads[n].x - pads[first].x) > 1000 and abs(pads[n].y - pads[first].y) > 1000 for n in nums)
+    a, c = pads[first], pads[str(int(first) + (2 if rows2 else 1))]
+    return math.degrees(math.atan2(-(c.y - a.y), c.x - a.x)) % 360
+
+
+for ref, val, fp, code, m, nums in parts():
+    e = bom.setdefault(code or (val, fp), [val, fp, code, []])
     e[3].append(ref)
-    if m.GetValue() not in e[0].split(" / "):
-        e[0] += " / " + m.GetValue()
-    p = m.GetPosition()
-    fix = ROT_FIX.get(fp)
-    if fix is None:
-        fix = next((v for k, v in ROT_PREFIX if fp.startswith(k)), 0)
-    rows.append([ref, m.GetValue(), fp, "%.3fmm" % (p.x / 1e6), "%.3fmm" % (-p.y / 1e6),
-                 "Top" if m.GetLayer() == pcbnew.F_Cu else "Bottom", "%.1f" % ((m.GetOrientationDegrees() + fix) % 360)])
+    if val not in e[0].split(" / "):
+        e[0] += " / " + val
+    x, y = centre(m, nums)
+    if tht(m):
+        rot = row_angle(m, nums)
+    else:
+        fix = ROT_FIX.get(fp)
+        if fix is None:
+            fix = next((v for k, v in ROT_PREFIX if fp.startswith(k)), 0)
+        rot = (m.GetOrientationDegrees() + fix) % 360
+    rows.append([ref, val, fp, "%.3fmm" % x, "%.3fmm" % -y,
+                 "Top" if m.GetLayer() == pcbnew.F_Cu else "Bottom", "%.1f" % (round(rot, 1) % 360)])
 with open(os.path.join(out, f"{NAME}-jlc-bom.csv"), "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #"])
@@ -108,7 +151,7 @@ with open(os.path.join(out, f"{NAME}-jlc-cpl.csv"), "w", newline="") as f:
     w.writerows(rows)
 # assembler-neutral BOM (PCBWay's template columns) and centroid (every part, KiCad rotations)
 intent = os.path.join(os.path.dirname(os.path.abspath(src)), "intent.json")
-arows = BOM.assembly_rows(intent, HAND)
+arows = BOM.assembly_rows(intent)
 with open(os.path.join(out, f"{NAME}-assembly-bom.csv"), "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(arows[0]))
     w.writeheader()
@@ -136,14 +179,10 @@ try:
 except ImportError:
     print("openpyxl missing: no .xlsx BOM")
 cent = []
-for m in sorted(b.GetFootprints(), key=lambda m: natural(m.GetReference())):
-    ref = m.GetReference()
-    if m.GetAttributes() & (pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_BOARD_ONLY) or ref.startswith(("TP", "H")):
-        continue
-    p = m.GetPosition()
-    cent.append([ref, m.GetValue(), m.GetFPID().GetLibItemName().wx_str(), "%.3f" % (p.x / 1e6), "%.3f" % (-p.y / 1e6),
-                 "%.1f" % (m.GetOrientationDegrees() % 360), "Top" if m.GetLayer() == pcbnew.F_Cu else "Bottom",
-                 "THT" if m.GetAttributes() & pcbnew.FP_THROUGH_HOLE else "SMD"])
+for ref, val, fp, code, m, nums in parts():
+    x, y = centre(m, nums)
+    cent.append([ref, val, fp, "%.3f" % x, "%.3f" % -y, "%.1f" % (m.GetOrientationDegrees() % 360),
+                 "Top" if m.GetLayer() == pcbnew.F_Cu else "Bottom", "THT" if tht(m) else "SMD"])
 with open(os.path.join(out, f"{NAME}-centroid.csv"), "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["Designator", "Value", "Package", "Mid X (mm)", "Mid Y (mm)", "Rotation", "Layer", "Type"])
@@ -167,6 +206,7 @@ rep = os.path.join(os.path.dirname(os.path.abspath(src)), "drc-report.txt")
 if os.path.exists(rep):
     shutil.copy(rep, os.path.join(out, f"{NAME}-drc-report.txt"))
 missing = [v[3] for v in bom.values() if not v[2]]
-joints = sum(1 for m in b.GetFootprints() if m.GetReference() in {r[0] for r in rows} for _ in m.Pads())
-print(f"BOM lines {len(bom)}, placed parts {len(rows)}, pads {joints}, missing LCSC: {missing}")
+smd = sum(len(m.Pads()) for _, _, _, _, m, _ in parts() if not tht(m))
+thj = sum(len(nums) if nums else len(m.Pads()) for _, _, _, _, m, nums in parts() if tht(m))
+print(f"BOM lines {len(bom)}, placed parts {len(rows)}, SMD pads {smd}, through-hole joints {thj}, missing LCSC: {missing}")
 assert not missing, "every assembled part needs an LCSC number"

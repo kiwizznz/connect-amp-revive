@@ -15,7 +15,7 @@ The first board to plug into the amp. Its job is to finish mapping the 32-pin he
 |---|---|
 | [`debugboard-revB-block-diagram.png`](debugboard-revB-block-diagram.png) ([SVG](debugboard-revB-block-diagram.svg)) | **Start here** |
 | [`debugboard-revB-schematic.pdf`](debugboard-revB-schematic.pdf) | The KiCad schematic: a cover page and 6 sheets, each with notes |
-| [`debugboard-revB-bom.csv`](debugboard-revB-bom.csv) | Full parts list with maker part numbers, including the hand-soldered connectors and DNP pads |
+| [`debugboard-revB-bom.csv`](debugboard-revB-bom.csv) | Full parts list with maker part numbers, including the through-hole connectors and DNP pads |
 | [`debugboard-revB-top.png`](debugboard-revB-top.png), [`debugboard-revB-bottom.png`](debugboard-revB-bottom.png) | Renders of the routed board |
 | [`fab/`](fab/) | **Order files:** gerbers + drill (zip), JLCPCB BOM and CPL, an assembler-neutral BOM (CSV and Excel) and centroid for PCBWay or anyone else, DRC report |
 | [`kicad/`](kicad/) | KiCad 7 project: schematic and routed board. Open `kicad/debugboard.kicad_pro` |
@@ -125,30 +125,32 @@ The outside review didn't happen, so each question was worked through against th
 
 Two ways to get it made. Both use the same gerber zip, `fab/debugboard-revB-gerbers.zip` (RS-274X + Excellon drill).
 
-**JLCPCB, Economic PCBA, top side:** upload the gerber zip, then `debugboard-revB-jlc-bom.csv` and `debugboard-revB-jlc-cpl.csv`. JLC places every SMD part. The through-hole parts are left for hand soldering (169 joints, about an hour), which saves about $45 on 5 boards. JLC can solder them too: add them in the order's part list. Check the part rotations in JLC's placement preview before paying.
+**JLCPCB, Economic PCBA, top side:** upload the gerber zip, then `debugboard-revB-jlc-bom.csv` and `debugboard-revB-jlc-cpl.csv`. JLC fits every part, the through-hole sockets, headers and the screw terminal included (169 joints a board), so nothing needs soldering. U1 is listed as U1A and U1B, the DevKit's two 1x22 sockets. Through-hole parts are placed at the centre of their pads. In JLC's placement preview, check that J1's notch is on the side of the notch printed on the board (the bottom edge) and that J8's wire openings face the left board edge; turn them there if not. Ticking "Confirm Parts Placement" has a JLC engineer check them as well.
 
-**PCBWay or any other assembler:** upload the gerber zip, `debugboard-revB-assembly-bom.xlsx` (or the `.csv`) and `debugboard-revB-centroid.csv`. The BOM uses PCBWay's template columns and gives every part's maker and maker part number (the LCSC number is in the last column). Through-hole parts are marked THT, so the quote can include them or leave them for hand soldering. The centroid lists the same parts with KiCad's own rotations, in the gerbers' coordinates. The DNP pads (optional 10k pull-ups, the DAC's -6 dB shunts, the logic header J11) stay empty on purpose and are in neither file; the full BOM lists them.
+**PCBWay or any other assembler:** upload the gerber zip, `debugboard-revB-assembly-bom.xlsx` (or the `.csv`) and `debugboard-revB-centroid.csv`. The BOM uses PCBWay's template columns and gives every part's maker and maker part number (the LCSC number is in the last column). Through-hole parts are marked THT, with a note asking for them to be fitted. The centroid lists the same parts with KiCad's own rotations, in the gerbers' coordinates; through-hole parts sit at the centre of their pads, and U1 is its two sockets U1A and U1B. The DNP pads (optional 10k pull-ups, the DAC's -6 dB shunts, the logic header J11) stay empty on purpose and are in neither file; the full BOM lists them.
 
 **Don't mix the two sets.** JLC's BOM goes with JLC's CPL, the assembly BOM with the centroid. The PCBWay BOM uploaded to JLCPCB, for example, makes JLC report parts "missing from the CPL file".
 
-**Hand-soldered parts** (one set per board):
+**Through-hole parts** (fitted by the assembler, one set per board; all in stock at LCSC on 15 Dec 2026):
 
-| Ref | Part | Suggested LCSC |
+| Ref | Part | LCSC |
 |---|---|---|
-| U1 | 2x 2.54 mm 1x22 female socket header, 8.5 mm (the DevKit's sockets) | C41376161 (Hong Cheng HC-PM254-8.5H-1x22PZ) |
-| J1 | 2.0 mm 2x16 shrouded IDC box header, vertical (a plain 2.0 mm 2x16 pin header also fits) | C53058878 (kinghelm KH-2.0DC3-2X16P-H5.7) |
-| J3 | 2.54 mm 2x18 pin header + 18 jumper shunts | any |
+| U1A, U1B | 2.54 mm 1x22 female socket header, 8.5 mm (the DevKit's sockets) | C41376161 (Hong Cheng HC-PM254-8.5H-1x22PZ) |
+| J1 | 2.0 mm 2x16 shrouded IDC box header, vertical | C53058878 (kinghelm KH-2.0DC3-2X16P-H5.7; only 10 left, so if it runs out a plain 2.0 mm 2x16 pin header fits the same holes) |
+| J3 | 2.54 mm 2x18 pin header | C168945 (Ckmtw B-2100S36P-B110) |
 | J4 | 2.54 mm 1x20 pin header | C50981 |
 | J5, J9 | 2.54 mm 1x6 pin header | C37208 |
-| J7 | 2.54 mm 2x4 pin header | any |
+| J7 | 2.54 mm 2x4 pin header | C124386 (Ckmtw B-2100S08P-B110) |
 | J8 | 5.08 mm 2-pin screw terminal | C8465 |
 | J10 | 2.54 mm 1x10 pin header | C57369 |
-| JP1 | 2.54 mm 1x3 pin header + shunt | C49257 |
-| JP2 | 2.54 mm 1x2 pin header + shunt | any |
+| JP1 | 2.54 mm 1x3 pin header | C49257 |
+| JP2 | 2.54 mm 1x2 pin header | C53055672 (LXWCONN 254PZ-1x2P-V) |
+
+The 20 jumper shunts (18 on J3, one each on JP1 and JP2) just push on, so they are bought separately.
 
 **Also needed:** the DevKit, an Espressif ESP32-S3-DevKitC-1-N16R8 (or N8R8; not a "V" version), about US$15-20 from Espressif's distributors, two if you want a spare; a 2.0 mm 32-way IDC ribbon, socket to socket, pin 1 to pin 1 (for example Samtec TCSD-16-D, or two 2.0 mm 2x16 IDC sockets crimped onto 1.0 mm grey ribbon); an INMP441 microphone module; 4 M3 standoffs; about 20 jumper shunts. A 2.4 GHz antenna with a u.FL lead only for a -1U DevKit.
 
-**Cost estimate** for 5 boards with the SMD parts assembled at JLCPCB (USD, prices from 14-15 Dec 2026):
+**Cost estimate** for 5 boards fully assembled at JLCPCB, through-hole connectors included (USD, prices from 14-15 Dec 2026):
 
 | Item | 5 boards |
 |---|---|
@@ -157,13 +159,15 @@ Two ways to get it made. Both use the same gerber zip, `fab/debugboard-revB-gerb
 | Loading fee for the 9 "extended" parts (~$3 each) | ~$27 |
 | Solder joints (446 SMD pads a board at $0.0016) | ~$4 |
 | Parts, about $5.50 a board (DAC ~$1.60, expander ~$1.40, ADC ~$0.35, the rest ~$2) | ~$28 |
+| Through-hole soldering (169 joints a board at about $0.016, plus a ~$3.60 fee per order; no loading fee for through-hole parts) | ~$18 |
+| Through-hole parts, about $0.80 a board (sockets, box header, headers, terminal) | ~$4 |
 | Shipping to Australia (cheapest courier) | ~$20 |
-| GST (10%) | ~$9 |
-| **Total** | **~$100, about $20 a board** |
+| GST (10%) | ~$11 |
+| **Total** | **~$125, about $25 a board** |
 
-- Assembling only 2 of the 5 boards (the rest bare): about $80.
-- JLC soldering the through-hole parts too: about $45 more.
-- Not included: the DevKits (about $15-20 each), and the headers, shunts, ribbon and mic (about $25-35 together).
+- Assembling only 2 of the 5 boards (the rest bare): about $92.
+- Leaving the through-hole parts off saves about $25, but then they have to be soldered by hand.
+- Not included: the DevKits (about $15-20 each), and the shunts, ribbon and mic (about $20-30 together).
 - PCBWay quotes assembly by hand after the files are uploaded. It advertises prototype assembly from $29 (labour, up to 20 boards), with the parts, the PCB and shipping on top, so expect a total in the same range as JLC or somewhat higher.
 
 ## Bring-up plan (after the board is built)

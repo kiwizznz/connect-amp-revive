@@ -4826,8 +4826,17 @@
         (justify left)
         hide))
     (property
+      "LCSC"
+      "C124386"
+      (at 265.43 215.9 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)
+        hide))
+    (property
       "MPN"
-      "2.54 mm 2x04 pin header, hand-soldered"
+      "2.54 mm 2x04 pin header, THT"
       (at 265.43 215.9 0)
       (effects
         (font

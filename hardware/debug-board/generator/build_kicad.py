@@ -112,7 +112,7 @@ def sheet_amp():
     s = Sheet("Amp connector and patch panel", "amp_patch.kicad_sch",
               "1. Amp connector J1, patch panel J3, test headers J4/J5")
     j1 = s.P("debugboard:J1_Amp_2x16", "J", "2x16 2.0 mm box header", FP_J1, 50.8, 106.68, ref="J1",
-             lcsc="C53058878", mpn="kinghelm KH-2.0DC3-2X16P-H5.7: 2.0 mm 2x16 keyed IDC box header, THT, hand-soldered", role="J1",
+             lcsc="C53058878", mpn="kinghelm KH-2.0DC3-2X16P-H5.7: 2.0 mm 2x16 keyed IDC box header, THT", role="J1",
              ref_at=(43.18, 63.5), val_at=(43.18, 149.86))
     for p in range(1, 33):
         kind, short, desc = D.J1[p]
@@ -140,7 +140,7 @@ def sheet_amp():
     # patch panel
     XP, YP = 248.92, 106.68
     jp = s.P("Connector_Generic:Conn_02x18_Odd_Even", "J", "Patch panel", HDR("2x18"), XP, YP, ref="J3",
-             mpn="2.54 mm 2x18 pin header + 18 jumper shunts, hand-soldered", role="PATCH",
+             lcsc="C168945", mpn="2.54 mm 2x18 pin header, THT (18 jumper shunts bought separately)", role="PATCH",
              ref_at=(XP - 3.81, YP - 24.13), val_at=(XP - 3.81, YP + 26.67))
     for k, (n, func) in enumerate(D.PATCH, start=1):
         s.stub(jp, 2 * k - 1, f"J1_{n}")
@@ -155,14 +155,14 @@ def sheet_amp():
 
     # test row: every J1 signal line again, for a meter or scope probe
     jt = s.P("Connector_Generic:Conn_01x20", "J", "Test row", HDR("1x20"), 337.82, 106.68, ref="J4",
-             lcsc="C50981", mpn="2.54 mm 1x20 pin header, hand-soldered", role="TAPROW", ref_at=(334.01, 80.01), val_at=(334.01, 135.89))
+             lcsc="C50981", mpn="2.54 mm 1x20 pin header, THT", role="TAPROW", ref_at=(334.01, 80.01), val_at=(334.01, 135.89))
     for k, (n, _) in enumerate(D.PATCH, start=1):
         s.stub(jt, k, f"J1_{n}")
     s.stub(jt, 19, "GND", side="left")
     s.stub(jt, 20, "GND", side="left")
 
     js = s.P("Connector_Generic:Conn_01x06", "J", "Spare drivers", HDR("1x06"), 337.82, 162.56, ref="J5",
-             lcsc="C37208", mpn="2.54 mm 1x06 pin header, hand-soldered", role="SPAREHDR", ref_at=(334.01, 153.67), val_at=(334.01, 175.26))
+             lcsc="C37208", mpn="2.54 mm 1x06 pin header, THT", role="SPAREHDR", ref_at=(334.01, 153.67), val_at=(334.01, 175.26))
     for i, f in enumerate(D.SPARE_DRIVERS, start=1):
         s.stub(js, i, f)
     s.stub(js, 5, "GND", side="left")
@@ -171,7 +171,7 @@ def sheet_amp():
 
     # ground link and amp-rail test pads
     jp2 = s.P("Jumper:Jumper_2_Bridged", "JP", "GND link (fit jumper)", HDR("1x02"), 63.5, 177.8, ref="JP2",
-              mpn="2.54 mm 1x02 pin header + jumper shunt, hand-soldered", role="JP2", ref_at=(58.42, 172.72), val_at=(55.88, 182.88))
+              lcsc="C53055672", mpn="2.54 mm 1x02 pin header, THT (jumper shunt bought separately)", role="JP2", ref_at=(58.42, 172.72), val_at=(55.88, 182.88))
     s.stub(jp2, 1, "AMP_AGND")
     s.stub(jp2, 2, "GND")
     s.text((25.4, 190.5),
@@ -224,7 +224,7 @@ def sheet_power():
     s.L(a, "+5V_AMP", 180)
     n0 = s.N((35.56, Y), j=True)
     jp1 = s.P("Jumper:Jumper_3_Open", "JP", "5V source: AMP | ESP USB", HDR("1x03"), 55.88, Y, ref="JP1",
-              lcsc="C49257", mpn="2.54 mm 1x03 pin header + jumper shunt, hand-soldered", role="JP1", ref_at=(53.34, 43.18), val_at=(43.18, 40.64))
+              lcsc="C49257", mpn="2.54 mm 1x03 pin header, THT (jumper shunt bought separately)", role="JP1", ref_at=(53.34, 43.18), val_at=(43.18, 40.64))
     s.W(a, n0, (jp1, 1))
     s.power((35.56, Y), "PWR_FLAG", "up")
     ra, la = led_chain(s, n0, 35.56, Y, "2.2k", "yg")
@@ -417,7 +417,7 @@ def sheet_mcu():
 
     # expansion header
     je = s.P("Connector_Generic:Conn_02x04_Odd_Even", "J", "Expansion", HDR("2x04"), 265.43, 215.9,
-             mpn="2.54 mm 2x04 pin header, hand-soldered", role="EXPANSION", ref_at=(261.62, 205.74), val_at=(261.62, 226.06))
+             lcsc="C124386", mpn="2.54 mm 2x04 pin header, THT", role="EXPANSION", ref_at=(261.62, 205.74), val_at=(261.62, 226.06))
     for pin, net in D.EXPANSION.items():
         side = None
         if net in ("GND", "+3V3", "+5V"):
@@ -646,7 +646,7 @@ def sheet_audio():
         s.L(e, lab_in, 0)
         clamp.append((rh, rl, cf, dc, cc, ch_, ru))
     jt = s.P("Connector:Screw_Terminal_01x02", "J", "SENSE (L+, R+)", FP_TERM, 368.3, 205.74, ref=None,
-             lcsc="C8465", mpn="2-pin 5.08 mm screw terminal, hand-soldered", role="SENSE", ref_at=(365.76, 199.39), val_at=(365.76, 212.09))
+             lcsc="C8465", mpn="2-pin 5.08 mm screw terminal, THT", role="SENSE", ref_at=(365.76, 199.39), val_at=(365.76, 212.09))
     s.stub(jt, 1, "SENSE_L_IN", L=7.62)
     s.stub(jt, 2, "SENSE_R_IN", L=7.62)
     rh, rl, cf, dc, cc, ch_, ru = clamp[0]
@@ -668,7 +668,7 @@ def sheet_audio():
 
     # mic header (I2S1)
     jm = s.P("Connector_Generic:Conn_01x06", "J", "I2S mic (INMP441 module)", HDR("1x06"), 93.98, 198.12,
-             lcsc="C37208", mpn="2.54 mm 1x06 pin header, hand-soldered", role="MIC", ref_at=(90.17, 187.96), val_at=(90.17, 210.82))
+             lcsc="C37208", mpn="2.54 mm 1x06 pin header, THT", role="MIC", ref_at=(90.17, 187.96), val_at=(90.17, 210.82))
     for pin, net in D.MIC.items():
         side = "left" if net in ("GND", "+3V3") else None
         s.stub(jm, pin, net, side=side)
@@ -875,7 +875,7 @@ def sheet_inputs():
         net = D.PANEL[p]
         s.stub(j2, p, net, side="right" if net == "GND" else None)
     ja = s.P("Connector_Generic:Conn_01x10", "J", "Front panel (2.54 mm)", HDR("1x10"), 299.72, 76.2,
-             lcsc="C57369", mpn="2.54 mm 1x10 pin header, hand-soldered", role="J2ALT", ref_at=(295.91, 60.96), val_at=(295.91, 93.98))
+             lcsc="C57369", mpn="2.54 mm 1x10 pin header, THT", role="J2ALT", ref_at=(295.91, 60.96), val_at=(295.91, 93.98))
     for p in range(1, 11):
         net = D.PANEL[p]
         s.stub(ja, p, net, side="left" if net == "GND" else None)
