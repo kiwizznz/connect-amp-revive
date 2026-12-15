@@ -19,3 +19,7 @@ venv/
 .DS_Store
 Thumbs.db
 firmware/breadboard-probe/build/
+
+# debug board: the routed SES is kept (the board rebuilds from it); the unzipped gerbers are not
+!hardware/debug-board/kicad/debugboard-routed.ses
+hardware/debug-board/fab/gerbers/

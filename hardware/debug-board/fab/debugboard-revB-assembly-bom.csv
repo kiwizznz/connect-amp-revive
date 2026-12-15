@@ -1,0 +1,46 @@
+Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package/Footprint,Type,Your Instructions / Notes,LCSC Part #
+1,"C1,C5",2,Samsung Electro-Mechanics,CL21A226MAQNNNE,Capacitor MLCC 22uF 25V X5R 20% 0805,C_0805_2012Metric,SMD,,C45783
+2,"C2,C6,C9,C10,C11,C21,C23,C24,C31,C32,C33,C34",12,YAGEO,CC0603KRX7R9BB104,Capacitor MLCC 100nF 50V X7R 10% 0603,C_0603_1608Metric,SMD,,C14663
+3,"C3,C4,C12,C20,C22",5,Samsung Electro-Mechanics,CL21A106KAYNNNE,Capacitor MLCC 10uF 25V X5R 10% 0805,C_0805_2012Metric,SMD,,C15850
+4,"C13,C14,C16,C25,C28",5,Samsung Electro-Mechanics,CL10A105KB8NNNC,Capacitor MLCC 1uF 50V X5R 10% 0603,C_0603_1608Metric,SMD,,C15849
+5,"C15,C17",2,Samsung Electro-Mechanics,CL10A225KO8NNNC,Capacitor MLCC 2.2uF 16V X5R 10% 0603,C_0603_1608Metric,SMD,,C23630
+6,"C18,C19",2,FH (Guangdong Fenghua),0603B222K500NT,Capacitor MLCC 2.2nF 50V X7R 10% 0603,C_0603_1608Metric,SMD,,C1604
+7,"C26,C29,C35,C36,C37,C38,C39,C40,C41,C42,C43,C44,C45,C46",14,Samsung Electro-Mechanics,CL10B102KB8NNNC,Capacitor MLCC 1nF 50V X7R 10% 0603,C_0603_1608Metric,SMD,,C1588
+8,"C27,C30",2,Samsung Electro-Mechanics,CL21B104KCFNNNE,100nF/100V: Capacitor MLCC 100nF 100V X7R 10% 0805,C_0805_2012Metric,SMD,,C28233
+9,D1,1,Hubei KENTO Elec,KT-0603W,LED white 0603,LED_0603_1608Metric,SMD,,C2290
+10,"D2,D3,D4,D5,D9,D10,D11,D12,D13,D14,D15,D16",12,Hubei KENTO Elec,KT-0603R,LED red 0603,LED_0603_1608Metric,SMD,,C2286
+11,D6,1,JSCJ,B5819W SL,B5819W: Schottky diode 40V 1A SOD-123,D_SOD-123,SMD,,C8598
+12,"D7,D8,D17,D18,D19,D20,D21,D22,D23,D24,D25,D26,D27,D28",14,R+O,BAT54S,"BAT54S: Dual Schottky diode, series pair, 30V, SOT-23",SOT-23,SMD,,C7420333
+13,F1,1,RUILON,SMD1206P110TF,PTC 1.1A hold: PTC resettable fuse 1.1A hold 6V 1206,Fuse_1206_3216Metric,SMD,,C20801
+14,FB1,1,Sunlord,GZ1608D601TF,600R@100MHz: Ferrite bead 600R at 100MHz 200mA 0603,L_0603_1608Metric,SMD,,C1002
+15,J1,1,YIXINYING,YXY-JN2.0-32PIN-DIP-H5.7,"2x16 2.0 mm box header: 2.0 mm 2x16 shrouded (box) header, vertical, THT",BoxHeader_2x16_P2.00mm_Vertical,THT,Through-hole: please fit and solder,C56524906
+16,J2,1,Molex,53261-1071,"PicoBlade 10-pin: PicoBlade 1.25 mm 10-pin header, right angle, SMD",Molex_PicoBlade_53261-1071_1x10-1MP_P1.25mm_Horizontal,SMD,,C564042
+17,J3,1,Ckmtw (Shenzhen Cankemeng),B-2100S36P-B110,"Patch panel: 2.54 mm 2x18 pin header, vertical, THT",PinHeader_2x18_P2.54mm_Vertical,THT,Through-hole: please fit and solder,C168945
+18,J4,1,BOOMELE,2.54-1*20P,"Test row: 2.54 mm 1x20 pin header, vertical, THT",PinHeader_1x20_P2.54mm_Vertical,THT,Through-hole: please fit and solder,C50981
+19,J5,1,BOOMELE,2.54-1x6P,"Spare drivers: 2.54 mm 1x6 pin header, vertical, THT",PinHeader_1x06_P2.54mm_Vertical,THT,Through-hole: please fit and solder,C37208
+20,J7,1,Ckmtw (Shenzhen Cankemeng),B-2100S08P-B110,"Expansion: 2.54 mm 2x4 pin header, vertical, THT",PinHeader_2x04_P2.54mm_Vertical,THT,Through-hole: please fit and solder,C124386
+21,J8,1,KANGNEX,WJ500V-5.08-2P,"SENSE (L+, R+): 2-pin 5.08 mm screw terminal, THT","TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",THT,Through-hole: please fit and solder,C8465
+22,J9,1,BOOMELE,2.54-1x6P,"I2S mic (INMP441 module): 2.54 mm 1x6 pin header, vertical, THT",PinHeader_1x06_P2.54mm_Vertical,THT,Through-hole: please fit and solder,C37208
+23,J10,1,BOOMELE,2.54-1*10P,"Front panel (2.54 mm): 2.54 mm 1x10 pin header, vertical, THT",PinHeader_1x10_P2.54mm_Vertical,THT,Through-hole: please fit and solder,C57369
+24,JP1,1,BOOMELE,2.54-1*3P,"5V source: AMP | ESP USB: 2.54 mm 1x3 pin header, vertical, THT",PinHeader_1x03_P2.54mm_Vertical,THT,Through-hole: please fit and solder,C49257
+25,JP2,1,LXWCONN,254PZ-1x2P-V,"GND link (fit jumper): 2.54 mm 1x2 pin header, vertical, THT",PinHeader_1x02_P2.54mm_Vertical,THT,Through-hole: please fit and solder,C53055672
+26,"Q1,Q2,Q3,Q4",4,JSCJ,2N7002,2N7002: N-channel MOSFET 60V 115mA SOT-23,SOT-23,SMD,,C8545
+27,"R1,R4,R18,R21,R39,R44,R49,R54,R55,R56,R57,R58,R71,R72,R73,R74,R102,R104,R106",19,UNI-ROYAL,0603WAF1001T5E,Resistor 1k 1% 0.1W 0603,R_0603_1608Metric,SMD,,C21190
+28,"R2,R3",2,UNI-ROYAL,0603WAF2201T5E,Resistor 2.2k 1% 0.1W 0603,R_0603_1608Metric,SMD,,C4190
+29,"R5,R6,R7,R8,R9,R10,R23",7,UNI-ROYAL,0603WAF330JT5E,Resistor 33R 1% 0.1W 0603,R_0603_1608Metric,SMD,,C23140
+30,"R11,R16,R30,R36,R41,R46,R51,R63,R64,R65,R66,R67,R68,R69,R70,R97,R100",17,UNI-ROYAL,0603WAF1003T5E,Resistor 100k 1% 0.1W 0603,R_0603_1608Metric,SMD,,C25803
+31,R12,1,UNI-ROYAL,0603WAF1004T5E,Resistor 1M 1% 0.1W 0603,R_0603_1608Metric,SMD,,C22935
+32,"R17,R20,R59,R60,R61,R62",6,UNI-ROYAL,0603WAF4700T5E,Resistor 470R 1% 0.1W 0603,R_0603_1608Metric,SMD,,C23179
+33,"R24,R25,R27,R28",4,UNI-ROYAL,0603WAF1502T5E,Resistor 15k 1% 0.1W 0603,R_0603_1608Metric,SMD,,C22809
+34,"R26,R29",2,UNI-ROYAL,1206W4F1003T5E,Resistor 100k 1% 0.25W 200V 1206,R_1206_3216Metric,SMD,,C17900
+35,"R31,R32",2,UNI-ROYAL,0603WAF4701T5E,Resistor 4.7k 1% 0.1W 0603,R_0603_1608Metric,SMD,,C23162
+36,"R33,R34,R89,R101,R103,R105",6,UNI-ROYAL,0603WAF1002T5E,Resistor 10k 1% 0.1W 0603,R_0603_1608Metric,SMD,,C25804
+37,"R35,R40,R45,R50",4,UNI-ROYAL,0603WAF1000T5E,Resistor 100R 1% 0.1W 0603,R_0603_1608Metric,SMD,,C22775
+38,"R37,R42,R47,R52",4,UNI-ROYAL,0603WAF2200T5E,Resistor 220R 1% 0.1W 0603,R_0603_1608Metric,SMD,,C22962
+39,"R76,R78,R80,R82,R84,R86,R88,R90,R92,R94,R96,R99",12,UNI-ROYAL,0603WAF2002T5E,Resistor 20k 1% 0.1W 0603,R_0603_1608Metric,SMD,,C4184
+40,"U1A,U1B",2,Megastar,ZX-PM2.54-1-22PY,"ESP32-S3-DevKitC-1 (plug-in): 2.54 mm 1x22 female socket header, 8.5 mm, THT",ESP32-S3-DevKitC-1_Socket,THT,"Two 1x22 female headers (U1A, U1B), 22.86 mm apart, for a plug-in ESP32-S3-DevKitC-1 (not supplied). Through-hole: please fit and solder",C7499337
+41,"U3,U9",2,Diodes Incorporated,AP2112K-3.3TRG1,AP2112K-3.3: LDO regulator 3.3V 600mA SOT-23-5,SOT-23-5,SMD,,C51118
+42,U5,1,Texas Instruments,PCM5102APWR,"PCM5102APWR: Stereo audio DAC, I2S, TSSOP-20",TSSOP-20_4.4x6.5mm_P0.65mm,SMD,,C107671
+43,U6,1,Texas Instruments,PCM1808PWR,"PCM1808PWR: Stereo audio ADC 24-bit, I2S, TSSOP-14",TSSOP-14_4.4x5mm_P0.65mm,SMD,,C55513
+44,U7,1,Texas Instruments,TCA6416APWR,"TCA6416APWR: 16-bit I2C I/O expander, TSSOP-24",TSSOP-24_4.4x7.8mm_P0.65mm,SMD,,C130203
+45,U8,1,Texas Instruments,SN74AHCT244PWR,"SN74AHCT244PWR: Octal buffer, 3-state, TTL inputs, TSSOP-20",TSSOP-20_4.4x6.5mm_P0.65mm,SMD,,C484743

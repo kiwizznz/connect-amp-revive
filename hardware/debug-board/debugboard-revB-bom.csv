@@ -1,54 +1,49 @@
-Qty,Value,Designators,Footprint,LCSC,MPN / notes,Fitted
-5,1uF,C1 C9 C15 C24 C26,C_0603_1608Metric,C15849,,yes
-2,22uF,C2 C6,C_0805_2012Metric,C45783,,yes
-12,100nF,C3 C8 C10 C11 C12 C20 C22 C23 C28 C29 C30 C31,C_0603_1608Metric,C14663,,yes
-6,10uF,C4 C5 C7 C13 C19 C21,C_0805_2012Metric,C15850,,yes
-2,2.2uF,C14 C16,C_0603_1608Metric,C23630,,yes
-2,2.2nF,C17 C18,C_0603_1608Metric,C1604,,yes
-2,1nF,C25 C27,C_0603_1608Metric,C1588,,yes
-3,yel-grn,D1 D3 D4,LED_0603_1608Metric,C2289,KENTO KT-0603YG,yes
-1,SMAJ5.0A,D2,D_SMA,C113952,SMAJ5.0A (5 V TVS),yes
-1,SS14,D5,D_SMA,C2480,,yes
-14,BAT54S,D6 D7 D16 D17 D18 D19 D20 D21 D22 D23 D24 D25 D26 D27,SOT-23,C916425,,yes
-8,red,D8 D9 D10 D11 D12 D13 D14 D15,LED_0603_1608Metric,C2286,KENTO KT-0603R,yes
-1,PTC 1.1A hold,F1,Fuse_1206_3216Metric,C20801,,yes
-1,600R@100MHz,FB1,L_0603_1608Metric,C1002,,yes
-1,2x16 2.0 mm box header,J1,PinHeader_2x16_P2.00mm_Vertical,pick at order time,"2.0 mm 2x16 shrouded (keyed) IDC box header, vertical THT",yes
-1,PicoBlade 10-pin,J2,Molex_PicoBlade_53261-1071_1x10-1MP_P1.25mm_Horizontal,C564042,Molex 53261-1071,yes
-1,Patch panel,J3,PinHeader_2x18_P2.54mm_Vertical,pick at order time,2.54 mm 2x18 pin header + 18 jumper shunts,yes
-1,Test row,J4,PinHeader_1x20_P2.54mm_Vertical,pick at order time,2.54 mm 1x20 pin header,yes
-1,Spare drivers,J5,PinHeader_1x06_P2.54mm_Vertical,pick at order time,2.54 mm 1x06 pin header,yes
-1,USB-C,J6,USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,,yes
-1,Expansion,J7,PinHeader_2x06_P2.54mm_Vertical,pick at order time,2.54 mm 2x06 pin header,yes
-1,"SENSE (L+, R+)",J8,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",pick at order time,2-pin 5.08 mm screw terminal,yes
-1,I2S mic (INMP441 module),J9,PinHeader_1x06_P2.54mm_Vertical,pick at order time,2.54 mm 1x06 pin header,yes
-1,Front panel (2.54 mm),J10,PinHeader_1x10_P2.54mm_Vertical,pick at order time,2.54 mm 1x10 pin header,yes
-1,5V feed,JP1,PinHeader_1x02_P2.54mm_Vertical,pick at order time,2.54 mm 1x02 pin header + jumper shunt,yes
-1,GND link (fit jumper),JP2,PinHeader_1x02_P2.54mm_Vertical,pick at order time,2.54 mm 1x02 pin header + jumper shunt,yes
-4,2N7002,Q1 Q2 Q3 Q4,SOT-23,C8545,,yes
-2,2.2k,R1 R2,R_0603_1608Metric,C4190,,yes
-16,1k,R3 R33 R38 R43 R48 R49 R50 R51 R52 R65 R66 R67 R68 R94 R96 R98,R_0603_1608Metric,C21190,,yes
-7,33R,R4 R5 R6 R7 R8 R9 R19,R_0603_1608Metric,C23140,,yes
-8,10k,R10 R11 R27 R28 R83 R93 R95 R97,R_0603_1608Metric,C25804,,yes
-2,5.1k,R12 R13,R_0603_1608Metric,C23186,,yes
-14,100k,R14 R24 R30 R35 R40 R45 R57 R58 R59 R60 R61 R62 R63 R64,R_0603_1608Metric,C25803,,yes
-6,470R,R15 R17 R53 R54 R55 R56,R_0603_1608Metric,C23179,,yes
-2,8.2k,R20 R22,R_0603_1608Metric,C25981,,yes
-2,100k,R21 R23,R_1206_3216Metric,C17900,,yes
-2,4.7k,R25 R26,R_0603_1608Metric,C23162,,yes
-4,100R,R29 R34 R39 R44,R_0603_1608Metric,C22775,,yes
-4,220R,R31 R36 R41 R46,R_0603_1608Metric,C22962,,yes
-12,20k,R70 R72 R74 R76 R78 R80 R82 R84 R86 R88 R90 R92,R_0603_1608Metric,C4184,,yes
-1,RESET,SW1,SW_Push_1P1T_XKB_TS-1187A,C318884,,yes
-1,BOOT,SW2,SW_Push_1P1T_XKB_TS-1187A,C318884,,yes
-1,ESP32-S3-WROOM-1U-N8R8,U1,ESP32-S3-WROOM-1U,C2980300,,yes
-1,LM66100DCKR,U2,SOT-363_SC-70-6,C2869734,,yes
-1,AP2112K-3.3,U3,SOT-23-5,C51118,,yes
-1,USBLC6-2SC6,U4,SOT-23-6,C7519,,yes
-1,PCM5102APWR,U5,TSSOP-20_4.4x6.5mm_P0.65mm,C107671,,yes
-1,PCM1808PWR,U6,TSSOP-14_4.4x5mm_P0.65mm,C55513,,yes
-1,PCAL6416APW,U7,TSSOP-24_4.4x7.8mm_P0.65mm,C2652299,"NXP PCAL6416APW,118 (or TI TCA6416APWR, C130203)",yes
-1,SN74AHCT244PWR,U8,TSSOP-20_4.4x6.5mm_P0.65mm,C484743,,yes
-0,1nF,C32 C33 C34 C35 C36 C37 C38 C39 C40 C41 C42 C43,C_0603_1608Metric,C1588,,no (DNP pad)
-0,470R,R16 R18,R_0603_1608Metric,C23179,,no (DNP pad)
-0,10k,R32 R37 R42 R47 R69 R71 R73 R75 R77 R79 R81 R85 R87 R89 R91,R_0603_1608Metric,C25804,,no (DNP pad)
+Qty,Value,Designators,Footprint,Type,Manufacturer,MPN,LCSC,Description,Notes,Fitted
+2,22uF,C1 C5,C_0805_2012Metric,SMD,Samsung Electro-Mechanics,CL21A226MAQNNNE,C45783,Capacitor MLCC 22uF 25V X5R 20% 0805,,yes
+12,100nF,C2 C6 C9 C10 C11 C21 C23 C24 C31 C32 C33 C34,C_0603_1608Metric,SMD,YAGEO,CC0603KRX7R9BB104,C14663,Capacitor MLCC 100nF 50V X7R 10% 0603,,yes
+5,10uF,C3 C4 C12 C20 C22,C_0805_2012Metric,SMD,Samsung Electro-Mechanics,CL21A106KAYNNNE,C15850,Capacitor MLCC 10uF 25V X5R 10% 0805,,yes
+5,1uF,C13 C14 C16 C25 C28,C_0603_1608Metric,SMD,Samsung Electro-Mechanics,CL10A105KB8NNNC,C15849,Capacitor MLCC 1uF 50V X5R 10% 0603,,yes
+2,2.2uF,C15 C17,C_0603_1608Metric,SMD,Samsung Electro-Mechanics,CL10A225KO8NNNC,C23630,Capacitor MLCC 2.2uF 16V X5R 10% 0603,,yes
+2,2.2nF,C18 C19,C_0603_1608Metric,SMD,FH (Guangdong Fenghua),0603B222K500NT,C1604,Capacitor MLCC 2.2nF 50V X7R 10% 0603,,yes
+14,1nF,C26 C29 C35 C36 C37 C38 C39 C40 C41 C42 C43 C44 C45 C46,C_0603_1608Metric,SMD,Samsung Electro-Mechanics,CL10B102KB8NNNC,C1588,Capacitor MLCC 1nF 50V X7R 10% 0603,,yes
+2,100nF/100V,C27 C30,C_0805_2012Metric,SMD,Samsung Electro-Mechanics,CL21B104KCFNNNE,C28233,Capacitor MLCC 100nF 100V X7R 10% 0805,,yes
+1,white,D1,LED_0603_1608Metric,SMD,Hubei KENTO Elec,KT-0603W,C2290,LED white 0603,KENTO KT-0603W,yes
+12,red,D2 D3 D4 D5 D9 D10 D11 D12 D13 D14 D15 D16,LED_0603_1608Metric,SMD,Hubei KENTO Elec,KT-0603R,C2286,LED red 0603,KENTO KT-0603R,yes
+1,B5819W,D6,D_SOD-123,SMD,JSCJ,B5819W SL,C8598,Schottky diode 40V 1A SOD-123,,yes
+14,BAT54S,D7 D8 D17 D18 D19 D20 D21 D22 D23 D24 D25 D26 D27 D28,SOT-23,SMD,R+O,BAT54S,C7420333,"Dual Schottky diode, series pair, 30V, SOT-23",,yes
+1,PTC 1.1A hold,F1,Fuse_1206_3216Metric,SMD,RUILON,SMD1206P110TF,C20801,PTC resettable fuse 1.1A hold 6V 1206,,yes
+1,600R@100MHz,FB1,L_0603_1608Metric,SMD,Sunlord,GZ1608D601TF,C1002,Ferrite bead 600R at 100MHz 200mA 0603,,yes
+1,2x16 2.0 mm box header,J1,BoxHeader_2x16_P2.00mm_Vertical,THT,YIXINYING,YXY-JN2.0-32PIN-DIP-H5.7,C56524906,"2.0 mm 2x16 shrouded (box) header, vertical, THT","YIXINYING YXY-JN2.0-32PIN-DIP-H5.7: 2.0 mm 2x16 keyed IDC box header, THT",yes
+1,PicoBlade 10-pin,J2,Molex_PicoBlade_53261-1071_1x10-1MP_P1.25mm_Horizontal,SMD,Molex,53261-1071,C564042,"PicoBlade 1.25 mm 10-pin header, right angle, SMD",Molex 53261-1071,yes
+1,Patch panel,J3,PinHeader_2x18_P2.54mm_Vertical,THT,Ckmtw (Shenzhen Cankemeng),B-2100S36P-B110,C168945,"2.54 mm 2x18 pin header, vertical, THT","2.54 mm 2x18 pin header, THT (18 jumper shunts bought separately)",yes
+1,Test row,J4,PinHeader_1x20_P2.54mm_Vertical,THT,BOOMELE,2.54-1*20P,C50981,"2.54 mm 1x20 pin header, vertical, THT","2.54 mm 1x20 pin header, THT",yes
+1,Spare drivers,J5,PinHeader_1x06_P2.54mm_Vertical,THT,BOOMELE,2.54-1x6P,C37208,"2.54 mm 1x6 pin header, vertical, THT","2.54 mm 1x06 pin header, THT",yes
+1,Expansion,J7,PinHeader_2x04_P2.54mm_Vertical,THT,Ckmtw (Shenzhen Cankemeng),B-2100S08P-B110,C124386,"2.54 mm 2x4 pin header, vertical, THT","2.54 mm 2x04 pin header, THT",yes
+1,"SENSE (L+, R+)",J8,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",THT,KANGNEX,WJ500V-5.08-2P,C8465,"2-pin 5.08 mm screw terminal, THT","2-pin 5.08 mm screw terminal, THT",yes
+1,I2S mic (INMP441 module),J9,PinHeader_1x06_P2.54mm_Vertical,THT,BOOMELE,2.54-1x6P,C37208,"2.54 mm 1x6 pin header, vertical, THT","2.54 mm 1x06 pin header, THT",yes
+1,Front panel (2.54 mm),J10,PinHeader_1x10_P2.54mm_Vertical,THT,BOOMELE,2.54-1*10P,C57369,"2.54 mm 1x10 pin header, vertical, THT","2.54 mm 1x10 pin header, THT",yes
+1,5V source: AMP | ESP USB,JP1,PinHeader_1x03_P2.54mm_Vertical,THT,BOOMELE,2.54-1*3P,C49257,"2.54 mm 1x3 pin header, vertical, THT","2.54 mm 1x03 pin header, THT (jumper shunt bought separately)",yes
+1,GND link (fit jumper),JP2,PinHeader_1x02_P2.54mm_Vertical,THT,LXWCONN,254PZ-1x2P-V,C53055672,"2.54 mm 1x2 pin header, vertical, THT","2.54 mm 1x02 pin header, THT (jumper shunt bought separately)",yes
+4,2N7002,Q1 Q2 Q3 Q4,SOT-23,SMD,JSCJ,2N7002,C8545,N-channel MOSFET 60V 115mA SOT-23,,yes
+19,1k,R1 R4 R18 R21 R39 R44 R49 R54 R55 R56 R57 R58 R71 R72 R73 R74 R102 R104 R106,R_0603_1608Metric,SMD,UNI-ROYAL,0603WAF1001T5E,C21190,Resistor 1k 1% 0.1W 0603,,yes
+2,2.2k,R2 R3,R_0603_1608Metric,SMD,UNI-ROYAL,0603WAF2201T5E,C4190,Resistor 2.2k 1% 0.1W 0603,,yes
+7,33R,R5 R6 R7 R8 R9 R10 R23,R_0603_1608Metric,SMD,UNI-ROYAL,0603WAF330JT5E,C23140,Resistor 33R 1% 0.1W 0603,,yes
+17,100k,R11 R16 R30 R36 R41 R46 R51 R63 R64 R65 R66 R67 R68 R69 R70 R97 R100,R_0603_1608Metric,SMD,UNI-ROYAL,0603WAF1003T5E,C25803,Resistor 100k 1% 0.1W 0603,,yes
+1,1M,R12,R_0603_1608Metric,SMD,UNI-ROYAL,0603WAF1004T5E,C22935,Resistor 1M 1% 0.1W 0603,,yes
+6,470R,R17 R20 R59 R60 R61 R62,R_0603_1608Metric,SMD,UNI-ROYAL,0603WAF4700T5E,C23179,Resistor 470R 1% 0.1W 0603,,yes
+4,15k,R24 R25 R27 R28,R_0603_1608Metric,SMD,UNI-ROYAL,0603WAF1502T5E,C22809,Resistor 15k 1% 0.1W 0603,,yes
+2,100k,R26 R29,R_1206_3216Metric,SMD,UNI-ROYAL,1206W4F1003T5E,C17900,Resistor 100k 1% 0.25W 200V 1206,,yes
+2,4.7k,R31 R32,R_0603_1608Metric,SMD,UNI-ROYAL,0603WAF4701T5E,C23162,Resistor 4.7k 1% 0.1W 0603,,yes
+6,10k,R33 R34 R89 R101 R103 R105,R_0603_1608Metric,SMD,UNI-ROYAL,0603WAF1002T5E,C25804,Resistor 10k 1% 0.1W 0603,,yes
+4,100R,R35 R40 R45 R50,R_0603_1608Metric,SMD,UNI-ROYAL,0603WAF1000T5E,C22775,Resistor 100R 1% 0.1W 0603,,yes
+4,220R,R37 R42 R47 R52,R_0603_1608Metric,SMD,UNI-ROYAL,0603WAF2200T5E,C22962,Resistor 220R 1% 0.1W 0603,,yes
+12,20k,R76 R78 R80 R82 R84 R86 R88 R90 R92 R94 R96 R99,R_0603_1608Metric,SMD,UNI-ROYAL,0603WAF2002T5E,C4184,Resistor 20k 1% 0.1W 0603,,yes
+2,ESP32-S3-DevKitC-1 (plug-in),U1,ESP32-S3-DevKitC-1_Socket,THT,Megastar,ZX-PM2.54-1-22PY,C7499337,"2.54 mm 1x22 female socket header, 8.5 mm, THT",Espressif ESP32-S3-DevKitC-1-N16R8 (or -N8R8; -1U- versions have a u.FL antenna socket). Not a 'V' version (N32R16V etc.): its GPIO47/48 run at 1.8 V. Bought separately; the board carries two 1x22 2.54 mm female headers for it,yes
+2,AP2112K-3.3,U3 U9,SOT-23-5,SMD,Diodes Incorporated,AP2112K-3.3TRG1,C51118,LDO regulator 3.3V 600mA SOT-23-5,,yes
+1,PCM5102APWR,U5,TSSOP-20_4.4x6.5mm_P0.65mm,SMD,Texas Instruments,PCM5102APWR,C107671,"Stereo audio DAC, I2S, TSSOP-20",,yes
+1,PCM1808PWR,U6,TSSOP-14_4.4x5mm_P0.65mm,SMD,Texas Instruments,PCM1808PWR,C55513,"Stereo audio ADC 24-bit, I2S, TSSOP-14",,yes
+1,TCA6416APWR,U7,TSSOP-24_4.4x7.8mm_P0.65mm,SMD,Texas Instruments,TCA6416APWR,C130203,"16-bit I2C I/O expander, TSSOP-24",TI TCA6416APWR (NXP PCAL6416APW fits the same pads),yes
+1,SN74AHCT244PWR,U8,TSSOP-20_4.4x6.5mm_P0.65mm,SMD,Texas Instruments,SN74AHCT244PWR,C484743,"Octal buffer, 3-state, TTL inputs, TSSOP-20",,yes
+0,Logic (not fitted),J11,PinHeader_1x08_P2.54mm_Vertical,THT,any,,any,"2.54 mm 1x8 pin header, vertical, THT",2.54 mm 1x08 pin header (not fitted),no (DNP pad)
+0,1k,R19 R22,R_0603_1608Metric,SMD,UNI-ROYAL,0603WAF1001T5E,C21190,Resistor 1k 1% 0.1W 0603,,no (DNP pad)
+0,10k,R38 R43 R48 R53 R75 R77 R79 R81 R83 R85 R87 R91 R93 R95 R98,R_0603_1608Metric,SMD,UNI-ROYAL,0603WAF1002T5E,C25804,Resistor 10k 1% 0.1W 0603,,no (DNP pad)

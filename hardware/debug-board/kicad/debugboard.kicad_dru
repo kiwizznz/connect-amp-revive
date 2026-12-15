@@ -1,0 +1,4 @@
+(version 1)
+(rule "through-hole pins: one spoke per layer is enough"
+  (condition "A.Pad_Type == 'Through-hole'")
+  (constraint min_resolved_spokes 1))

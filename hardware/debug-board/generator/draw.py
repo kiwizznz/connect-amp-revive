@@ -17,6 +17,7 @@ NC = set()
 ROLES = {}
 COUNT = {}
 RESERVED = set()     # refs given by hand somewhere; the auto-numbering skips them
+FIXED_REFS = {}      # role -> reference, so the main parts keep their names from revision to revision
 USED = set()
 POWER_SYMS = {"GND", "+5V", "+3V3"}
 
@@ -95,6 +96,8 @@ class Sheet(kisch.Sheet):
     # ---------------------------------------------------------------- parts
     def P(self, lib, prefix, value, fp, x, y, r=0, dnp=False, lcsc=None, mpn=None, ref=None,
           ref_at=None, val_at=None, role=None, in_bom=True, extra=None):
+        if ref is None and role in FIXED_REFS:
+            ref = FIXED_REFS[role]
         if ref is None:
             while True:
                 COUNT[prefix] = COUNT.get(prefix, 0) + 1
