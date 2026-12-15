@@ -24,6 +24,7 @@ from sexp import parse, find, find1
 import bom as BOM
 
 src, netf, out = sys.argv[1:4]
+out = os.path.abspath(out)      # KiCad resolves a relative plot directory against the board's folder
 os.makedirs(out, exist_ok=True)
 HAND = {"U1", "J1", "J3", "J4", "J5", "J7", "J8", "J9", "J10", "J11", "JP1", "JP2"}
 NAME = "debugboard-revB"
@@ -46,6 +47,7 @@ po = pc.GetPlotOptions()
 po.SetOutputDirectory(gdir); po.SetPlotFrameRef(False); po.SetUseGerberProtelExtensions(True)
 po.SetCreateGerberJobFile(False); po.SetUseGerberX2format(False); po.SetIncludeGerberNetlistInfo(False)
 po.SetSubtractMaskFromSilk(True); po.SetUseAuxOrigin(False); po.SetPlotValue(False); po.SetPlotReference(True)
+po.SetDrillMarksType(pcbnew.DRILL_MARKS_NO_DRILL_SHAPE)   # the pcbnew default (small marks) dots every via on the silk
 for lay, name in ((pcbnew.F_Cu, "F_Cu"), (pcbnew.B_Cu, "B_Cu"), (pcbnew.F_SilkS, "F_Silkscreen"),
                   (pcbnew.B_SilkS, "B_Silkscreen"), (pcbnew.F_Mask, "F_Mask"), (pcbnew.B_Mask, "B_Mask"),
                   (pcbnew.F_Paste, "F_Paste"), (pcbnew.B_Paste, "B_Paste"), (pcbnew.Edge_Cuts, "Edge_Cuts")):

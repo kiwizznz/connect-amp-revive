@@ -19,7 +19,7 @@ The first board to plug into the amp. Its job is to finish mapping the 32-pin he
 | [`debugboard-revB-top.png`](debugboard-revB-top.png), [`debugboard-revB-bottom.png`](debugboard-revB-bottom.png) | Renders of the routed board |
 | [`fab/`](fab/) | **Order files:** gerbers + drill (zip), JLCPCB BOM and CPL, an assembler-neutral BOM (CSV and Excel) and centroid for PCBWay or anyone else, DRC report |
 | [`kicad/`](kicad/) | KiCad 7 project: schematic and routed board. Open `kicad/debugboard.kicad_pro` |
-| [`generator/`](generator/) | The Python that writes everything. `design.py` holds the pin and GPIO tables, `build_kicad.py` draws the sheets, `netcheck.py` compares KiCad's own netlist with both, `build_pcb.py` places the board, `ses_import.py` brings in the routing, `fab.py` writes the order files, `build.sh` runs it all |
+| [`generator/`](generator/) | The Python that writes everything. `design.py` holds the pin and GPIO tables, `build_kicad.py` draws the sheets, `netcheck.py` compares KiCad's own netlist with both, `build_pcb.py` places the board, `ses_import.py` brings in the routing (and `maze.py` routes the few links Freerouting leaves open), `fab.py` writes the order files, `render.py` the pictures, `build.sh` runs it all |
 
 ![Block diagram](debugboard-revB-block-diagram.png)
 
@@ -116,8 +116,8 @@ The outside review didn't happen, so each question was worked through against th
 - **2 layers, 100 × 100 mm, 1.6 mm, four M3 holes at the corners.** Every SMD part on the top side. Ground pours on both layers with stitching vias.
 - **Signal flow from bottom to top.** J1 sits on the bottom edge. The J1 lines fan out to the J4 test row and the J3 patch panel, which line up column for column, and the panel's upper row feeds the row of 12 input channels and the drivers. The silkscreen names every J3 column twice: the J1 pin under it and the default function above it.
 - **Blocks:** the DevKit plugs in across the top left, its antenna end over a copper-free area at the left edge and its USB ports facing right. The DAC, its LDO and the I2S resistors sit under it; it stands 11 mm clear of them on its headers. Power (JP1, F1, U3) and the rail LEDs (AMP, 5V, 3V3) are by its left end, the mic header on the left edge, the speaker-sense ADC next to J8 below them. The expander and the 5 V buffer sit right of the DevKit, with the front panel J2/J10 on the right edge; the drivers and their LEDs (a labelled row) fill the middle right.
-- **Rules:** 0.2 mm signal tracks, 0.4 mm power, 0.6 mm for the 5 V feed, 0.2 mm clearance, 0.5 mm around the speaker-sense inputs (up to 36 V), 0.6/0.3 mm vias (0.8/0.4 mm on the power nets). Well inside JLCPCB's and PCBWay's standard 2-layer process.
-- **Routing:** Freerouting 1.9 with a few hand pre-routes (GND fan-out vias, the LDOs' enable straps, the +14VA test pad). KiCad's DRC: 0 errors, 0 unconnected items ([`fab/debugboard-revB-drc-report.txt`](fab/debugboard-revB-drc-report.txt)).
+- **Rules:** 0.25 mm signal tracks, 0.4 mm power, 0.6 mm for the 5 V feed, 0.2 mm clearance, 0.5 mm around the speaker-sense inputs (up to 36 V), 0.6/0.3 mm vias (0.8/0.4 mm on the power nets). Well inside JLCPCB's and PCBWay's standard 2-layer process.
+- **Routing:** Freerouting 1.9 with a few hand pre-routes (GND fan-out vias, the LDOs' enable straps, the +14VA test pad, the ADC's 5 V feed through its ferrite bead). Freerouting left 4 short links open; a small grid router (`generator/maze.py`) joins them with the same clearances. KiCad's DRC: 0 errors, 0 warnings, 0 unconnected items ([`fab/debugboard-revB-drc-report.txt`](fab/debugboard-revB-drc-report.txt)).
 - **Silkscreen:** every label is at least 0.8 mm tall with a 0.15 mm stroke, so it prints legibly. Part references that had no free spot next to their part are on the assembly (fab) layer only. The DevKit's outline, its pin 1 and "USB PORTS TO THE RIGHT" are printed, so it can't go in the wrong way round unnoticed.
 - J1's footprint and the DevKit sockets are drawn in the project library (`kicad/debugboard.pretty`), because KiCad 7 has no 2.0 mm IDC box header. A plain 2.0 mm 2x16 pin header fits the same holes.
 
@@ -148,7 +148,21 @@ Two ways to get it made. Both use the same gerber zip, `fab/debugboard-revB-gerb
 
 **Cost estimate** for 5 boards with the SMD parts assembled at JLCPCB (USD, prices from 14-15 Dec 2026):
 
-COST_TABLE
+| Item | 5 boards |
+|---|---|
+| Bare PCB: 2 layers, 100 × 100 mm, 1.6 mm, HASL | ~$4 |
+| Assembly setup and stencil | ~$10 |
+| Loading fee for the 9 "extended" parts (~$3 each) | ~$27 |
+| Solder joints (446 SMD pads a board at $0.0016) | ~$4 |
+| Parts, about $5.50 a board (DAC ~$1.60, expander ~$1.40, ADC ~$0.35, the rest ~$2) | ~$28 |
+| Shipping to Australia (cheapest courier) | ~$20 |
+| GST (10%) | ~$9 |
+| **Total** | **~$100, about $20 a board** |
+
+- Assembling only 2 of the 5 boards (the rest bare): about $80.
+- JLC soldering the through-hole parts too: about $45 more.
+- Not included: the DevKits (about $15-20 each), and the headers, shunts, ribbon and mic (about $25-35 together).
+- PCBWay quotes assembly by hand after the files are uploaded. It advertises prototype assembly from $29 (labour, up to 20 boards), with the parts, the PCB and shipping on top, so expect a total in the same range as JLC or somewhat higher.
 
 ## Bring-up plan (after the board is built)
 

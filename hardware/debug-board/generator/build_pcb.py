@@ -271,7 +271,7 @@ put("J2", 96.4, 21.5, 90)
 put_pad("J10", "1", 90.0, 9.5, 0)
 # ICs
 put("U5", 54.5, 16.6, 270)     # DAC under the DevKit, I2S pins (bottom row) facing its I2S header pins
-put("U6", 24.5, 50.0, 0)       # speaker-sense ADC next to J8
+put("U6", 24.75, 50.0, 0)      # speaker-sense ADC next to J8
 put("U7", 73.0, 8.6, 0)        # expander, right of the DevKit's USB end
 put("U8", 73.0, 23.0, 0)       # 5 V buffer
 # ribbon polarity LEDs in a labelled row under J5: R1, then green OK, then red REV
@@ -456,6 +456,17 @@ silk("DEBUG BOARD REV B  2026-12", 14.0, 73.3, 0.8)
 occupied.append((DK_X - 1.6, DK_Y1 + 1.7, DK_X - 0.9, DK_Y1 + 3.1, "U1 pin-1 mark"))
 occupied.append((7.7, 30.1, 9.2, 33.1, "JP1 reference"))
 
+# the speaker-sense ADC's 5 V supply, fixed: F1 -> straight down on the bottom layer -> ferrite bead
+# FB1 -> its two caps -> U6 VCC (pin 3). Left to the router, +5V could never get back into the bead
+# once the ADC's neighbours had filled the area. The two vias and stubs are reserved here and drawn
+# with the other pre-routes.
+put("F1", 19.25, 32.5, -90)
+put("FB1", 19.25, 47.1, -90)
+put("C23", 19.4, 49.35, 180)
+put("C22", 19.0, 51.6, 180)
+occupied.append((18.6, 34.4, 19.9, 35.6, "+5V via below F1"))
+occupied.append((18.6, 44.6, 19.9, 46.6, "+5V via above FB1"))
+
 
 # ------------------------------------------------------------------ everything else, block by block
 BLOCKS = [
@@ -475,14 +486,12 @@ BLOCKS = [
     (["R17", "R20", "C18", "C19", "R18", "R21", "R19", "R22", "R16"], (34, UNDER[1], UNDER[2], UNDER[3]), None),
     (["D6"], (50, UNDER[1], UNDER[2], UNDER[3]), ("U1", "21")),        # Schottky by the DevKit's 5V pin
     (["R67", "R68", "R69", "R70"], (UNDER[0], UNDER[1], 44, UNDER[3]), None),   # panel-LED pull-downs
-    (["F1", "C1", "C2"], (17.5, 28.6, 30, 35), ("JP1", "2")),
+    (["C1", "C2"], (17.5, 28.6, 30, 35), ("JP1", "2")),
     # speaker-sense ADC: supply and VREF caps at their pins, then the front end toward J8
     (["C27", "C30", "R26", "R29"], (9, 41.8, 22, 58.8), None),     # the 100 V caps and 1206 100k by J8
-    (["C23", "C22"], (14, 41.8, 32, 58.8), ("U6", "3")),
     (["C24"], (14, 41.8, 32, 58.8), ("U6", "4")),
     (["C31"], (3.4, 28.6, 10.2, 40.0), ("J9", "1")),               # the mic header's own decoupling cap
     (["C21", "C20"], (14, 41.8, 32, 58.8), ("U6", "1")),
-    (["FB1"], (14, 41.8, 32, 58.8), ("U6", "3")),
     (["R24", "R25", "R27", "R28", "C26", "C29", "D7", "D8", "C25", "C28"], (9, 41.8, 40, 58.8), None),
     (["R23"], (14, 41.8, 40, 58.8), None),
     # expander and 5 V buffer, right of the DevKit (under its USB cable: SMD only)
@@ -541,6 +550,20 @@ xj, yj = pad_at("J1", "19")
 xt, yt = pad_at("TP1", "1")
 xv = (xt + pad_at("TP2", "1")[0]) / 2
 trk([(xj, yj), (xj, H - 1.6), (xv, H - 1.6), (xv, yt + 1.6), (xt, yt)], "AMP_14VA")
+# +5V from F1 down to FB1 (bottom layer between the two vias), then +5VA: bead -> C23 -> U6 VCC, and
+# C23 -> C22 (the bulk cap)
+f1x, f1y = pad_at("F1", "2")
+b1x, b1y = pad_at("FB1", "1")
+va, vb = (f1x, 35.0), (b1x, 45.3)
+trk([(f1x, f1y), va], "+5V", w=0.4)
+via(va, "+5V", d=0.8, drill=0.4)
+trk([va, vb], "+5V", layer=pcbnew.B_Cu, w=0.4)
+via(vb, "+5V", d=0.8, drill=0.4)
+trk([vb, (b1x, b1y)], "+5V", w=0.4)
+c23 = pad_at("C23", "1")
+trk([pad_at("FB1", "2"), c23], "+5VA", w=0.4)
+trk([c23, pad_at("U6", "3")], "+5VA", w=0.3)
+trk([c23, pad_at("C22", "1")], "+5VA", w=0.4)
 
 
 # ------------------------------------------------------------------ GND fan-out vias

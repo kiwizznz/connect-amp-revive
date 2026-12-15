@@ -1,5 +1,6 @@
-"""Imports a Freerouting SES into the debug board without the KiCad GUI, then adds GND
-stitching vias, fills the pours and writes the DRC report (copied from carrier rev A).
+"""Imports a Freerouting SES into the debug board without the KiCad GUI, routes the few
+connections Freerouting left open (maze.py), then adds GND stitching vias, fills the pours and
+writes the DRC report (copied from carrier rev A).
 
     python3 ses_import.py ../kicad/debugboard.kicad_pcb routed.ses
 """
@@ -10,6 +11,7 @@ import sys
 
 import pcbnew
 from sexp import parse, find, find1
+import maze
 
 
 def load_ses(board, path):
@@ -116,6 +118,7 @@ if __name__ == "__main__":
     pcb, ses = sys.argv[1], sys.argv[2]
     b = pcbnew.LoadBoard(pcb)
     print("tracks, vias:", load_ses(b, ses))   # the board's own GND fan-out stays; SES omits fixed wiring
+    print("left open by the router, now routed:", maze.finish(b))
     print("stitching vias:", stitch(b))
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     b.BuildConnectivity()

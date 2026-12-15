@@ -5,11 +5,13 @@
 # netcheck.py stops the build if KiCad's own netlist differs from what build_kicad.py meant
 # to draw, or breaks a rule in design.py. Needs Python 3 and KiCad 7 (kicad-cli + pcbnew).
 #
-# Routing and order files (after this script):
-#   xvfb-run java -jar freerouting-1.9.0.jar -de ../kicad/debugboard.dsn -do routed.ses -mp 60 -mt 0
-#   (or use the committed ../kicad/debugboard-routed.ses, which matches this placement)
+# Routing, order files and pictures (after this script):
+#   xvfb-run -a java -jar freerouting-1.9.0.jar -de ../kicad/debugboard.dsn -do routed.ses -mp 80 -mt 0
+#   (a few minutes; or use the committed ../kicad/debugboard-routed.ses, which matches this placement)
 #   python3 ses_import.py ../kicad/debugboard.kicad_pcb ../kicad/debugboard-routed.ses
 #   python3 fab.py ../kicad/debugboard.kicad_pcb /tmp/debugboard.net ../fab
+#   python3 render.py ../kicad/debugboard.kicad_pcb top ../debugboard-revB-top.png    (and bottom)
+# The placement and pre-routes are deterministic, so the committed SES fits every rebuild.
 set -e
 cd "$(dirname "$0")"
 python3 footprints.py ../kicad/debugboard.pretty
