@@ -127,7 +127,9 @@ Two ways to get it made. Both use the same gerber zip, `fab/debugboard-revB-gerb
 
 **JLCPCB, Economic PCBA, top side:** upload the gerber zip, then `debugboard-revB-jlc-bom.csv` and `debugboard-revB-jlc-cpl.csv`. JLC places every SMD part. The through-hole parts are left for hand soldering (169 joints, about an hour), which saves about $45 on 5 boards. JLC can solder them too: add them in the order's part list. Check the part rotations in JLC's placement preview before paying.
 
-**PCBWay or any other assembler:** upload the gerber zip, `debugboard-revB-assembly-bom.xlsx` (or the `.csv`) and `debugboard-revB-centroid.csv`. The BOM uses PCBWay's template columns and gives every part's maker and maker part number (the LCSC number is in the last column). Through-hole parts are marked THT, so the quote can include them or leave them for hand soldering. DNP rows have Qty 0. The centroid lists every part with KiCad's own rotations, in the gerbers' coordinates.
+**PCBWay or any other assembler:** upload the gerber zip, `debugboard-revB-assembly-bom.xlsx` (or the `.csv`) and `debugboard-revB-centroid.csv`. The BOM uses PCBWay's template columns and gives every part's maker and maker part number (the LCSC number is in the last column). Through-hole parts are marked THT, so the quote can include them or leave them for hand soldering. The centroid lists the same parts with KiCad's own rotations, in the gerbers' coordinates. The DNP pads (optional 10k pull-ups, the DAC's -6 dB shunts, the logic header J11) stay empty on purpose and are in neither file; the full BOM lists them.
+
+**Don't mix the two sets.** JLC's BOM goes with JLC's CPL, the assembly BOM with the centroid. The PCBWay BOM uploaded to JLCPCB, for example, makes JLC report parts "missing from the CPL file".
 
 **Hand-soldered parts** (one set per board):
 

@@ -44,6 +44,3 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package/Footpr
 43,U6,1,Texas Instruments,PCM1808PWR,"PCM1808PWR: Stereo audio ADC 24-bit, I2S, TSSOP-14",TSSOP-14_4.4x5mm_P0.65mm,SMD,,C55513
 44,U7,1,Texas Instruments,TCA6416APWR,"TCA6416APWR: 16-bit I2C I/O expander, TSSOP-24",TSSOP-24_4.4x7.8mm_P0.65mm,SMD,,C130203
 45,U8,1,Texas Instruments,SN74AHCT244PWR,"SN74AHCT244PWR: Octal buffer, 3-state, TTL inputs, TSSOP-20",TSSOP-20_4.4x6.5mm_P0.65mm,SMD,,C484743
-46,J11,0,any,,"Logic (not fitted): 2.54 mm 1x8 pin header, vertical, THT",PinHeader_1x08_P2.54mm_Vertical,THT,Do not place (DNP): pads only,
-47,"R19,R22",0,UNI-ROYAL,0603WAF1001T5E,Resistor 1k 1% 0.1W 0603,R_0603_1608Metric,SMD,Do not place (DNP): pads only,C21190
-48,"R38,R43,R48,R53,R75,R77,R79,R81,R83,R85,R87,R91,R93,R95,R98",0,UNI-ROYAL,0603WAF1002T5E,Resistor 10k 1% 0.1W 0603,R_0603_1608Metric,SMD,Do not place (DNP): pads only,C25804

@@ -9,8 +9,12 @@ its two 1x22 female headers are soldered); their suggested parts are in the full
 placement preview before paying.
 
 Any other assembler (PCBWay etc.): the same gerber zip, -assembly-bom.csv/.xlsx (PCBWay's template
-columns, maker part numbers, every part including the through-hole ones and the DNP pads) and
--centroid.csv (every part, KiCad's own rotations, same origin as the gerbers).
+columns, maker part numbers, every fitted part including the through-hole ones) and -centroid.csv
+(the same parts, KiCad's own rotations, same origin as the gerbers).
+
+The two sets don't mix: JLC's BOM goes with JLC's CPL, the assembly BOM with the centroid. DNP pads
+are in neither (they stay empty on purpose; the full BOM lists them). Each pair is checked below to
+hold exactly the same designators.
 """
 import collections
 import csv
@@ -145,6 +149,18 @@ with open(os.path.join(out, f"{NAME}-centroid.csv"), "w", newline="") as f:
     w.writerow(["Designator", "Value", "Package", "Mid X (mm)", "Mid Y (mm)", "Rotation", "Layer", "Type"])
     w.writerows(cent)
 print(f"assembly BOM lines {len(arows)}, centroid parts {len(cent)}")
+
+
+def refs_of(lines):
+    return sorted(r for line in lines for r in line.split(","))
+
+
+# every BOM designator needs a position and every position a BOM line, or the assembler drops parts
+jb, jc = refs_of(",".join(v[3]) for v in bom.values()), refs_of(r[0] for r in rows)
+assert jb == jc, ("JLC BOM vs CPL", sorted(set(jb) ^ set(jc)))
+ab, ac = refs_of(r["Designator"] for r in arows), refs_of(c[0] for c in cent)
+assert ab == ac, ("assembly BOM vs centroid", sorted(set(ab) ^ set(ac)))
+print(f"designators match: JLC BOM = CPL ({len(jb)}), assembly BOM = centroid ({len(ab)})")
 
 # the DRC report that ses_import.py wrote next to the board goes with the order files
 rep = os.path.join(os.path.dirname(os.path.abspath(src)), "drc-report.txt")

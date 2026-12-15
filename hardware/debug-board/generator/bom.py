@@ -80,15 +80,17 @@ def main(src, out):
 
 def assembly_rows(src, hand):
     """Rows for an assembler's BOM, PCBWay's template columns. Through-hole parts are listed (Type THT)
-    with a note: quote them both ways, or leave them for hand soldering (refs in `hand`)."""
+    with a note: quote them both ways, or leave them for hand soldering (refs in `hand`). DNP pads are
+    left out, so every designator here has a line in the centroid file (an assembler rejects or warns
+    about BOM parts with no position); the full BOM still lists them."""
     rows = []
     item = 0
     for value, fp, lcsc, notes, fitted, refs in groups(src):
         mk, mpn, desc = maker(lcsc, fp)
         t = kind(fp)
         if not fitted:
-            note = "Do not place (DNP): pads only"
-        elif refs == ["U1"]:
+            continue
+        if refs == ["U1"]:
             note = ("Two 1x22 female headers, 22.86 mm apart, for a plug-in ESP32-S3-DevKitC-1 "
                     "(not supplied). Through-hole: fit, or leave for hand soldering")
         elif t == "THT" or set(refs) & hand:
@@ -96,7 +98,7 @@ def assembly_rows(src, hand):
         else:
             note = ""
         item += 1
-        rows.append({"Item #": item, "Designator": ",".join(refs), "Qty": per_board(refs) if fitted else 0,
+        rows.append({"Item #": item, "Designator": ",".join(refs), "Qty": per_board(refs),
                      "Manufacturer": mk, "Mfg Part #": mpn,
                      "Description / Value": f"{value}: {desc}" if desc and value not in desc else (desc or value),
                      "Package/Footprint": fp, "Type": t, "Your Instructions / Notes": note,
