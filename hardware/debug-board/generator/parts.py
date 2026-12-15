@@ -53,7 +53,7 @@ PARTS = {
     "C168945": ("Ckmtw (Shenzhen Cankemeng)", "B-2100S36P-B110", "2.54 mm 2x18 pin header, vertical, THT"),
     "C124386": ("Ckmtw (Shenzhen Cankemeng)", "B-2100S08P-B110", "2.54 mm 2x4 pin header, vertical, THT"),
     "C8465": ("KANGNEX", "WJ500V-5.08-2P", "2-pin 5.08 mm screw terminal, THT"),
-    "C41376161": ("Hong Cheng", "HC-PM254-8.5H-1x22PZ", "2.54 mm 1x22 female socket header, 8.5 mm, THT"),
+    "C7499337": ("Megastar", "ZX-PM2.54-1-22PY", "2.54 mm 1x22 female socket header, 8.5 mm, THT"),
 }
 
 # parts with no single LCSC number in the schematic: generic description per footprint
@@ -61,8 +61,9 @@ GENERIC = {
     "PinHeader_1x08_P2.54mm_Vertical": "2.54 mm 1x8 pin header, vertical, THT",
 }
 
-# the plug-in ESP32 board: two female headers on this board, the DevKit itself bought separately
-DEVKIT_SOCKET = "C41376161"
+# the plug-in ESP32 board: two female headers on this board, the DevKit itself bought separately.
+# Hong Cheng C41376161 is the same part, but JLC had none in stock on 15 Dec 2026.
+DEVKIT_SOCKET = "C7499337"
 DEVKIT_NOTE = ("Espressif ESP32-S3-DevKitC-1-N16R8 (or -N8R8; -1U- versions have a u.FL antenna socket). "
                "Not a 'V' version (N32R16V etc.): its GPIO47/48 run at 1.8 V. Bought separately; "
                "the board carries two 1x22 2.54 mm female headers for it")

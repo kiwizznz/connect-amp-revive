@@ -135,7 +135,7 @@ Two ways to get it made. Both use the same gerber zip, `fab/debugboard-revB-gerb
 
 | Ref | Part | LCSC |
 |---|---|---|
-| U1A, U1B | 2.54 mm 1x22 female socket header, 8.5 mm (the DevKit's sockets) | C41376161 (Hong Cheng HC-PM254-8.5H-1x22PZ) |
+| U1A, U1B | 2.54 mm 1x22 female socket header, 8.5 mm (the DevKit's sockets) | C7499337 (Megastar ZX-PM2.54-1-22PY; JLC had no Hong Cheng C41376161 left) |
 | J1 | 2.0 mm 2x16 shrouded IDC box header, vertical | C53058878 (kinghelm KH-2.0DC3-2X16P-H5.7; only 10 left, so if it runs out a plain 2.0 mm 2x16 pin header fits the same holes) |
 | J3 | 2.54 mm 2x18 pin header | C168945 (Ckmtw B-2100S36P-B110) |
 | J4 | 2.54 mm 1x20 pin header | C50981 |

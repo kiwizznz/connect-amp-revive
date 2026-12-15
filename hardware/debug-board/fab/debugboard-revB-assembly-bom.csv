@@ -38,7 +38,7 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package/Footpr
 37,"R35,R40,R45,R50",4,UNI-ROYAL,0603WAF1000T5E,Resistor 100R 1% 0.1W 0603,R_0603_1608Metric,SMD,,C22775
 38,"R37,R42,R47,R52",4,UNI-ROYAL,0603WAF2200T5E,Resistor 220R 1% 0.1W 0603,R_0603_1608Metric,SMD,,C22962
 39,"R76,R78,R80,R82,R84,R86,R88,R90,R92,R94,R96,R99",12,UNI-ROYAL,0603WAF2002T5E,Resistor 20k 1% 0.1W 0603,R_0603_1608Metric,SMD,,C4184
-40,"U1A,U1B",2,Hong Cheng,HC-PM254-8.5H-1x22PZ,"ESP32-S3-DevKitC-1 (plug-in): 2.54 mm 1x22 female socket header, 8.5 mm, THT",ESP32-S3-DevKitC-1_Socket,THT,"Two 1x22 female headers (U1A, U1B), 22.86 mm apart, for a plug-in ESP32-S3-DevKitC-1 (not supplied). Through-hole: please fit and solder",C41376161
+40,"U1A,U1B",2,Megastar,ZX-PM2.54-1-22PY,"ESP32-S3-DevKitC-1 (plug-in): 2.54 mm 1x22 female socket header, 8.5 mm, THT",ESP32-S3-DevKitC-1_Socket,THT,"Two 1x22 female headers (U1A, U1B), 22.86 mm apart, for a plug-in ESP32-S3-DevKitC-1 (not supplied). Through-hole: please fit and solder",C7499337
 41,"U3,U9",2,Diodes Incorporated,AP2112K-3.3TRG1,AP2112K-3.3: LDO regulator 3.3V 600mA SOT-23-5,SOT-23-5,SMD,,C51118
 42,U5,1,Texas Instruments,PCM5102APWR,"PCM5102APWR: Stereo audio DAC, I2S, TSSOP-20",TSSOP-20_4.4x6.5mm_P0.65mm,SMD,,C107671
 43,U6,1,Texas Instruments,PCM1808PWR,"PCM1808PWR: Stereo audio ADC 24-bit, I2S, TSSOP-14",TSSOP-14_4.4x5mm_P0.65mm,SMD,,C55513

@@ -38,7 +38,7 @@ Qty,Value,Designators,Footprint,Type,Manufacturer,MPN,LCSC,Description,Notes,Fit
 4,100R,R35 R40 R45 R50,R_0603_1608Metric,SMD,UNI-ROYAL,0603WAF1000T5E,C22775,Resistor 100R 1% 0.1W 0603,,yes
 4,220R,R37 R42 R47 R52,R_0603_1608Metric,SMD,UNI-ROYAL,0603WAF2200T5E,C22962,Resistor 220R 1% 0.1W 0603,,yes
 12,20k,R76 R78 R80 R82 R84 R86 R88 R90 R92 R94 R96 R99,R_0603_1608Metric,SMD,UNI-ROYAL,0603WAF2002T5E,C4184,Resistor 20k 1% 0.1W 0603,,yes
-2,ESP32-S3-DevKitC-1 (plug-in),U1,ESP32-S3-DevKitC-1_Socket,THT,Hong Cheng,HC-PM254-8.5H-1x22PZ,C41376161,"2.54 mm 1x22 female socket header, 8.5 mm, THT",Espressif ESP32-S3-DevKitC-1-N16R8 (or -N8R8; -1U- versions have a u.FL antenna socket). Not a 'V' version (N32R16V etc.): its GPIO47/48 run at 1.8 V. Bought separately; the board carries two 1x22 2.54 mm female headers for it,yes
+2,ESP32-S3-DevKitC-1 (plug-in),U1,ESP32-S3-DevKitC-1_Socket,THT,Megastar,ZX-PM2.54-1-22PY,C7499337,"2.54 mm 1x22 female socket header, 8.5 mm, THT",Espressif ESP32-S3-DevKitC-1-N16R8 (or -N8R8; -1U- versions have a u.FL antenna socket). Not a 'V' version (N32R16V etc.): its GPIO47/48 run at 1.8 V. Bought separately; the board carries two 1x22 2.54 mm female headers for it,yes
 2,AP2112K-3.3,U3 U9,SOT-23-5,SMD,Diodes Incorporated,AP2112K-3.3TRG1,C51118,LDO regulator 3.3V 600mA SOT-23-5,,yes
 1,PCM5102APWR,U5,TSSOP-20_4.4x6.5mm_P0.65mm,SMD,Texas Instruments,PCM5102APWR,C107671,"Stereo audio DAC, I2S, TSSOP-20",,yes
 1,PCM1808PWR,U6,TSSOP-14_4.4x5mm_P0.65mm,SMD,Texas Instruments,PCM1808PWR,C55513,"Stereo audio ADC 24-bit, I2S, TSSOP-14",,yes
