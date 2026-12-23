@@ -1,7 +1,7 @@
 #!/bin/sh
 # Regenerates the debug board (rev B2): KiCad schematic, review files and the placed board.
 #   ../kicad/                       KiCad 7 project (schematic + board)
-#   ../debugboard-revB2-schematic.pdf, -block-diagram.svg, -bom.csv
+#   ../debugboard-revB2-schematic.pdf, -block-diagram.svg, -cable.svg, -bom.csv
 # netcheck.py stops the build if KiCad's own netlist differs from what build_kicad.py meant
 # to draw, or breaks a rule in design.py. Needs Python 3 and KiCad 7 (kicad-cli + pcbnew).
 #
@@ -9,6 +9,8 @@
 #   python3 ses_import.py ../kicad/debugboard.kicad_pcb ../kicad/debugboard-routed.ses
 #   python3 fab.py ../kicad/debugboard.kicad_pcb /tmp/debugboard.net ../fab
 #   python3 render.py ../kicad/debugboard.kicad_pcb top ../debugboard-revB2-top.png    (and bottom)
+#   python3 jlc_check.py ../kicad/debugboard.kicad_pcb ../fab/debugboard-revB2-jlc-cpl.csv jlc-check.svg
+#   and the PNGs of the block diagram, the cable and the JLC check with any SVG rasteriser (rsvg-convert)
 # The placement (../kicad/placement.json holds the parts that a program placed) and the pre-routes are
 # deterministic, so the committed routing snapshot (.ses) fits every rebuild.
 #
@@ -24,6 +26,7 @@ kicad-cli sch export netlist -o /tmp/debugboard.net ../kicad/debugboard.kicad_sc
 python3 netcheck.py /tmp/debugboard.net ../kicad/intent.json ../kicad/roles.json
 kicad-cli sch export pdf -o ../debugboard-revB2-schematic.pdf ../kicad/debugboard.kicad_sch
 python3 block_diagram.py ../debugboard-revB2-block-diagram.svg
+python3 cable_diagram.py ../debugboard-revB2-cable.svg
 python3 bom.py ../kicad/intent.json ../debugboard-revB2-bom.csv
 python3 build_pcb.py /tmp/debugboard.net ../kicad/debugboard.kicad_pcb
 # DSN without the GND pours, so the router really routes GND (it treats pours as planes)

@@ -5897,7 +5897,7 @@
       (justify left top))
     (uuid "f78a867b-976b-52f3-8e42-55b807d33dbd"))
   (text
-    "Clip J8 to the amp's speaker + terminals (or L+ and L-\nof one channel, differential in software). BTL output: BOTH\nterminals of a channel sit at ~18 V with the rail on.\nNEVER connect ground to a speaker terminal.\nC27 (100 V) blocks the 18 V DC first: no DC current flows\nfrom the terminals into this board. R26 with R25||R24\n(7.5k at 1.65 V) divides by 14: 36 Vpp -> 2.5 Vpp, under the\nADC's 3 Vpp. C26: 23 kHz low-pass. D7 clamps to 0..3.3 V.\nC25 couples to the ADC input (biased inside the PCM1808)."
+    "Clip J8 to the amp's speaker + terminals (or L+ and L-\nof one channel, differential in software). BTL output: BOTH\nterminals of a channel sit at ~18 V with the rail on.\nNEVER connect ground to a speaker terminal.\nC27 (100 V) blocks the 18 V DC first: no DC current flows\nfrom the terminals into this board. R26 with R25||R24\n(7.5k at 1.65 V) and the ADC's own 60k divide by 16:\n36 Vpp -> 2.3 Vpp, under the ADC's 3 Vpp. C26: 25 kHz\nlow-pass. D7 clamps to 0..3.3 V.\nC25 couples to the ADC input (biased inside the PCM1808)."
     (at 335.28 220.98 0)
     (effects
       (font

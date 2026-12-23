@@ -123,7 +123,7 @@ def build():
         "#e8f0fe")
     s.blk(1240, 590, 290, 165, "U6  PCM1808 speaker sense", [
         "J8: clip leads to the speaker +", "  terminals (no ground pin)",
-        "100 nF 100 V cap, then 100k into", "  15k/15k bias: 36 Vpp -> 2.5 Vpp",
+        "100 nF 100 V cap, then 100k into", "  15k/15k bias: 36 Vpp -> 2.3 Vpp",
         "Shares MCLK/BCK/LRCK with U5"], "#e6f4ea")
     s.blk(1240, 780, 290, 100, "J9  I2S microphone", [
         "INMP441-type module on a short", "cable, taped at a case vent hole"], "#e6f4ea")

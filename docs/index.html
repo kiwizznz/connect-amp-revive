@@ -98,8 +98,8 @@ svg text{font-family:"Chakra Petch",sans-serif}
   <div class="top">
    <div>
     <h1>Giving a 2012 Sonos Connect:Amp a new brain</h1>
-    <p class="lede">The amplifier, power supply and buttons are fine. The computer board that ran them is obsolete. The plan is to swap that board for a simple ESP32, and the hard part is a 32-pin connector nobody has documented. A breadboard ESP32 can already switch the amp on, play audio through it and put it back in standby. On 14 December the front panel was mapped and the first real board, a debug board, was drawn. On 15 December it was laid out and routed, with a plug-in ESP32 so a fried one is a quick swap.</p>
-    <span class="wip">Work in progress · debug board laid out, not ordered yet</span>
+    <p class="lede">The amplifier, power supply and buttons are fine. The computer board that ran them is obsolete. The plan is to swap that board for a simple ESP32, and the hard part is a 32-pin connector nobody has documented. A breadboard ESP32 can already switch the amp on, play audio through it and put it back in standby. On 14 December the front panel was mapped and the first real board, a debug board, was drawn. On 15 December it was laid out and routed, with a plug-in ESP32 so a fried one is a quick swap. On 23 December a full review before ordering found and fixed a dozen faults.</p>
+    <span class="wip">Work in progress · debug board reviewed, not ordered yet</span>
    </div>
    <div class="meter" aria-label="Project progress">
     <b id="pct">–</b> <span>through the plan</span>
@@ -139,7 +139,7 @@ svg text{font-family:"Chakra Petch",sans-serif}
 <section class="band" style="padding-top:0">
  <div class="wrap two">
   <div>
-   <h2>How we got here, in twelve days</h2>
+   <h2>How we got here, in three weeks</h2>
    <ol class="tl" id="tl"></ol>
   </div>
   <div class="shot">
@@ -152,13 +152,13 @@ svg text{font-family:"Chakra Petch",sans-serif}
 <section class="band" style="background:var(--panel)">
  <div class="wrap">
   <h2>The next board: a debug board</h2>
-  <p style="max-width:78ch;margin:0 0 16px">Before the final board, a debug board will finish the mapping in software. It sits outside the case on standoffs and connects to the middle board through a 32-way ribbon. Every amp signal line passes through a jumper patch panel, so any line can be moved to another driver or input with a jumper lead. It carries four pull-low and four drive-high drivers, twelve protected inputs, a PCM5102A DAC, a PCM1808 that listens to the speaker terminals, and a socket for an I2S microphone. The ESP32 is an off-the-shelf ESP32-S3-DevKitC-1 that plugs into two sockets, so if an experiment kills it, a new one goes in. The schematic was checked against the datasheets, and the 2-layer, 100 × 100 mm board is laid out and routed, with order files for JLCPCB and a parts list with maker part numbers for any other assembler. Five fully assembled boards come to about US$139 at JLCPCB with its Economic assembly, sockets and connectors included, shipping and GST too, so nothing needs soldering: about $28 each, plus the DevKits (about $15-20 each).</p>
-  <div class="shot"><img src="img/debug-block.png" alt="Block diagram of the debug board: ribbon and patch panel, power, amp drivers, input channels, front panel, I/O expander, plug-in ESP32-S3 DevKit, DAC, speaker-sense ADC and microphone socket, wired to the existing amp, power supply, speaker terminals and front panel"></div>
-  <div class="shot" style="margin-top:16px"><img src="img/debug-top.png" alt="Render of the routed debug board from the top: the sockets and outline of the plug-in ESP32-S3 DevKit across the top left with the DAC under it, power and the speaker-sense ADC on the left, I/O expander and driver channels with their LEDs on the right, a row of twelve input channels, the labelled jumper patch panel, test row and the 32-way ribbon header along the bottom edge"><p>The routed board. Every patch-panel column is labelled with its ribbon pin below and its default function above.</p></div>
+  <p style="max-width:78ch;margin:0 0 16px">Before the final board, a debug board will finish the mapping in software. It sits outside the case on standoffs and connects to the middle board through a 32-way cable. Every amp signal line passes through a jumper patch panel, so any line can be moved to another driver or input with a jumper lead. It carries four pull-low and four drive-high drivers, twelve protected inputs, a PCM5102A DAC, a PCM1808 that listens to the speaker terminals, and a socket for an I2S microphone. The ESP32 is an off-the-shelf ESP32-S3-DevKitC-1 that plugs into two sockets, so if an experiment kills it, a new one goes in. The 2-layer, 100 × 100 mm board is laid out, routed and reviewed (rev B2), with order files for JLCPCB and a parts list with maker part numbers for any other assembler. Five fully assembled boards come to about US$135 at JLCPCB with its Economic assembly, sockets and connectors included, shipping and GST too, so nothing needs soldering: about $27 each, plus the DevKits (about $15-20 each).</p>
+  <div class="shot"><img src="img/debug-block.png" alt="Block diagram of the debug board: cable and patch panel, power, amp drivers, input channels, front panel, I/O expander, plug-in ESP32-S3 DevKit, DAC, speaker-sense ADC and microphone socket, wired to the existing amp, power supply, speaker terminals and front panel"></div>
+  <div class="shot" style="margin-top:16px"><img src="img/debug-top.png" alt="Render of the routed debug board from the top: the sockets and outline of the plug-in ESP32-S3 DevKit across the top left with the DAC under it, power and the speaker-sense ADC on the left, I/O expander and driver channels with their LEDs on the right, a row of twelve input channels, the labelled jumper patch panel, test row and the 32-way cable header along the bottom edge"><p>The routed board. Every patch-panel column is labelled with its amp pin below and its default function above.</p></div>
   <div class="links">
-   <a href="https://github.com/kiwizznz/connect-amp-revive/blob/main/hardware/debug-board/debugboard-revB-schematic.pdf">Schematic (PDF)</a>
+   <a href="https://github.com/kiwizznz/connect-amp-revive/blob/main/hardware/debug-board/debugboard-revB2-schematic.pdf">Schematic (PDF)</a>
    <a class="alt" href="https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2Fkiwizznz%2Fconnect-amp-revive%2Ftree%2Fmain%2Fhardware%2Fdebug-board%2Fkicad">Open the schematic in KiCanvas</a>
-   <a class="alt" href="https://github.com/kiwizznz/connect-amp-revive/blob/main/hardware/debug-board/README.md">Design notes, review answers and cost</a>
+   <a class="alt" href="https://github.com/kiwizznz/connect-amp-revive/blob/main/hardware/debug-board/README.md">Design notes, review results and cost</a>
    <a class="alt" href="https://github.com/kiwizznz/connect-amp-revive">Repository on GitHub</a>
    <a class="alt" href="https://github.com/kiwizznz/connect-amp-revive/blob/main/docs/pin-map.md">Full pin map with evidence</a>
   </div>
@@ -169,7 +169,7 @@ svg text{font-family:"Chakra Petch",sans-serif}
  <div class="wrap">
   <h2>Can you help?</h2>
   <ul class="help">
-   <li><h3>Check the board</h3><p>The debug board is laid out but not ordered. <a href="https://github.com/kiwizznz/connect-amp-revive/blob/main/hardware/debug-board/README.md#review-answers-self-review-15-dec-2026">Its README</a> answers the review questions (power path, speaker-sense input, grounding over the ribbon); a second pair of eyes on those answers or the layout is welcome.</p></li>
+   <li><h3>Check the board</h3><p>The debug board is laid out and reviewed but not ordered. <a href="https://github.com/kiwizznz/connect-amp-revive/blob/main/hardware/debug-board/README.md#what-changed-from-rev-b">Its README</a> lists what the review found and why the design is as it is; another pair of eyes on the schematic or the layout is welcome.</p></li>
    <li><h3>Know the ZP120 inside?</h3><p>Notes or photos would settle the remaining unknown pins (2, 11, 13, 22, 31, 32) and whether pin 21 is a temperature sensor.</p></li>
    <li><h3>Own a working unit?</h3><p>Logic levels on pins 29 and 31 at power-on and while playing would confirm the start-up sequence the old board used.</p></li>
    <li><h3>Firmware</h3><p>The debug board needs its first firmware: read every input, drive the amp safely, play test tones. The receiver stack for the final board (Squeezelite, ESPHome with Music Assistant, AirPlay…) is still open.</p></li>
@@ -179,7 +179,7 @@ svg text{font-family:"Chakra Petch",sans-serif}
 </section>
 
 <footer class="band foot">
- <div class="wrap">Hobby project, not affiliated with, endorsed by or connected to Sonos, Inc. "Sonos", "ZP120" and "Connect:Amp" are its trademarks, used only to say what this fits. Hardware CERN-OHL-S-2.0, software MIT. Last updated 15 December 2026.</div>
+ <div class="wrap">Hobby project, not affiliated with, endorsed by or connected to Sonos, Inc. "Sonos", "ZP120" and "Connect:Amp" are its trademarks, used only to say what this fits. Hardware CERN-OHL-S-2.0, software MIT. Last updated 23 December 2026.</div>
 </footer>
 
 <script>
@@ -205,7 +205,7 @@ const PINS={
 18:["status","probable","Right speaker connected","Powered tests: while muted, hard low with the right speaker connected and weak high with it unplugged (the opposite sense to pin 17)."],
 19:["nc","probable","+14V analog rail","Charges like a capacitor. Fed the old board's op-amps; the new board leaves it alone."],
 20:["ground","confirmed","Ground","Joined to 9, 10, 15, 16."],
-21:["unknown","guess","Unknown, maybe a temperature sensor","The only pin with a pull-down: 8.86k to ground, which looks like a thermistor. The debug board reads it through a 10k pull-up, so firmware can see whether it drifts as the amp warms up."],
+21:["unknown","guess","Unknown, maybe a temperature sensor","The only pin with a pull-down: 8.86k to ground, which looks like a thermistor. The debug board reads it through a 100k pull-up, so firmware can see whether it drifts as the amp warms up."],
 22:["unknown","unknown","Unknown","Reads like a capacitor both ways."],
 23:["ground","confirmed","Ground","Logic ground, isolated from the chassis."],
 24:["ground","confirmed","Ground","Logic ground."],
@@ -219,14 +219,14 @@ const PINS={
 32:["status","guess","Power-supply status","Stops at the middle board's supply circuit. Powered test: about 2.3V with the 36V rail on, floating in standby (one reading so far)."]};
 const FN={power:["+5V","#c9a0ff"],ground:["Ground","#9aa7a0"],audio:["Audio","#5fd0e6"],control:["Control out","#f2c14e"],status:["Status in","#8fb6ff"],unknown:["Unknown","#ff6f59"],nc:["Not used","#3d6b54"]};
 const CF={confirmed:["Confirmed","#e0b04c"],probable:["Probable","#b9a26a"],guess:["Educated guess","#7f8f6a"],unknown:["Unknown","#ff6f59"]};
-const STEPS=[["Identify the boards and chips",1],["Map the 32-pin connector",.95],["Map the front-panel ribbon",1],["Read the datasheets, set design rules",1],["Breadboard rig and first powered test",1],["Debug board schematic",1],["Debug board layout",1],["Build and test the debug board",0],["Firmware",.1]];
+const STEPS=[["Identify the boards and chips",1],["Map the 32-pin connector",.95],["Map the front-panel ribbon",1],["Read the datasheets, set design rules",1],["Breadboard rig and first powered test",1],["Debug board schematic",1],["Debug board layout and review",1],["Build and test the debug board",0],["Firmware",.1]];
 let mode="fn",sel=12;
 const $=id=>document.getElementById(id);
 const done=STEPS.reduce((a,s)=>a+s[1],0)/STEPS.length;
 $("pct").textContent=Math.round(done*100)+"%";
 $("steps").innerHTML=STEPS.map(([t,v])=>`<div class="step ${v>=1?"done":v>0?"half":"todo"}"><span class="dot"></span><span>${t}${v>0&&v<1?" (in progress)":""}</span></div>`).join("");
 const count=k=>Object.values(PINS).filter(p=>p[1]===k).length;
-$("stats").innerHTML=[[count("confirmed"),"pins confirmed"],[count("probable")+count("guess"),"probable or good guesses"],[count("unknown"),"still unknown"],["4","pins that run the amp"],["182","parts on the debug board"]].map(([n,t])=>`<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
+$("stats").innerHTML=[[count("confirmed"),"pins confirmed"],[count("probable")+count("guess"),"probable or good guesses"],[count("unknown"),"still unknown"],["4","pins that run the amp"],["186","parts on the debug board"]].map(([n,t])=>`<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
 const col=n=>mode==="fn"?FN[PINS[n][0]][1]:CF[PINS[n][1]][1];
 function legend(){const L=mode==="fn"?FN:CF;$("legend").innerHTML=Object.values(L).map(([t,c])=>`<span><i class="sw" style="background:${c}"></i>${t}</span>`).join("")}
 function card(){const [f,c,title,ev]=PINS[sel];$("card").innerHTML=`<div class="num">Pin ${sel}</div><span class="tag" style="background:${FN[f][1]}">${FN[f][0]}</span><h3>${title}</h3><p>${ev}</p><small>Confidence: ${CF[c][0].toLowerCase()}. Click any pad, or use the arrow keys.</small>`}
@@ -267,7 +267,8 @@ const TL=[["4 Dec","Photos and chip hunt","Every chip on all three boards identi
 ["12 Dec","Breadboard rig, but silence","An ESP32 on a breadboard, wired straight onto the 32-pin header, with a PCM5102 DAC. The audio reached the amp input, yet no combination of control pins made a sound.",1],
 ["13 Dec","First sound, then full power","A review of the testing found the cause: the second ground group (9, 10, 15, 16, 20) was never joined. Once tied, holding pin 4 low played a tone. Pulling pin 29 high then switched on the 36V rail, and the ESP32 could take the amp in and out of standby."],
 ["14 Dec","Front panel mapped, debug board drawn","An I2C scan ruled out a sensor bus on pins 11 and 13, and pins 17 and 18 turned out to report whether each speaker is connected. Beep and diode tests on the front-panel ribbon found the mute and volume buttons and four LED colours. Then the first real board was drawn: a debug board with a jumper patch panel on every amp line, general drivers, a speaker-sense ADC and a mic socket. It went out for review."],
-["15 Dec","Debug board laid out","No outside review this time: the schematic was checked against the datasheets instead. That swapped an ideal-diode power switch for a simple source jumper and added two LEDs that show whether the ribbon is plugged in the right way round. Then the 2-layer board was placed and routed. At Chris's request the ESP32 became a plug-in DevKit, so a fried one can be swapped. The order files suit JLCPCB or PCBWay, and five fully assembled boards, connectors and sockets included, come to about US$139 at JLCPCB with shipping and GST."]];
+["15 Dec","Debug board laid out","No outside review this time: the schematic was checked against the datasheets instead. That swapped an ideal-diode power switch for a simple source jumper and added two LEDs that show whether the ribbon is plugged in the right way round. Then the 2-layer board was placed and routed. At Chris's request the ESP32 became a plug-in DevKit, so a fried one can be swapped. The order files suit JLCPCB or PCBWay, and five fully assembled boards, connectors and sockets included, come to about US$139 at JLCPCB with shipping and GST."],
+["23 Dec","A hard look before ordering","Every wire, part and order file was reviewed again before spending money. It was worth it: the front-panel plug was drawn in mirror image, a screw terminal lay back to front in the order files, the amp cable that had been planned doesn't fit the amp, and the input that tells whether the 36V rail is on could never have worked. All of it is fixed in rev B2.",1]];
 $("tl").innerHTML=TL.map(([d,t,p,f])=>`<li class="${f?"flip":""}"><time>${d}</time><span class="rail"></span><div><h3>${t}</h3><p>${p}</p></div></li>`).join("");
 legend();card();
 }

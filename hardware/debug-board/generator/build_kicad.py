@@ -654,8 +654,9 @@ def sheet_audio():
            f"NEVER connect ground to a speaker terminal.\n"
            f"{ch_.ref} (100 V) blocks the 18 V DC first: no DC current flows\n"
            f"from the terminals into this board. {rh.ref} with {ru.ref}||{rl.ref}\n"
-           f"(7.5k at 1.65 V) divides by 14: 36 Vpp -> 2.5 Vpp, under the\n"
-           f"ADC's 3 Vpp. {cf.ref}: 23 kHz low-pass. {dc.ref} clamps to 0..3.3 V.\n"
+           f"(7.5k at 1.65 V) and the ADC's own 60k divide by 16:\n"
+           f"36 Vpp -> 2.3 Vpp, under the ADC's 3 Vpp. {cf.ref}: 25 kHz\n"
+           f"low-pass. {dc.ref} clamps to 0..3.3 V.\n"
            f"{cc.ref} couples to the ADC input (biased inside the PCM1808).", 1.27)
     s.text((215.9, 101.6 + 30.48),
            f"{u3.ref} PCM1808 shares BCK/LRCK with the DAC (I2S0 full duplex, ESP32 = master); SCKI = MCLK 256 fs\n"
