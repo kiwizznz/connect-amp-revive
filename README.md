@@ -22,7 +22,7 @@ A replacement "brain" for the 2012-era Sonos **ZP120 / Connect:Amp**. The aim is
 | Rev 1 "explorer" board | ⏸ On hold, won't be made: too complex ([why](hardware/rev1/README.md)) |
 | Carrier board rev A | ⏸ Superseded by the debug board; won't be ordered ([carrier](hardware/carrier/README.md)) |
 | **Debug board rev B2**: schematic, layout, order files | ✅ Laid out, routed and reviewed; not ordered ([debug board](hardware/debug-board/README.md)) |
-| Firmware | ⬜ Not started |
+| Firmware | ⬜ Not started, apart from the breadboard probe. [What the debug board's test firmware has to do](hardware/debug-board/TEST-FIRMWARE.md) is written down |
 | Final board (dual-band Wi-Fi, Ethernet, RCA line-in at the original jacks) | ⬜ Later |
 
 ### The current plan
@@ -43,7 +43,7 @@ If you can help with any of these, please open an issue.
 1. **Another pair of eyes on the debug board.** It comes as [a block diagram](hardware/debug-board/debugboard-revB2-block-diagram.png), [the KiCad schematic as a PDF](hardware/debug-board/debugboard-revB2-schematic.pdf) and [the KiCad 7 project](hardware/debug-board/kicad/) with the routed board. [Its README](hardware/debug-board/README.md) says what the last review found and why the design is as it is.
 2. **Do you know the ZP120 / ZP100 / Connect:Amp internals?** No public schematic or interconnect pinout seems to exist. Notes, photos or measurements from another unit would settle the unknown pins (2, 11, 13, 22, 31, 32).
 3. **Measurements on a working unit.** DC voltages on the 32-pin header, idle and while playing, would answer most open questions in one go.
-4. **Firmware.** First a test sketch for the debug board (its README has the pin tables and the order of the first power-up), then the receiver. The stack (AirPlay, Squeezelite, Snapcast, Spotify Connect, …) is undecided, and opinions are welcome.
+4. **Firmware.** First the [test firmware for the debug board](hardware/debug-board/TEST-FIRMWARE.md) (every pin, register and command is listed there), then the receiver. The stack (AirPlay, Squeezelite, Snapcast, Spotify Connect, …) is undecided, and opinions are welcome.
 
 ## The hardware
 
@@ -84,7 +84,7 @@ hardware/
   debug-board/          next board (rev B2): schematic, routed layout, order files, cable, notes
   carrier/              rev A carrier, superseded by the debug board
   rev1/                 on-hold explorer board (KiCad, fab files, sims, fit-check model)
-firmware/               (to come)
+firmware/               the breadboard probe sketch; the debug board's firmware is still to come
 ```
 
 ## Licences

@@ -32,33 +32,47 @@ Before you start
   BOM file    debugboard-revB2-jlc-bom.csv
   CPL file    debugboard-revB2-jlc-cpl.csv
 
-4. The parts page
-  - All 45 lines are found and ticked.
-  - The line U1A,U1B (the two long sockets for the ESP32) may come up unticked,
-    with a note about several types of parts. Tick it.
+4. The parts page: all 45 lines found and ticked
+  Never go on with a line unticked or short of parts: that part would be missing on
+  the boards, and it can't be added later.
+  - U5, the sound chip: look at this line first. JLC's sister shop LCSC had none left
+    on 22 December. If C107671 is short, search on that line for one of these and
+    pick it, in this order. All three fit and work the same:
+      C1520792  PCM5102APW   the same chip in other packing
+      C2667024  PCM5101APWR  a touch more noise, nothing you would hear
+      C131154   PCM5100APWR  the same again
   - J1 is C2906002, a plain 2x16 pin header with 2.0 mm pitch. If it is out of
     stock, C19191024 does the same job. Don't take a "box header" for J1: the
     cable's plug doesn't fit inside one.
+  - The line U1A,U1B (the two long sockets for the ESP32) may come up unticked,
+    with a note about several types of parts. Tick it.
   - Is any other part short? Don't pick a substitute. Send Claude a screenshot.
 
 5. The placement picture: compare it with debugboard-revB2-jlc-check.png
+  JLC's camera looks at the board from above its middle, so tall parts (pin headers,
+  the two long sockets, J8) look pushed outwards. That is right. Never move a part
+  by hand.
   1  J2 (front panel, right edge): ten legs in the middle of their ten pads, the
-     opening to the right.
+     opening to the right. Its front ends just before the board edge.
   2  J8 (green screw terminal, left edge): its arrows come in from the LEFT board
-     edge. Ignore its pin-1 dot.
+     edge. It may seem to hang over that edge a little.
   3  J1 (bottom edge): two rows of 16 pins inside the printed box. Either way
-     round is fine.
-  4  U3 and U9 (small, five legs): five legs on five pads, the dot next to the
-     small triangle printed on the board.
+     round is fine. If there is only a small chequered square, JLC has no drawing
+     of this part. That is fine too.
+  4  U3, U5, U6, U7, U8, U9 (the chips): the dot next to the small triangle printed
+     on the board. U3 and U9: five legs on five pads.
   5  D1, D2 and D6: + on the right. D3-D5 and D9-D16: + on top. If a LED shows a
-     dot instead of + and -, leave it as it is.
-  6  D7, D8 and D17-D28 (three legs): one leg on each pad.
+     dot instead of + and -, the dot must be where the picture shows the +.
+  6  D7, D8, D17-D28 and Q1-Q4 (three legs): one leg on each pad.
   JP2 may be drawn as a double block. That is only JLC's drawing.
   Something looks different? Don't pay. Send Claude a screenshot.
 
-6. The price
+6. The price, and the last page before the cart
   About the same as JLC's quote of 15 December for rev B:
     2 assembled  A$100 (US$65)      5 assembled  A$155 (US$100)
+  Product description (for customs): Research / Education / DIY / Entertainment, then
+  DIY. Leave the build time as it is. Save to cart: the cart must show the bare board
+  AND its assembly.
   Shipping and 10% GST come on top at checkout. JLC charges in US dollars, and
   coupons apply at the payment step.
 
@@ -66,6 +80,8 @@ Before you start
   JLC sends its own final placement and waits for your OK. Send that picture to
   Claude and answer JLC the same day: if nobody answers in time, JLC may build the
   board without your OK.
+  If JLC writes that parts sit close to the board edge and offers edge rails, say yes:
+  two strips that you snap off.
 
 ==================================================================================
 PCBWay or any other assembler  (use the other set, don't mix the two)
@@ -81,12 +97,11 @@ PCBWay or any other assembler  (use the other set, don't mix the two)
 ==================================================================================
 For both
 ==================================================================================
-Empty on purpose, and in neither set: J11, R38, R43, R48, R53, R75, R77, R79, R81,
-R83, R85, R87, R91, R93, R95.
+Empty on purpose, and in neither set: J11, R38, R43, R48, R53, R95.
 
 Checks on these files: KiCad's rule check finds 0 errors and 0 open connections. A
 wiring list rebuilt from the copper in the zip matches the schematic. Both parts
-lists and both placement files hold the same 186 parts.
+lists and both placement files hold the same 195 parts.
 
 What to buy besides the board (ESP32, amp cable, jumpers, mic, standoffs) and the
 steps for the first power-up are in the README:

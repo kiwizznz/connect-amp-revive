@@ -8,6 +8,11 @@ header) and a pin 1 arrow. There is no shroud on purpose: 2.0 mm box headers of 
 wide inside (Sullins SBH21, Adam Tech 2BHR), so that plug doesn't go in. Pads are 1.25 mm (0.8 mm drill),
 so a 0.25 mm track passes between two pads with 0.2 mm clearance.
 
+TerminalBlock_1x02_P5.08mm_Drill1.4mm: J8, KiCad's footprint for a two-way 5.08 mm screw terminal (Phoenix
+MKDS 1,5) with 1.4 mm holes instead of 1.3 mm. The terminal's drawing (KANGNEX WJ500V) couldn't be read, and 1.4 mm
+takes every pin these terminals come with (1.0 x 0.8 mm is 1.28 mm across the corners) even at JLCPCB's hole
+tolerance of -0.08 mm.
+
 ESP32-S3-DevKitC-1_Socket: two 1x22 2.54 mm female headers for a plug-in ESP32-S3-DevKitC-1 v1.1,
 22.86 mm (0.9 in) apart (Espressif's drawing: board 25.4 x 62.87 mm, each row 1.27 mm in from its long
 edge). Drawn in board orientation: pads 1-22 (the DevKit's J1) along the bottom row from the antenna
@@ -72,6 +77,19 @@ def amp_header_2x16():
     return m
 
 
+def screw_terminal():
+    name = "TerminalBlock_1x02_P5.08mm_Drill1.4mm"
+    m = pcbnew.FootprintLoad("/usr/share/kicad/footprints/TerminalBlock_Phoenix.pretty",
+                             "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal")
+    for p in m.Pads():
+        p.SetDrillSize(V(MM(1.4), MM(1.4)))
+    m.SetFPID(pcbnew.LIB_ID("debugboard", name))
+    m.SetValue(name)
+    m.SetDescription("Screw terminal, 2-way, 5.08 mm pitch, THT, 1.4 mm holes, wire entry on the side of the lower edge")
+    m.SetKeywords("screw terminal block 5.08mm 1x02")
+    return m
+
+
 def devkit_socket():
     m = pcbnew.FOOTPRINT(None)
     name = "ESP32-S3-DevKitC-1_Socket"
@@ -118,6 +136,7 @@ if __name__ == "__main__":
     lib = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "../kicad/debugboard.pretty")
     os.makedirs(lib, exist_ok=True)
     for m, fname in ((amp_header_2x16(), "PinHeader_2x16_P2.00mm_CablePlug"),
+                     (screw_terminal(), "TerminalBlock_1x02_P5.08mm_Drill1.4mm"),
                      (devkit_socket(), "ESP32-S3-DevKitC-1_Socket")):
         pcbnew.FootprintSave(lib, m)
         f = os.path.join(lib, fname + ".kicad_mod")

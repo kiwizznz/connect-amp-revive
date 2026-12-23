@@ -6450,7 +6450,7 @@
       (justify left top))
     (uuid "656a5799-120b-57fd-98df-191973e10608"))
   (text
-    "U8 runs on 5V; its TTL-level inputs take the expander's / ESP32's 3.3 V logic.\nChannels 1A/1Y: drive-high drivers DH1-DH4. 1k in series limits current into a shorted or\nmis-patched line (5 mA). Into J1-29 (~110k to amp ground) the line sits at ~4.9 V.\n1OE comes from the expander and has a pull-up, so DH1-DH4 are high-Z until firmware\nenables them; then each drives high or low. A line left high-Z can also be read back.\nChannels 2A/2Y: the four front-panel LEDs, PWM from GPIO39/40/41/42 through 470R\n(white LED ~2.9 V needs more than 3.3 V). 100k pull-downs keep every input low at boot."
+    "U8 runs on 5V; its TTL-level inputs take the expander's / ESP32's 3.3 V logic.\nChannels 1A/1Y: drive-high drivers DH1-DH4. 1k in series limits current into a shorted or\nmis-patched line (5 mA). Into J1-29 (~110k to amp ground) the line sits at ~4.9 V.\n1OE comes from the expander and has a pull-up, so DH1-DH4 are high-Z until firmware\nenables them; then each drives high or low. A line left high-Z can also be read back.\nChannels 2A/2Y: the four front-panel LEDs, PWM from GPIO39/40/41/42 through 470R\n(white LED ~2.9 V needs more than 3.3 V). Pull-downs keep every input low at boot; R70 is 10k,\nbecause GPIO39 (red) starts with the ESP32's own ~45k pull-up on."
     (at 185.42 220.98 0)
     (effects
       (font
@@ -9980,7 +9980,7 @@
         (justify left)))
     (property
       "Value"
-      "100k"
+      "10k"
       (at 264.16 191.77 0)
       (effects
         (font
@@ -10006,7 +10006,7 @@
         hide))
     (property
       "LCSC"
-      "C25803"
+      "C25804"
       (at 261.62 190.5 0)
       (effects
         (font

@@ -3896,7 +3896,7 @@
           (size 1.27 1.27))
         hide)))
   (text
-    "GPIO3 (ADC1_CH2); default J1-21; R89 fitted (100k: bias for the J1-21 thermistor)"
+    "GPIO3 (ADC1_CH2); default J1-21; R89 100k: bias for the J1-21 thermistor"
     (at 109.22 156.58 0)
     (effects
       (font
@@ -5354,7 +5354,7 @@
           (size 1.27 1.27))
         hide)))
   (text
-    "expander P1_5 (digital); default J1-30; R98 fitted (10k: J1-30 is an open-collector output)"
+    "expander P1_5 (digital); default J1-30; R98 10k: J1-30 is an open-collector output"
     (at 109.22 227.7 0)
     (effects
       (font
@@ -5362,7 +5362,7 @@
       (justify left top))
     (uuid "b41890a1-675b-541b-8e45-27e97ac82571"))
   (text
-    "Input channels: 20k series + BAT54S clamp, like the breadboard rig"
+    "Input channels: 20k series + BAT54S clamp + 1 nF"
     (at 25.4 15.24 0)
     (effects
       (font
@@ -5371,7 +5371,7 @@
       (justify left top))
     (uuid "2d27f5ee-0bfa-5acb-9917-d1ff6a5eabc7"))
   (text
-    "Each channel: R76-style 20k limits current into the clamp (D17) to < 0.2 mA, so 5V lines\n(J1-1/2 have 13.8k pull-ups to 5V) are safe. Firmware switches the ESP32's own pull-up/pull-down\n(~45k) and reads the ADC: weak vs strong levels, as on the rig. IN1-IN10 use ADC1 (GPIO1-10, in the\norder that routes cleanly to the DevKit's pins); ADC2 stops while Wi-Fi is on. IN11/IN12: expander inputs.\nPull-up pads on every channel (empty, except IN8 and IN12). 1nF at every ADC pin (fitted): it keeps Wi-Fi\nRF picked up by the cable out of the clamp diodes and the ADC. IN11/IN12: 100k and 1M pull-downs, because\nthe TCA6416A has no internal pulls (a pulled jumper would leave the input floating)."
+    "Each channel: R76-style 20k limits current into the clamp (D17) to < 0.2 mA, so 5V lines\n(J1-1/2 have 13.8k pull-ups to 5V) are safe. Firmware switches the ESP32's own pull-up/pull-down\n(~45k) and reads the ADC: weak vs strong levels, as on the rig. IN1-IN10 use ADC1 (GPIO1-10, in the\norder that routes cleanly to the DevKit's pins); ADC2 stops while Wi-Fi is on. IN11/IN12: expander inputs.\n1M pull-ups: an open input rests at about 3 V, not in the 1.4-2.0 V band that Espressif wants ADC pins kept\nout of while the chip starts. 1nF at every ADC pin keeps Wi-Fi RF picked up by the cable out of the clamp\ndiodes and the ADC. IN11/IN12: 100k and 1M pull-downs, because the TCA6416A has no internal pulls."
     (at 25.4 248.92 0)
     (effects
       (font
@@ -6473,7 +6473,7 @@
     (unit 1)
     (in_bom yes)
     (on_board yes)
-    (dnp yes)
+    (dnp no)
     (uuid "af444d33-8f01-506a-821e-65e952637f34")
     (property
       "Reference"
@@ -6485,7 +6485,7 @@
         (justify left)))
     (property
       "Value"
-      "10k"
+      "1M"
       (at 40.64 26.67 0)
       (effects
         (font
@@ -6511,7 +6511,7 @@
         hide))
     (property
       "LCSC"
-      "C25804"
+      "C22935"
       (at 38.1 25.4 0)
       (effects
         (font
@@ -6732,7 +6732,7 @@
     (unit 1)
     (in_bom yes)
     (on_board yes)
-    (dnp yes)
+    (dnp no)
     (uuid "9029883e-dc3b-55a9-82ae-21d9ccf9f002")
     (property
       "Reference"
@@ -6744,7 +6744,7 @@
         (justify left)))
     (property
       "Value"
-      "10k"
+      "1M"
       (at 40.64 44.45 0)
       (effects
         (font
@@ -6770,7 +6770,7 @@
         hide))
     (property
       "LCSC"
-      "C25804"
+      "C22935"
       (at 38.1 43.18 0)
       (effects
         (font
@@ -6991,7 +6991,7 @@
     (unit 1)
     (in_bom yes)
     (on_board yes)
-    (dnp yes)
+    (dnp no)
     (uuid "29ad8b05-b033-5a4e-878d-ae7f94b41d8f")
     (property
       "Reference"
@@ -7003,7 +7003,7 @@
         (justify left)))
     (property
       "Value"
-      "10k"
+      "1M"
       (at 40.64 62.23 0)
       (effects
         (font
@@ -7029,7 +7029,7 @@
         hide))
     (property
       "LCSC"
-      "C25804"
+      "C22935"
       (at 38.1 60.96 0)
       (effects
         (font
@@ -7250,7 +7250,7 @@
     (unit 1)
     (in_bom yes)
     (on_board yes)
-    (dnp yes)
+    (dnp no)
     (uuid "9864583c-f490-5bd2-aa29-354939a67d87")
     (property
       "Reference"
@@ -7262,7 +7262,7 @@
         (justify left)))
     (property
       "Value"
-      "10k"
+      "1M"
       (at 40.64 80.01 0)
       (effects
         (font
@@ -7288,7 +7288,7 @@
         hide))
     (property
       "LCSC"
-      "C25804"
+      "C22935"
       (at 38.1 78.74 0)
       (effects
         (font
@@ -7509,7 +7509,7 @@
     (unit 1)
     (in_bom yes)
     (on_board yes)
-    (dnp yes)
+    (dnp no)
     (uuid "b9fa324c-7ace-5d30-9929-51ce3d9de296")
     (property
       "Reference"
@@ -7521,7 +7521,7 @@
         (justify left)))
     (property
       "Value"
-      "10k"
+      "1M"
       (at 40.64 97.79 0)
       (effects
         (font
@@ -7547,7 +7547,7 @@
         hide))
     (property
       "LCSC"
-      "C25804"
+      "C22935"
       (at 38.1 96.52 0)
       (effects
         (font
@@ -7768,7 +7768,7 @@
     (unit 1)
     (in_bom yes)
     (on_board yes)
-    (dnp yes)
+    (dnp no)
     (uuid "1297a290-f3a6-5a66-8dc7-6e835ceb2c81")
     (property
       "Reference"
@@ -7780,7 +7780,7 @@
         (justify left)))
     (property
       "Value"
-      "10k"
+      "1M"
       (at 40.64 115.57 0)
       (effects
         (font
@@ -7806,7 +7806,7 @@
         hide))
     (property
       "LCSC"
-      "C25804"
+      "C22935"
       (at 38.1 114.3 0)
       (effects
         (font
@@ -8027,7 +8027,7 @@
     (unit 1)
     (in_bom yes)
     (on_board yes)
-    (dnp yes)
+    (dnp no)
     (uuid "fe515f85-3f59-5f1a-9bb8-35aad6fac15a")
     (property
       "Reference"
@@ -8039,7 +8039,7 @@
         (justify left)))
     (property
       "Value"
-      "10k"
+      "1M"
       (at 40.64 133.35 0)
       (effects
         (font
@@ -8065,7 +8065,7 @@
         hide))
     (property
       "LCSC"
-      "C25804"
+      "C22935"
       (at 38.1 132.08 0)
       (effects
         (font
@@ -8545,7 +8545,7 @@
     (unit 1)
     (in_bom yes)
     (on_board yes)
-    (dnp yes)
+    (dnp no)
     (uuid "a28d3c3f-7374-5d56-a2fe-80a03cc6ae52")
     (property
       "Reference"
@@ -8557,7 +8557,7 @@
         (justify left)))
     (property
       "Value"
-      "10k"
+      "1M"
       (at 40.64 168.91 0)
       (effects
         (font
@@ -8583,7 +8583,7 @@
         hide))
     (property
       "LCSC"
-      "C25804"
+      "C22935"
       (at 38.1 167.64 0)
       (effects
         (font
@@ -8804,7 +8804,7 @@
     (unit 1)
     (in_bom yes)
     (on_board yes)
-    (dnp yes)
+    (dnp no)
     (uuid "cb6b6cc5-6455-5468-8783-7eb7fd5efcea")
     (property
       "Reference"
@@ -8816,7 +8816,7 @@
         (justify left)))
     (property
       "Value"
-      "10k"
+      "1M"
       (at 40.64 186.69 0)
       (effects
         (font
@@ -8842,7 +8842,7 @@
         hide))
     (property
       "LCSC"
-      "C25804"
+      "C22935"
       (at 38.1 185.42 0)
       (effects
         (font

@@ -128,7 +128,7 @@ def row_angle(m, nums):
     # two rows (odd/even numbering) when some pad is off pin 1's line in both x and y
     rows2 = any(abs(pads[n].x - pads[first].x) > 1000 and abs(pads[n].y - pads[first].y) > 1000 for n in nums)
     a, c = pads[first], pads[str(int(first) + (2 if rows2 else 1))]
-    half = 180 if "TerminalBlock_Phoenix_MKDS" in m.GetFPID().GetLibItemName().wx_str() else 0
+    half = 180 if "TerminalBlock" in m.GetFPID().GetLibItemName().wx_str() else 0
     return (math.degrees(math.atan2(-(c.y - a.y), c.x - a.x)) + half) % 360
 
 

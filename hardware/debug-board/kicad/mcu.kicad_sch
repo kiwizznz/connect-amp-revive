@@ -3337,7 +3337,7 @@
       (justify left top))
     (uuid "b5919214-f14e-5182-b819-4378cf6c8896"))
   (text
-    "Pressing RESET on the DevKit (or the auto-reset before\nflashing) also resets the expander, so every driver lets go.\nR12 holds the expander in reset when no DevKit is plugged in.\nR11 keeps the DevKit's EN high (it can still boot) when\nthis board is unpowered; C6 filters glitches."
+    "Pressing RESET on the DevKit, or flashing it through its UART\nport, also resets the expander, so every driver lets go.\n(Flashing through its other USB port doesn't.)\nR12 holds the expander in reset when no DevKit is plugged in.\nR11 keeps the DevKit's EN high (it can still boot) when\nthis board is unpowered; C6 filters glitches."
     (at 25.4 111.76 0)
     (effects
       (font

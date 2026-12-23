@@ -9174,7 +9174,7 @@
         (justify left)))
     (property
       "Footprint"
-      "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+      "debugboard:TerminalBlock_1x02_P5.08mm_Drill1.4mm"
       (at 368.3 205.74 0)
       (effects
         (font

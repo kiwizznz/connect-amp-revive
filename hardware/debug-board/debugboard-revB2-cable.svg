@@ -1,4 +1,4 @@
-<svg xmlns='http://www.w3.org/2000/svg' width='1800' height='1060' viewBox='0 0 1800 1060'><rect width='100%' height='100%' fill='white'/>
+<svg xmlns='http://www.w3.org/2000/svg' width='1800' height='1390' viewBox='0 0 1800 1390'><rect width='100%' height='100%' fill='white'/>
 <text x='40' y='52' font-family='DejaVu Sans, Arial, sans-serif' font-size='26' text-anchor='start' font-weight='bold' fill='#1a1a1a'>Amp cable for the debug board: 25 wires, the same hole number in both plugs</text>
 <text x='40' y='84' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='start' font-weight='normal' fill='#555'>Lay the two plugs side by side, wire side towards you, key at the bottom. That is how they are drawn here.</text>
 <text x='456.0' y='144' font-family='DejaVu Sans, Arial, sans-serif' font-size='19' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>Plug A: goes on the amp's header</text>
@@ -187,12 +187,13 @@
 <text x='118' y='807' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='start' font-weight='normal' fill='#1a1a1a'>audio: 12 right, 14 left</text>
 <rect x='80' y='818' width='24' height='24' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='2'/>
 <text x='118' y='837' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='start' font-weight='normal' fill='#1a1a1a'>signals: the other 16</text>
-<rect x='60' y='865' width='820' height='160' rx='8' fill='none' stroke='#888' stroke-width='1.5'/>
+<rect x='60' y='865' width='820' height='190' rx='8' fill='none' stroke='#888' stroke-width='1.5'/>
 <text x='80' y='895' font-family='DejaVu Sans, Arial, sans-serif' font-size='18' text-anchor='start' font-weight='bold' fill='#1a1a1a'>Parts</text>
 <text x='80' y='924' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>25 leads: Molex 79758-1096 (0797581096), 300 mm, a crimped contact on both ends</text>
-<text x='80' y='951' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>2 plugs: Molex 51110-3251 (0511103251), 32-way housing with centre key</text>
-<text x='80' y='978' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Buy 35 leads and 3 plugs, so a slip doesn't stop you. No crimping, no soldering.</text>
-<text x='80' y='1005' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>First measure the amp's header: 4.9 mm or more between its two long walls.</text>
+<text x='80' y='950' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>2 plugs: Molex 51110-3251 (0511103251), 32-way housing with centre key</text>
+<text x='80' y='976' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Buy 35 leads and 3 plugs, so a slip doesn't stop you. No crimping, no soldering.</text>
+<text x='80' y='1002' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Before you buy: the amp's header must be 4.9 mm or more wide inside, at its rim.</text>
+<text x='80' y='1028' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Before you fill a plug: push it empty into the amp's header. It has to go all the way in.</text>
 <rect x='930' y='545' width='810' height='260' rx='6' fill='#2e7d4a' stroke='#1d5535' stroke-width='2'/>
 <text x='950' y='579' font-family='DejaVu Sans, Arial, sans-serif' font-size='18' text-anchor='start' font-weight='bold' fill='white'>Plug B on the debug board, seen from above</text>
 <polyline points='1073.4,637.6 1596.6,637.6 1596.6,722.4 1363.8,722.4 1363.8,735.2 1306.2,735.2 1306.2,722.4 1073.4,722.4 1073.4,637.6' fill='none' stroke='white' stroke-width='3'/>
@@ -236,13 +237,106 @@
 <text x='1335.0' y='791' font-family='DejaVu Sans, Arial, sans-serif' font-size='14' text-anchor='middle' font-weight='normal' fill='white'>board edge</text>
 <polyline points='936,800 1734,800' fill='none' stroke='white' stroke-width='2' stroke-dasharray='10,8'/>
 <text x='930' y='836' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>The plug sits inside the printed box with its key over the printed tab, and no pin is left outside it.</text>
-<text x='930' y='860' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>J1 has no walls to guide it: check it, then tie or glue it down and leave it on.</text>
+<text x='930' y='860' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>J1 has no walls to guide it: check it, then fix it with hot glue and leave it on.</text>
 <text x='930' y='884' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>From then on unplug only plug A, at the amp.</text>
-<rect x='930' y='905' width='810' height='120' rx='8' fill='none' stroke='#888' stroke-width='1.5'/>
+<rect x='930' y='905' width='810' height='150' rx='8' fill='none' stroke='#888' stroke-width='1.5'/>
 <text x='950' y='935' font-family='DejaVu Sans, Arial, sans-serif' font-size='18' text-anchor='start' font-weight='bold' fill='#1a1a1a'>Filling the plugs</text>
-<text x='950' y='963' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Push each contact in from the wire side until it clicks, then tug it. Expect the upper row to want it</text>
-<text x='950' y='985' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>turned half a turn from the lower row. Ignore any 1 moulded on the plug: go by this picture.</text>
-<text x='950' y='1007' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Then check every wire with a meter before the cable goes near the amp (README, first power-up).</text>
-<text x='1740' y='1041' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#777'>connect-amp-revive, debug board rev B2, 2026-12-23</text>
-<rect x='10' y='10' width='1780' height='1040' rx='0' fill='none' stroke='#999' stroke-width='1.5'/>
+<text x='950' y='963' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>All leads are black, so do one lead at a time: hole 1 of plug A, hole 1 of plug B, then the next number.</text>
+<text x='950' y='986' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Push each contact in from the wire side until it clicks, then tug it. Expect the upper row to want it</text>
+<text x='950' y='1009' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>turned half a turn from the lower row. Ignore any 1 moulded on the plug: go by this picture.</text>
+<text x='950' y='1032' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Wrong hole? Press the contact's small metal tongue in with a needle and pull the lead out.</text>
+<polyline points='40,1090 1760,1090' fill='none' stroke='#bbb' stroke-width='1.5'/>
+<text x='60' y='1150' font-family='DejaVu Sans, Arial, sans-serif' font-size='19' text-anchor='start' font-weight='bold' fill='#1a1a1a'>To test the cable, look at the FRONT of plug A, key on top</text>
+<text x='60' y='1176' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#555'>The front is the side that goes on the pins. Seen from there, hole 1 is at the top left.</text>
+<rect x='60' y='1216' width='792' height='124' rx='4' fill='#efe7d6' stroke='#1a1a1a' stroke-width='3'/>
+<rect x='413.0' y='1193.5' width='86' height='24' rx='0' fill='#efe7d6' stroke='#1a1a1a' stroke-width='3'/>
+<text x='456.0' y='1212' font-family='DejaVu Sans, Arial, sans-serif' font-size='14' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>KEY</text>
+<rect x='77.0' y='1234.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='96.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>1</text>
+<rect x='77.0' y='1284.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='96.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>2</text>
+<rect x='125.0' y='1234.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='144.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>3</text>
+<rect x='125.0' y='1284.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='144.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>4</text>
+<rect x='173.0' y='1234.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='192.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>5</text>
+<rect x='173.0' y='1284.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='192.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>6</text>
+<rect x='221.0' y='1234.0' width='38' height='38' rx='4' fill='#c00000' stroke='#c00000' stroke-width='1.5'/>
+<text x='240.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>7</text>
+<rect x='221.0' y='1284.0' width='38' height='38' rx='4' fill='#c00000' stroke='#c00000' stroke-width='1.5'/>
+<text x='240.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>8</text>
+<rect x='269.0' y='1234.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='275.0,1240.0 301.0,1266.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='275.0,1266.0 301.0,1240.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='288.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>9</text>
+<rect x='269.0' y='1284.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='275.0,1290.0 301.0,1316.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='275.0,1316.0 301.0,1290.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='288.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>10</text>
+<rect x='317.0' y='1234.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='336.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>11</text>
+<rect x='317.0' y='1284.0' width='38' height='38' rx='4' fill='#1e8e3e' stroke='#1e8e3e' stroke-width='1.5'/>
+<text x='336.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>12</text>
+<rect x='365.0' y='1234.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='384.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>13</text>
+<rect x='365.0' y='1284.0' width='38' height='38' rx='4' fill='#1e8e3e' stroke='#1e8e3e' stroke-width='1.5'/>
+<text x='384.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>14</text>
+<rect x='413.0' y='1234.0' width='38' height='38' rx='4' fill='#7a7a7a' stroke='#7a7a7a' stroke-width='1.5'/>
+<text x='432.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>15</text>
+<rect x='413.0' y='1284.0' width='38' height='38' rx='4' fill='#7a7a7a' stroke='#7a7a7a' stroke-width='1.5'/>
+<text x='432.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>16</text>
+<rect x='461.0' y='1234.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='480.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>17</text>
+<rect x='461.0' y='1284.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='480.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>18</text>
+<rect x='509.0' y='1234.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='515.0,1240.0 541.0,1266.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='515.0,1266.0 541.0,1240.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='528.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>19</text>
+<rect x='509.0' y='1284.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='515.0,1290.0 541.0,1316.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='515.0,1316.0 541.0,1290.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='528.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>20</text>
+<rect x='557.0' y='1234.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='576.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>21</text>
+<rect x='557.0' y='1284.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='576.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>22</text>
+<rect x='605.0' y='1234.0' width='38' height='38' rx='4' fill='#222222' stroke='#222222' stroke-width='1.5'/>
+<text x='624.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>23</text>
+<rect x='605.0' y='1284.0' width='38' height='38' rx='4' fill='#222222' stroke='#222222' stroke-width='1.5'/>
+<text x='624.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>24</text>
+<rect x='653.0' y='1234.0' width='38' height='38' rx='4' fill='#222222' stroke='#222222' stroke-width='1.5'/>
+<text x='672.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>25</text>
+<rect x='653.0' y='1284.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='659.0,1290.0 685.0,1316.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='659.0,1316.0 685.0,1290.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='672.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>26</text>
+<rect x='701.0' y='1234.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='707.0,1240.0 733.0,1266.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='707.0,1266.0 733.0,1240.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='720.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>27</text>
+<rect x='701.0' y='1284.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='707.0,1290.0 733.0,1316.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='707.0,1316.0 733.0,1290.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='720.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>28</text>
+<rect x='749.0' y='1234.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='768.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>29</text>
+<rect x='749.0' y='1284.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='768.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>30</text>
+<rect x='797.0' y='1234.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='816.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>31</text>
+<rect x='797.0' y='1284.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='816.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>32</text>
+<text x='930' y='1150' font-family='DejaVu Sans, Arial, sans-serif' font-size='18' text-anchor='start' font-weight='bold' fill='#1a1a1a'>Test before the cable goes near the amp</text>
+<text x='930' y='1178' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Plug B on J1, nothing powered, no jumpers, meter on beep.</text>
+<text x='930' y='1204' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>One probe in a hole of plug A, the other probe on the board:</text>
+<text x='930' y='1230' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>1-6, 11-14, 17, 18, 21, 22, 29-32: the J4 pin with the same number (printed above it).</text>
+<text x='930' y='1256' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>7: the round pad AMP5V.  23 and 24: a GND pad.  15 and 16: JP2's left pin.</text>
+<text x='930' y='1282' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>8 and 25 don't beep. Meter on diode, red probe in 8, black in 25: the white OK LED glows faintly.</text>
+<text x='930' y='1308' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>No beep between a hole and its neighbours, except 15 with 16 and 23 with 24.</text>
+<text x='930' y='1334' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>A resistor's leg (about 0.5 mm thick) held to the probe reaches into the holes.</text>
+<text x='1740' y='1371' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#777'>connect-amp-revive, debug board rev B2, 2026-12-23</text>
+<rect x='10' y='10' width='1780' height='1370' rx='0' fill='none' stroke='#999' stroke-width='1.5'/>
 </svg>

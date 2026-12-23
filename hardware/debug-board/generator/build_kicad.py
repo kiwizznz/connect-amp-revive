@@ -41,7 +41,7 @@ TP_FP = "TestPoint:TestPoint_Pad_D1.5mm"
 FP_J1 = "debugboard:PinHeader_2x16_P2.00mm_CablePlug"   # generator/footprints.py
 FP_J2 = "Connector_Molex:Molex_PicoBlade_53261-1071_1x10-1MP_P1.25mm_Horizontal"
 FP_DEVKIT = "debugboard:ESP32-S3-DevKitC-1_Socket"   # generator/footprints.py
-FP_TERM = "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+FP_TERM = "debugboard:TerminalBlock_1x02_P5.08mm_Drill1.4mm"
 
 
 def HDR(n):
@@ -398,8 +398,9 @@ def sheet_mcu():
     s.PW((cr, 2), "GND")
     s.text((25.4, 66.04), "Expander reset follows the DevKit's RESET", 1.524, True)
     s.text((25.4, 111.76),
-           f"Pressing RESET on the DevKit (or the auto-reset before\n"
-           f"flashing) also resets the expander, so every driver lets go.\n"
+           f"Pressing RESET on the DevKit, or flashing it through its UART\n"
+           f"port, also resets the expander, so every driver lets go.\n"
+           f"(Flashing through its other USB port doesn't.)\n"
            f"{rd.ref} holds the expander in reset when no DevKit is plugged in.\n"
            f"{r.ref} keeps the DevKit's EN high (it can still boot) when\n"
            f"this board is unpowered; {cr.ref} filters glitches.", 1.27)
@@ -784,8 +785,10 @@ def sheet_drivers():
     # input pull-downs
     for i, (a_, y_, cnet, onet, rv) in enumerate(D.AHCT):
         x = 190.5 + i * 10.16
-        rr = R(s, "100k", x, 190.5)
+        rr = R(s, D.AHCT_PULLDOWN.get(cnet, D.AHCT_PULLDOWN_DEFAULT), x, 190.5)
         s.stub(rr, 1, cnet, L=3.81)
+        if cnet in D.AHCT_PULLDOWN:
+            red_pd = rr.ref
         s.PW((rr, 2), "GND")
     # indicator LEDs for the drive-high controls
     for i in range(4):
@@ -799,7 +802,8 @@ def sheet_drivers():
            f"1OE comes from the expander and has a pull-up, so DH1-DH4 are high-Z until firmware\n"
            f"enables them; then each drives high or low. A line left high-Z can also be read back.\n"
            f"Channels 2A/2Y: the four front-panel LEDs, PWM from GPIO39/40/41/42 through 470R\n"
-           f"(white LED ~2.9 V needs more than 3.3 V). 100k pull-downs keep every input low at boot.", 1.27)
+           f"(white LED ~2.9 V needs more than 3.3 V). Pull-downs keep every input low at boot; {red_pd} is 10k,\n"
+           f"because GPIO39 (red) starts with the ESP32's own ~45k pull-up on.", 1.27)
     return s
 
 
@@ -851,20 +855,20 @@ def sheet_inputs():
         s.L(e, f"{name}_S", 0)
         dest = f"GPIO{where} (ADC1_CH{where - 1})" if kind == "gpio" else f"expander {where} (digital)"
         note = f"{dest}; default J1-{by_func[name]}"
-        if fitted:
-            note += f"; {pu.ref} fitted ({pval}: {why})"
+        if why:
+            note += f"; {pu.ref} {pval}: {why}"
         s.text((x0 + 78.74, y - 0.9), note, 1.27)
         rows.append((pu, rs, dc, cf))
     pu, rs, dc, cf = rows[0]
-    s.text((25.4, 15.24), "Input channels: 20k series + BAT54S clamp, like the breadboard rig", 2.0, True)
+    s.text((25.4, 15.24), "Input channels: 20k series + BAT54S clamp + 1 nF", 2.0, True)
     s.text((25.4, 248.92),
            f"Each channel: {rs.ref}-style 20k limits current into the clamp ({dc.ref}) to < 0.2 mA, so 5V lines\n"
            f"(J1-1/2 have 13.8k pull-ups to 5V) are safe. Firmware switches the ESP32's own pull-up/pull-down\n"
            f"(~45k) and reads the ADC: weak vs strong levels, as on the rig. IN1-IN10 use ADC1 (GPIO1-10, in the\n"
            f"order that routes cleanly to the DevKit's pins); ADC2 stops while Wi-Fi is on. IN11/IN12: expander inputs.\n"
-           f"Pull-up pads on every channel (empty, except IN8 and IN12). 1nF at every ADC pin (fitted): it keeps Wi-Fi\n"
-           f"RF picked up by the cable out of the clamp diodes and the ADC. IN11/IN12: 100k and 1M pull-downs, because\n"
-           f"the TCA6416A has no internal pulls (a pulled jumper would leave the input floating).", 1.27)
+           f"1M pull-ups: an open input rests at about 3 V, not in the 1.4-2.0 V band that Espressif wants ADC pins kept\n"
+           f"out of while the chip starts. 1nF at every ADC pin keeps Wi-Fi RF picked up by the cable out of the clamp\n"
+           f"diodes and the ADC. IN11/IN12: 100k and 1M pull-downs, because the TCA6416A has no internal pulls.", 1.27)
 
     # front panel J2 + parallel 2.54 header
     j2 = s.P("debugboard:J2_FrontPanel_10", "J", "PicoBlade 10-pin", FP_J2, 228.6, 76.2, ref="J2",

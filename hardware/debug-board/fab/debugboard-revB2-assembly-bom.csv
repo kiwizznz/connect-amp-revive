@@ -19,7 +19,7 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package/Footpr
 18,J4,1,BOOMELE,2.54-1*20P,"Test row: 2.54 mm 1x20 pin header, vertical, THT",PinHeader_1x20_P2.54mm_Vertical,THT,Through-hole: please fit and solder,C50981
 19,J5,1,BOOMELE,2.54-1x6P,"Spare drivers: 2.54 mm 1x6 pin header, vertical, THT",PinHeader_1x06_P2.54mm_Vertical,THT,Through-hole: please fit and solder,C37208
 20,J7,1,Ckmtw (Shenzhen Cankemeng),B-2100S08P-B110,"Expansion: 2.54 mm 2x4 pin header, vertical, THT",PinHeader_2x04_P2.54mm_Vertical,THT,Through-hole: please fit and solder,C124386
-21,J8,1,KANGNEX,WJ500V-5.08-2P,"SENSE (L+, R+): 2-pin 5.08 mm screw terminal, THT","TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",THT,Through-hole: please fit and solder,C8465
+21,J8,1,KANGNEX,WJ500V-5.08-2P,"SENSE (L+, R+): 2-pin 5.08 mm screw terminal, THT",TerminalBlock_1x02_P5.08mm_Drill1.4mm,THT,Through-hole: please fit and solder,C8465
 22,J9,1,BOOMELE,2.54-1x6P,"I2S mic (INMP441 module): 2.54 mm 1x6 pin header, vertical, THT",PinHeader_1x06_P2.54mm_Vertical,THT,Through-hole: please fit and solder,C37208
 23,J10,1,BOOMELE,2.54-1*10P,"Front panel (2.54 mm): 2.54 mm 1x10 pin header, vertical, THT",PinHeader_1x10_P2.54mm_Vertical,THT,Through-hole: please fit and solder,C57369
 24,JP1,1,BOOMELE,2.54-1*3P,"5V source: AMP | ESP USB: 2.54 mm 1x3 pin header, vertical, THT",PinHeader_1x03_P2.54mm_Vertical,THT,Through-hole: please fit and solder,C49257
@@ -28,14 +28,14 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package/Footpr
 27,"R1,R4,R18,R21,R39,R44,R49,R54,R55,R56,R57,R58,R71,R72,R73,R74,R102,R104,R106",19,UNI-ROYAL,0603WAF1001T5E,Resistor 1k 1% 0.1W 0603,R_0603_1608Metric,SMD,,C21190
 28,"R2,R3",2,UNI-ROYAL,0603WAF2201T5E,Resistor 2.2k 1% 0.1W 0603,R_0603_1608Metric,SMD,,C4190
 29,"R5,R6,R7,R8,R9,R10,R23",7,UNI-ROYAL,0603WAF330JT5E,Resistor 33R 1% 0.1W 0603,R_0603_1608Metric,SMD,,C23140
-30,"R11,R16,R30,R36,R41,R46,R51,R63,R64,R65,R66,R67,R68,R69,R70,R89,R97",17,UNI-ROYAL,0603WAF1003T5E,Resistor 100k 1% 0.1W 0603,R_0603_1608Metric,SMD,,C25803
-31,"R12,R100",2,UNI-ROYAL,0603WAF1004T5E,Resistor 1M 1% 0.1W 0603,R_0603_1608Metric,SMD,,C22935
+30,"R11,R16,R30,R36,R41,R46,R51,R63,R64,R65,R66,R67,R68,R69,R89,R97",16,UNI-ROYAL,0603WAF1003T5E,Resistor 100k 1% 0.1W 0603,R_0603_1608Metric,SMD,,C25803
+31,"R12,R75,R77,R79,R81,R83,R85,R87,R91,R93,R100",11,UNI-ROYAL,0603WAF1004T5E,Resistor 1M 1% 0.1W 0603,R_0603_1608Metric,SMD,,C22935
 32,"R17,R20,R59,R60,R61,R62",6,UNI-ROYAL,0603WAF4700T5E,Resistor 470R 1% 0.1W 0603,R_0603_1608Metric,SMD,,C23179
 33,"R19,R22",2,UNI-ROYAL,0603WAF1501T5E,Resistor 1.5k 1% 0.1W 0603,R_0603_1608Metric,SMD,,C22843
 34,"R24,R25,R27,R28",4,UNI-ROYAL,0603WAF1502T5E,Resistor 15k 1% 0.1W 0603,R_0603_1608Metric,SMD,,C22809
 35,"R26,R29",2,UNI-ROYAL,1206W4F1003T5E,Resistor 100k 1% 0.25W 200V 1206,R_1206_3216Metric,SMD,,C17900
 36,"R31,R32",2,UNI-ROYAL,0603WAF4701T5E,Resistor 4.7k 1% 0.1W 0603,R_0603_1608Metric,SMD,,C23162
-37,"R33,R34,R98,R101,R103,R105",6,UNI-ROYAL,0603WAF1002T5E,Resistor 10k 1% 0.1W 0603,R_0603_1608Metric,SMD,,C25804
+37,"R33,R34,R70,R98,R101,R103,R105",7,UNI-ROYAL,0603WAF1002T5E,Resistor 10k 1% 0.1W 0603,R_0603_1608Metric,SMD,,C25804
 38,"R35,R40,R45,R50",4,UNI-ROYAL,0603WAF1000T5E,Resistor 100R 1% 0.1W 0603,R_0603_1608Metric,SMD,,C22775
 39,"R37,R42,R47,R52",4,UNI-ROYAL,0603WAF2200T5E,Resistor 220R 1% 0.1W 0603,R_0603_1608Metric,SMD,,C22962
 40,"R76,R78,R80,R82,R84,R86,R88,R90,R92,R94,R96,R99",12,UNI-ROYAL,0603WAF2002T5E,Resistor 20k 1% 0.1W 0603,R_0603_1608Metric,SMD,,C4184

@@ -265,7 +265,7 @@ for a_, y_, cnet, onet, rv in D.AHCT:
     expect(AH, bn[a_], cnet)
     expect(AH, bn[y_], onet + "_B")
     between(onet + "_B", onet, rv)
-    between(cnet, "GND", "100k")
+    between(cnet, "GND", D.AHCT_PULLDOWN.get(cnet, D.AHCT_PULLDOWN_DEFAULT))
 # pull-low drivers: control -> 100R -> gate (100k to GND) -> 2N7002, drain -> 220R -> output
 for i in range(1, 5):
     ctl, out = f"PL{i}_CTL", f"PL{i}"

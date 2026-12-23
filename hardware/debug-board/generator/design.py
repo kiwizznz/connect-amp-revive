@@ -79,13 +79,18 @@ INPUT_GPIO = {1: 1, 2: 2, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 3, 9: 9, 10: 10}
 INPUTS = {f"IN{i}": ("gpio", g) for i, g in INPUT_GPIO.items()}
 INPUTS["IN11"] = ("exp", "P1_4")
 INPUTS["IN12"] = ("exp", "P1_5")
-# Pull-ups to +3V3 on the line side of the 20k: a 10k pad on every channel, empty except for these two.
-# IN8: 100k, not 10k. J1-21 is ~8.9k to ground, so 10k would hold the ADC pin at 1.6 V, inside the
-# 1.4-2.0 V band that Espressif's datasheet wants ADC pins kept out of while the chip starts.
+# Pull-ups to +3V3 on the line side of the 20k. Espressif's hardware guidelines want every ADC pin of the
+# ESP32-S3 at or below 1.4 V or above 2.0 V while the chip starts.
+# IN1-IN7, IN9, IN10: 1M. An open input would otherwise rest where the leakage of its two clamp diodes
+# balances, near 1.65 V. With 1M it rests at about 3 V. 1M is too weak to disturb a line of the amp
+# (3.3 uA), and the ESP32's own 45k pull-down still wins against it.
+# IN8: 100k, not 10k. J1-21 is ~8.9k to ground, so 10k would hold the ADC pin at 1.6 V.
 # IN12: J1-30 is an open-collector output on the amp side, so it needs a pull-up to ever read high.
-INPUT_PULLUP_FITTED = {"IN8": ("100k", "bias for the J1-21 thermistor"),
+# IN11: an expander input with a pull-down; its pad stays empty.
+INPUT_PULLUP_FITTED = {**{f"IN{i}": ("1M", "") for i in (1, 2, 3, 4, 5, 6, 7, 9, 10)},
+                       "IN8": ("100k", "bias for the J1-21 thermistor"),
                        "IN12": ("10k", "J1-30 is an open-collector output")}
-INPUT_PULLUP_PAD = "10k"     # value of the empty pads
+INPUT_PULLUP_PAD = "10k"     # value of an empty pad
 # the expander (TCA6416A) has no internal pulls: pull-downs keep IN11/IN12 defined when their jumper
 # is off (IN12's is 1M, so that its 10k pull-up wins)
 INPUT_PULLDOWN = {"IN11": "100k", "IN12": "1M"}
@@ -106,6 +111,10 @@ AHCT = [
     ("2A0", "2Y0", "LED_G_CTL", "FP_LED_G", "470R"), ("2A1", "2Y1", "LED_O_CTL", "FP_LED_O", "470R"),
     ("2A2", "2Y2", "LED_W_CTL", "FP_LED_W", "470R"), ("2A3", "2Y3", "LED_R_CTL", "FP_LED_R", "470R"),
 ]
+# Pull-downs on the 244's inputs: 100k, but 10k for the red LED. GPIO39 (MTCK) starts with the ESP32's own ~45k
+# pull-up switched on, which would win against 100k and light that LED until the firmware takes over.
+AHCT_PULLDOWN = {"LED_R_CTL": "10k"}
+AHCT_PULLDOWN_DEFAULT = "100k"
 
 # ------------------------------------------------------------------ ESP32-S3-DevKitC-1 (plugs into U1)
 # The ESP32 is an Espressif ESP32-S3-DevKitC-1 v1.1 (N16R8, or the older N8R8; the -1U versions have a

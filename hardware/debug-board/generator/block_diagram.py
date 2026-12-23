@@ -99,7 +99,7 @@ def build():
         "Buttons: 10k pull-up, 1k series", "Wire 10 (red): test pad only"], "#fff4e5")
     s.blk(450, 745, 290, 150, "Input channels IN1-IN12", [
         "20k + BAT54S clamp + 1 nF each", "IN1-IN10 -> GPIO1-10 (ADC1)",
-        "IN11, IN12 -> expander", "Pull-up pads; fitted on IN8 (100k:", "  J1-21 bias) and IN12 (10k)"], "#fff4e5")
+        "IN11, IN12 -> expander", "Pull-ups: 1M, IN8 100k (J1-21", "  bias), IN12 10k (J1-30)"], "#fff4e5")
     # column 2: power, expander, ESP32
     s.blk(850, 180, 300, 175, "Power", [
         "JP1 picks the 5V source: AMP or", "  USB; F1 PTC -> +5V -> D6 -> ESP_5V", "ESP_5V = the DevKit's 5V pin, feeds",

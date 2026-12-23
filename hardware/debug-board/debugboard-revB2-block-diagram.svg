@@ -62,8 +62,8 @@
 <text x='462' y='793' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>20k + BAT54S clamp + 1 nF each</text>
 <text x='462' y='810' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>IN1-IN10 -&gt; GPIO1-10 (ADC1)</text>
 <text x='462' y='827' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>IN11, IN12 -&gt; expander</text>
-<text x='462' y='844' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Pull-up pads; fitted on IN8 (100k:</text>
-<text x='462' y='861' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>  J1-21 bias) and IN12 (10k)</text>
+<text x='462' y='844' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Pull-ups: 1M, IN8 100k (J1-21</text>
+<text x='462' y='861' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>  bias), IN12 10k (J1-30)</text>
 <rect x='850' y='180' width='300' height='175' rx='8' fill='#fdecea' stroke='#1a1a1a' stroke-width='2'/>
 <text x='1000.0' y='204' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>Power</text>
 <text x='862' y='228' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>JP1 picks the 5V source: AMP or</text>

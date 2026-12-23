@@ -4286,7 +4286,7 @@
     "MPN": "2-pin 5.08 mm screw terminal, THT"
    },
    "in_bom": true,
-   "fp": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+   "fp": "debugboard:TerminalBlock_1x02_P5.08mm_Drill1.4mm"
   },
   "J9": {
    "lib": "Connector_Generic:Conn_01x06",
@@ -4846,10 +4846,10 @@
   },
   "R70": {
    "lib": "Device:R",
-   "value": "100k",
+   "value": "10k",
    "dnp": false,
    "fields": {
-    "LCSC": "C25803"
+    "LCSC": "C25804"
    },
    "in_bom": true,
    "fp": "Resistor_SMD:R_0603_1608Metric"
@@ -4940,10 +4940,10 @@
   },
   "R75": {
    "lib": "Device:R",
-   "value": "10k",
-   "dnp": true,
+   "value": "1M",
+   "dnp": false,
    "fields": {
-    "LCSC": "C25804"
+    "LCSC": "C22935"
    },
    "in_bom": true,
    "fp": "Resistor_SMD:R_0603_1608Metric"
@@ -4980,10 +4980,10 @@
   },
   "R77": {
    "lib": "Device:R",
-   "value": "10k",
-   "dnp": true,
+   "value": "1M",
+   "dnp": false,
    "fields": {
-    "LCSC": "C25804"
+    "LCSC": "C22935"
    },
    "in_bom": true,
    "fp": "Resistor_SMD:R_0603_1608Metric"
@@ -5020,10 +5020,10 @@
   },
   "R79": {
    "lib": "Device:R",
-   "value": "10k",
-   "dnp": true,
+   "value": "1M",
+   "dnp": false,
    "fields": {
-    "LCSC": "C25804"
+    "LCSC": "C22935"
    },
    "in_bom": true,
    "fp": "Resistor_SMD:R_0603_1608Metric"
@@ -5060,10 +5060,10 @@
   },
   "R81": {
    "lib": "Device:R",
-   "value": "10k",
-   "dnp": true,
+   "value": "1M",
+   "dnp": false,
    "fields": {
-    "LCSC": "C25804"
+    "LCSC": "C22935"
    },
    "in_bom": true,
    "fp": "Resistor_SMD:R_0603_1608Metric"
@@ -5100,10 +5100,10 @@
   },
   "R83": {
    "lib": "Device:R",
-   "value": "10k",
-   "dnp": true,
+   "value": "1M",
+   "dnp": false,
    "fields": {
-    "LCSC": "C25804"
+    "LCSC": "C22935"
    },
    "in_bom": true,
    "fp": "Resistor_SMD:R_0603_1608Metric"
@@ -5140,10 +5140,10 @@
   },
   "R85": {
    "lib": "Device:R",
-   "value": "10k",
-   "dnp": true,
+   "value": "1M",
+   "dnp": false,
    "fields": {
-    "LCSC": "C25804"
+    "LCSC": "C22935"
    },
    "in_bom": true,
    "fp": "Resistor_SMD:R_0603_1608Metric"
@@ -5180,10 +5180,10 @@
   },
   "R87": {
    "lib": "Device:R",
-   "value": "10k",
-   "dnp": true,
+   "value": "1M",
+   "dnp": false,
    "fields": {
-    "LCSC": "C25804"
+    "LCSC": "C22935"
    },
    "in_bom": true,
    "fp": "Resistor_SMD:R_0603_1608Metric"
@@ -5260,10 +5260,10 @@
   },
   "R91": {
    "lib": "Device:R",
-   "value": "10k",
-   "dnp": true,
+   "value": "1M",
+   "dnp": false,
    "fields": {
-    "LCSC": "C25804"
+    "LCSC": "C22935"
    },
    "in_bom": true,
    "fp": "Resistor_SMD:R_0603_1608Metric"
@@ -5300,10 +5300,10 @@
   },
   "R93": {
    "lib": "Device:R",
-   "value": "10k",
-   "dnp": true,
+   "value": "1M",
+   "dnp": false,
    "fields": {
-    "LCSC": "C25804"
+    "LCSC": "C22935"
    },
    "in_bom": true,
    "fp": "Resistor_SMD:R_0603_1608Metric"
