@@ -41,6 +41,8 @@ Before you start
       C1520792  PCM5102APW   the same chip in other packing
       C2667024  PCM5101APWR  a touch more noise, nothing you would hear
       C131154   PCM5100APWR  the same again
+    If you took one of them, look at U5 first in step 5: its dot must be at the upper
+    right corner of the chip.
   - J1 is C2906002, a plain 2x16 pin header with 2.0 mm pitch. If it is out of
     stock, C19191024 does the same job. Don't take a "box header" for J1: the
     cable's plug doesn't fit inside one.
@@ -49,13 +51,17 @@ Before you start
   - Is any other part short? Don't pick a substitute. Send Claude a screenshot.
 
 5. The placement picture: compare it with debugboard-revB2-jlc-check.png
+  Go through all six points. Points 3 to 6 matter as much as the first two: some of
+  those parts have never been in a JLC preview of this board, and if JLC draws one
+  the wrong way round, this is where it shows.
   JLC's camera looks at the board from above its middle, so tall parts (pin headers,
   the two long sockets, J8) look pushed outwards. That is right. Never move a part
   by hand.
   1  J2 (front panel, right edge): ten legs in the middle of their ten pads, the
      opening to the right. Its front ends just before the board edge.
   2  J8 (green screw terminal, left edge): its arrows come in from the LEFT board
-     edge. It may seem to hang over that edge a little.
+     edge. It will seem to stick out over that edge by up to about 2.5 mm, more than
+     in our picture. That is right.
   3  J1 (bottom edge): two rows of 16 pins inside the printed box. Either way
      round is fine. If there is only a small chequered square, JLC has no drawing
      of this part. That is fine too.
@@ -64,7 +70,9 @@ Before you start
   5  D1, D2 and D6: + on the right. D3-D5 and D9-D16: + on top. If a LED shows a
      dot instead of + and -, the dot must be where the picture shows the +.
   6  D7, D8, D17-D28 and Q1-Q4 (three legs): one leg on each pad.
-  JP2 may be drawn as a double block. That is only JLC's drawing.
+  JP2 may be drawn as a double block. JLC's own listing says it is an ordinary pin
+  header. If it does come with short pins and its jumper sits loose, a jumper lead
+  from one pin to the other does the same job.
   Something looks different? Don't pay. Send Claude a screenshot.
 
 6. The price, and the last page before the cart
@@ -77,9 +85,10 @@ Before you start
   coupons apply at the payment step.
 
 7. After paying
-  JLC sends its own final placement and waits for your OK. Send that picture to
-  Claude and answer JLC the same day: if nobody answers in time, JLC may build the
-  board without your OK.
+  4 to 6 hours after you order, JLC's own final placement is in Order History, under
+  DFM Analysis, and JLC waits for your OK. Send that picture to Claude and answer JLC
+  the same day: if nobody answers in time, JLC may build the board without your OK.
+  Look at J8 first: its wire openings must still be at the left board edge.
   If JLC writes that parts sit close to the board edge and offers edge rails, say yes:
   two strips that you snap off.
 

@@ -28,7 +28,7 @@ The first board to plug into the amp. Its job is to finish mapping the 32-pin he
 
 ## What changed from rev B
 
-Eight reviewers with one subject each (power, amp interface, audio, connectors, footprints, layout, order files, first power-up) went through rev B, and every finding was checked against datasheets, photos of the old boards and JLC's own preview before it was accepted. Six fresh reviewers then went through the corrected board. They found no fault in its copper; the last three rows come from them.
+Eight reviewers with one subject each (power, amp interface, audio, connectors, footprints, layout, order files, first power-up) went through rev B, and every finding was checked against datasheets, photos of the old boards and JLC's own preview before it was accepted. Six fresh reviewers then went through the corrected board. They found no fault in its copper; the last three rows come from them. Three more checked the final files and found nothing left to change on the board.
 
 | Found in rev B | What it would have meant | Rev B2 |
 |---|---|---|
@@ -63,7 +63,7 @@ Eight reviewers with one subject each (power, amp interface, audio, connectors, 
 
 ## Patch panel defaults
 
-Each J3 row joins one J1 line (lower pin) to a function (upper pin); the silkscreen names both. Power and ground are wired directly: 7 = +5V from the amp, 23/24 = ground, 15/16 = the amp's ground group (joined to ours by JP2), 8 and 25 = the cable-check LEDs only. 9, 10, 19, 20, 26, 27 and 28 (the amp's other ground pins, its 14 V and its 3.3 V) go nowhere on this board and are left out of the cable. Evidence for each line is in [`docs/pin-map.md`](../../docs/pin-map.md).
+Each J3 column joins one J1 line (lower pin) to a function (upper pin); the silkscreen names both. Power and ground are wired directly: 7 = +5V from the amp, 23/24 = ground, 15/16 = the amp's ground group (joined to ours by JP2), 8 and 25 = the cable-check LEDs only. 9, 10, 19, 20, 26, 27 and 28 (the amp's other ground pins, its 14 V and its 3.3 V) go nowhere on this board and are left out of the cable. Evidence for each line is in [`docs/pin-map.md`](../../docs/pin-map.md).
 
 | J1 pin | What we know | Default jumper to |
 |---|---|---|
@@ -137,8 +137,10 @@ The full list, with every register and command, is in [`TEST-FIRMWARE.md`](TEST-
 
 About A$74 with GST at DigiKey Australia on 23 Dec 2026, delivery included. element14 has both (3289587 and 3051180), but sells them only in tens.
 
-- **Measure before you buy:** the amp's header, inside, between its two long walls, right at the rim and away from the slot. It has to be **4.9 mm or more** there; the photos say about 5.1 mm. A little further down it narrows to about 4.5-4.8 mm. That is normal.
-- **The sure test:** before you fill a plug, push it empty into the amp's header (mains plug out). It has to go all the way in. The two small bumps beside the key have nothing to click into there, so the plug holds by friction. If it is too tight, shave those two bumps off with a knife, never the key.
+- **Check before you buy** that the plug goes into the amp's header. By the photos it should: the header looks like Molex's own for this plug, with the same length and the same slot. A caliper can't settle it, because the pins are in its way, but a plastic strip can. Cut one from an old plastic card, 4.8 mm wide (check the strip with the caliper). Mains plug out, wait five minutes, then push the strip down inside the header at one end, between the last two pins and the short wall.
+  - It goes down to the bottom: buy.
+  - It stops on the way: trim it to 4.3 mm, try again, and send Claude both results before you buy.
+- **The sure test:** before you fill a plug, push it empty into the amp's header (mains plug out, five minutes). It has to go all the way in. The two small bumps beside the key have nothing to click into there, so the plug holds by friction. If it is too tight, shave those two bumps off with a knife, never the key.
 - **At the amp** the header has walls and a slot, so the plug fits only one way. **At J1** there are no walls: put the plug inside the printed box with its key over the printed tab, look from both ends that no pin is left outside, test the cable ([step 2](#first-power-up)), then fix the plug with hot glue. From then on unplug it only at the amp.
 - **If plug B ever comes off J1 again:** mains plug out, JP1 on USB, JP2 off. Put it back, mains on, and look for the white OK LED and the red AMP LED. Only then, with the mains plug out again, JP2 goes back on.
 - **Why the 7 empty holes matter:** with them empty, JP2 off and JP1 on USB, no wrong position of the plug on J1 joins two of the amp's supplies. With all 32 wires fitted, several do.
@@ -152,7 +154,7 @@ About A$74 with GST at DigiKey Australia on 23 Dec 2026, delivery included. elem
 - **Off at power-up and reset.** Gate pull-downs hold Q1-Q4 off. U8's drive-high half stays high-Z until firmware pulls its enable low, so J1-29 is held low by the amp's own ~110k and the 36 V rail stays off. U8's inputs have pull-downs (100k, and 10k on the red LED's, because the ESP32 starts with its own pull-up on that pin). The DAC's soft mute is pulled on. U7 sits in reset while the DevKit's EN is low, and also while no DevKit is plugged in (1M pull-down on its reset). A software reset doesn't reset U7, so firmware sets it to the safe state first thing.
 - **Pull-low drivers** copy the old board's 74LVC06 open-drain outputs: 2N7002 with 220R in the drain. Pulling J1-4 against its 5.83k pull-up gives under 0.2 V. The 220R limits the current if a driver is patched onto a line that is driven high.
 - **Drive-high drivers** are a 74AHCT244 on 5 V with 1k in series. On the breadboard rig, 5 V through 1k on pin 29 turned the rail on. The chip's TTL inputs take 3.3 V logic. DH1-DH4 share one enable: once it is on, each of them drives high or low, none floats.
-- **Input channels** do what the breadboard rig did, a series resistor into an ADC pin, with protection added: 20k, BAT54S clamp to 0/3.3 V, 1 nF. Firmware switches the ESP32's own pull-up or pull-down (~45k) and reads weak and strong levels, as on the rig. Each channel has a pull-up on the amp side of its 20k, except IN11: 100k on IN8 (a small bias for the thermistor), 10k on IN12 (J1-30 is an open-collector output) and 1M on the other nine. The 1M keeps an open or floating line out of the 1.4-2.0 V band in which Espressif doesn't want an ADC pin while the ESP32 starts, and moves J1-11 and 13 out of it too: 1.2 V in standby, 2.3 V with the rail on. The 1 nF keeps Wi-Fi picked up by the cable out of the clamp and the ADC. IN11/IN12 go to expander inputs, which have no pulls of their own, so they get pull-downs (100k and 1M).
+- **Input channels** do what the breadboard rig did, a series resistor into an ADC pin, with protection added: 20k, BAT54S clamp to 0/3.3 V, 1 nF. Firmware switches the ESP32's own pull-up or pull-down (~45k) and reads weak and strong levels, as on the rig. Each channel has a pull-up on the amp side of its 20k, except IN11: 100k on IN8 (a small bias for the thermistor), 10k on IN12 (J1-30 is an open-collector output) and 1M on the other nine. The 1M keeps an open or floating line out of the 1.4-2.0 V band in which Espressif doesn't want an ADC pin while the ESP32 starts. It also moves J1-11 and 13 out of that band while the rail is on (2.3 V instead of 1.8 V). In standby they come to 1.2 V if the lines themselves sit at 0 V then, which nobody has measured: step 7 does. The 1 nF keeps Wi-Fi picked up by the cable out of the clamp and the ADC. IN11/IN12 go to expander inputs, which have no pulls of their own, so they get pull-downs (100k and 1M).
 - **Power.** JP1 picks where +5V comes from: the amp (J1-7) or the DevKit's USB port. It is one jumper, so only one source at a time: USB can never back-feed the amp's 5 V rail, and the amp can never back-feed a PC. F1 (1.1 A PTC) follows the jumper. With JP1 on AMP, the DevKit runs from +5V through D6, a Schottky into its 5V pin, so a USB cable left in the DevKit can't push current into the amp. The DevKit's own regulator powers the ESP32. U3 makes +3V3 for this board's parts (both audio chips' digital sides, expander, mic, clamps, pull-ups), and U9, a second AP2112K, makes +3V3A for the DAC's analog supply alone. Both run from the DevKit's 5V pin, so these parts are powered whenever the ESP32 is, also on USB with the amp off. The DevKit's 3V3 pins stay open so the regulators never fight. No switching regulator on the board. Each carries well under 100 mA of its 600 mA.
 - **Cable polarity.** +5V is taken from J1-7 only and ground from J1-23/24 only. A plug turned end for end maps pin n to pin 33 − n, so with this choice no two amp rails meet through the board. J1-8 (5 V) and J1-25 (ground) only feed a white/red LED pair through 1k: white = right way round, red = reversed. The amp's 14 V and 3.3 V pins reach nothing here.
 - **Amp ground.** The middle board ties 9, 10, 15, 16 and 20 together; 15 and 16 carry that ground to JP2, right next to J1, as the old board did (0.1 Ω). Pulling JP2 kills the sound, so it isn't a hum test, and pulling it while the amp plays gives a loud thump: mains off first.
@@ -180,7 +182,7 @@ Two ways to get it made. Both use the same gerber zip, `fab/debugboard-revB2-ger
 
 ![How JLC's preview has to look](debugboard-revB2-jlc-check.png)
 
-JLC fits every part, the through-hole sockets, headers and the screw terminal included (45 BOM lines, 195 parts, 169 through-hole joints a board), so nothing needs soldering. U1 is listed as U1A and U1B, the DevKit's two 1x22 sockets. The board fits every Economic limit (one side, 2 layers, 1.6 mm, 2 to 50 boards, through-hole allowed), and JLC lists every part here as Economic-capable. Parts sit at the middle of their pads in the placement file, with JLC's rotations. Economic assembles all 5 boards or just 2 of them; the rest come bare.
+JLC fits every part, the through-hole sockets, headers and the screw terminal included (45 BOM lines, 195 parts, 169 through-hole joints a board), so nothing needs soldering. U1 is listed as U1A and U1B, the DevKit's two 1x22 sockets. The board fits JLC's Economic limits (one side, 2 layers, 1.6 mm, 2 to 50 boards, through-hole allowed), and JLC lists every part here as Economic-capable. One exception: the front of J8, the screw terminal, is level with the left board edge, and JLC asks for more than 0.3 mm. That is usual for a screw terminal. If JLC asks about it, accept their edge rails: the top and bottom edges are free for them. Parts sit at the middle of their pads in the placement file, with JLC's rotations. Economic assembles all 5 boards or just 2 of them; the rest come bare.
 
 **PCBWay or any other assembler:** upload the gerber zip, `debugboard-revB2-assembly-bom.xlsx` (or the `.csv`) and `debugboard-revB2-centroid.csv`. The BOM uses PCBWay's template columns and gives every part's maker and maker part number (the LCSC number is in the last column). Through-hole parts are marked THT, with a note asking for them to be fitted. The centroid lists the same parts with KiCad's own rotations, in the gerbers' coordinates. PCBWay quotes assembly by hand after the files are uploaded.
 
@@ -209,10 +211,12 @@ JLC fits every part, the through-hole sockets, headers and the screw terminal in
 |---|---|---|
 | Espressif ESP32-S3-DevKitC-1-N16R8 (about US$15-20) | 1 per board, 2 for a spare | Genuine, pins already soldered on, not a "V" version |
 | USB data cable for it | 1 | Micro-B on the current version |
-| The [amp cable](#the-amp-cable) parts | 35 leads, 3 housings | Measure the amp's header first |
+| The [amp cable](#the-amp-cable) parts | 35 leads, 3 housings | Check the amp's header with the plastic strip first |
 | 2.54 mm jumper shunts | 30 | 18 on J3, one each on JP1 and JP2, the rest are spares |
 | Female-female 2.54 mm jumper leads | about 20 | Patching, spare drivers, mic |
-| Two leads with insulated clips, a small flat screwdriver | 1 set | For J8, the speaker sense |
+| Leads with insulated clips | 3 | Two for J8, with bare wire on the other end (or cut one clip off and strip 6 mm). One with a clip on both ends, for the meter's black probe |
+| Small flat screwdriver | 1 | For J8's screws |
+| A few resistors with legs, any value | 3 | Only their legs are used, to reach into the cable's holes |
 | INMP441 microphone module | 1 | Pins already soldered on |
 | M3 standoffs, 10 mm or more, with screws | 4 | Nylon ones, screw and standoff, at the corner next to the antenna |
 | Hot glue | a little | For the plug on J1 |
@@ -240,73 +244,85 @@ The open amp has live mains parts inside, and its big capacitors stay charged fo
 - **Mains plug out** before you touch the cable, a jumper or anything in the case. Wait five minutes before you reach into the case.
 - **Type `safe` before every "mains off".** The board keeps running on USB while the amp is off, and `safe` switches the tone, the play line and the 36 V rail off.
 - The speakers stay unplugged until step 11. For step 6 run the laptop on its battery.
-- Do the steps in order. At the first reading that doesn't fit: `safe`, mains plug out, and ask.
+- Do the steps in order. At the first reading that doesn't fit: `safe`, mains plug out, and ask Claude.
 
 Words like `safe` are commands of the [test firmware](TEST-FIRMWARE.md). Volts are DC, with the black lead in COM and on a GND pad. Better still, clip it to one of J4's G pins, so that you hold only one probe. The other names are printed on the board.
 
 ### Without the amp
 
+0. **Look the boards over.** Compare both assembled boards with the [picture of a right one](debugboard-revB2-jlc-check.png). Nothing may be missing except J11, R38, R43, R48, R53 and R95. Every chip's dot is at its printed triangle, and no solder joins two legs, on the chips or on J1. Photograph both boards in case you have to complain to JLC.
+   - Then screw the four standoffs on, the nylon one at the corner next to the antenna. The underside is full of bare solder joints: never lay the board on metal, on the amp or on the laptop.
 1. **Look for shorts.** Nothing plugged in, no jumpers. Meter on ohms, one probe on a round GND pad, the other on the round pads +5V, 3V3 and AMP5V, then on JP1's USB pin.
    - Good: after a few seconds 3V3 settles somewhere between 1 and 20 kΩ, the others go far higher or show OL.
-   - Stop: one of them stays below 200 Ω, also with the probes swapped.
-2. **Test the cable.** Plug B on J1, its key over the printed KEY tab. Look at the front of plug A with its key on top, as in the [cable picture](debugboard-revB2-cable.png), and hold a resistor's leg (about 0.5 mm) to the probe to reach into the holes.
-   - Good on beep: 1-6, 11-14, 17, 18, 21, 22 and 29-32 to the J4 pin with the same number, 7 to the round pad AMP5V, 23 and 24 to a GND pad, 15 and 16 to JP2's left pin. No beep between a hole and its neighbours, except 15 with 16 and 23 with 24.
-   - Good on diode: 8 and 25 don't beep, but with the red probe in 8 and the black one in 25 the white OK LED glows faintly. Swapped, the red REV LED does.
+   - Stop: one of them stays below 200 Ω, also with the probes swapped. Between 200 Ω and 1 kΩ: ask.
+2. **Test the cable.** Plug B on J1, its key over the printed KEY tab. Look at the front of plug A with its key on top, as in the [cable picture](debugboard-revB2-cable.png). To reach into a hole, push a resistor's leg (about 0.5 mm) into it and touch the leg with the probe.
+   - Good on beep: 1-6, 11-14, 17, 18, 21, 22 and 29-32 to the J4 pin with the same number, 7 to the round pad AMP5V, 23 and 24 to a GND pad, 15 and 16 to JP2's left pin. No beep between a hole and its neighbours, except 15 with 16 and 23 with 24. The seven crossed holes are empty in both plugs.
+   - 8 and 25: only on diode. (On beep the UT61E swaps plus and minus, and the wrong LED lights.) Good: red probe in 8 and black in 25, and the white OK LED glows faintly. Swapped, the red REV LED does. Look at the LED, not at the display, and shade it with your hand.
    - Then fix plug B with hot glue. The cable stays on J1 from now on.
 3. **DevKit alone,** next to the board, on something that doesn't conduct. Flash the test firmware through the port marked UART.
    - Good: its RGB LED shows the firmware's colour, and its first line appears on the laptop.
 4. **DevKit into the board.** Pull its USB plug out first. USB ports to the right, the board supported underneath while you press. **No pin may be left outside a socket: one pin off can kill the DAC and the ADC.** Check it on beep: the DevKit's 5V pin (lower row, second from the USB end) and JP1's USB pin. JP1's jumper goes on the middle and USB pins. The cable's free end lies clear of everything. Then USB in.
    - Good: of the board's own LEDs only 5V and 3V3 are on. Round pad +5V: 4.3-5.1 V. Round pad 3V3: 3.25-3.35 V.
-   - Stop: the DevKit's 5V pin doesn't beep, a part gets hot, or one of the two LEDs stays dark. (Both dark but the DevKit alive: its 5V pin gives no power, so it isn't the genuine board.)
+   - Stop: the DevKit's 5V pin doesn't beep, a part gets hot, or one of the two LEDs stays dark. (Only 5V dark: JP1's jumper isn't on the middle and USB pins. Both dark but the DevKit alive: its 5V pin gives no power, so it isn't the genuine board.)
    - If the firmware doesn't start, press RESET once.
 5. **Try everything, J3 still empty.**
-   - Expander: it answers at 0x20.
-   - Drivers: switch PL1-PL4 and DH2-DH4 on and off, and each one's LED follows. J5's DH3 pin: about 4.6 V on, 0 V off.
-   - Inputs, with `in`: open, IN1-IN10 show about 3 V. With a lead from a G pin to J3's upper pin of that name they show 0 V. IN11 shows 0, and 1 with a lead from J7's 3V3. IN12 shows 1, and 0 with a lead from G. A lead from J5's PL3 to IN8 takes it from 3 V to 0 V when PL3 is on.
-   - Sound: a 1 kHz tone at -20 dBFS gives about 0.11 V **AC** at J3's upper pins DAC R and DAC L.
-   - Buttons: a lead from J10's GND to MUTE, VOL+ and VOL-, one after the other. Mic: wire it first, USB out (see below).
+   - Expander: the firmware's first line ends with `U7 ok at 0x20`.
+   - Drivers: `pl1 on`, `pl1 off` and so on up to `pl4`, then `dh2`, `dh3` and `dh4`. Each one's LED follows. J5's DH3 pin: with DH3 on the same as the round pad +5V, off 0 V.
+   - Inputs, with `in`: open, IN1-IN10 show about 3 V. With a lead from a G pin to J3's upper pin of that name they show 0 V. IN11 shows 0, and 1 with a lead from J7's 3V3. IN12 shows 1, and 0 with a lead from G.
+   - Do the pull-low drivers really pull? The LEDs only show the command. Put a lead from J3's upper pin PL1 to its upper pin IN8: `in` shows about 3 V there, and 0 V after `pl1 on`. The same with J3's PL2 and with J5's PL3 and PL4.
+   - Sound: `tone both -20` gives about 0.11 V **AC** at J3's upper pins DAC R and DAC L. Then `tone off`.
+   - Buttons: put a lead on one of J5's G pins and a resistor's leg into its free end. Hold the leg to J10's MUTE, VOL+ and VOL-, one after the other, and give `in` each time: it names the button. Touch nothing else with it. (J10's own GND pins lie under the USB plug.)
+   - Mic: USB out, wire it ([by name](#good-to-know)), USB in, `mic`. The number jumps when you clap.
 
 ### Amp connected, still silent
 
-6. **Cable into the amp.** Amp unplugged for five minutes, speakers unplugged, J3 empty, JP2 off, JP1 on USB, USB stays in. Put plug A on the amp's header. Before the mains goes in, on ohms: AMP5V to J4's pin 4 about 6 kΩ, to pin 5 about 11 kΩ, to pins 1 and 2 about 14 kΩ, and GND to pin 21 about 9 kΩ. Then the mains.
-   - Good: two new LEDs, the white OK (bottom edge) and the red AMP (left edge). AMP5V: about 5 V. Between JP2's two pins: about 1.7 V.
+6. **Cable into the amp.** Amp unplugged for five minutes, speakers unplugged, J3 empty, JP2 off, JP1 on USB, USB stays in. Put plug A on the amp's header. Tape the leads into one bundle. Lead it straight up and out of the case, away from the yellow transformers, the big capacitors and the heat sinks, and tape it to the rim so that it can't slip back. Tug it once. Before the mains goes in, on ohms: AMP5V to J4's pin 4 about 6 kΩ, to pin 5 about 11 kΩ, to pins 1 and 2 about 14 kΩ, and GND to pin 21 about 9 kΩ. Then the mains.
+   - Good: two new LEDs, the white OK (bottom edge) and the red AMP (left edge). AMP5V: about 5 V. Write the exact number down, step 13 needs it. Between JP2's two pins: about 1.7 V.
    - **Mains out at once** if the red REV LED lights or the white one doesn't. REV: plug B's key must point to the board edge; only if it does are leads in the wrong holes, so back to step 2. No OK LED: a plug sits a row or some pins off, or leads 8 or 25 are missing.
 7. **Ground link.** Mains out, jumper on JP2, mains in. Measure every J4 pin and write down 17, 18 and 22.
-   - Good: 1, 2, 4 and 5 about 5 V. 6: 0.14 V. 11, 13, 21, 29, 30 and 31 about 0 V. 12 and 14 may start near 2 V and sink within a minute or two. 3 and 32 wander.
+   - Good: 1, 2, 4 and 5 about 5 V. 6: 0.14 V. 11, 13, 21, 29, 30 and 31 about 0 V. 12 and 14 may start near 2 V and sink within a minute or two while the probe stays on them. 3 and 32 wander.
+   - If 11 or 13 reads more than 0.3 V here, leave these two without a jumper in step 8: with the jumpers on, the ESP32 may now and then not start while the amp is in standby.
    - Stop: a pin above 5.5 V.
 8. **Listen to the amp.** Mains out, jumpers on J3 for the inputs only: 1, 2, 3, 6, 11, 13, 17, 18, 21, 22, 30, 32. Mains in, then `in`.
    - Good: 1 and 2 high (on J4 now about 4.4 V instead of 5 V), 6 low, 30 low, 21 at 0.27 V, 11 and 13 weak at up to 1.2 V, 3 and 32 floating at about 3 V. 17, 18 and 22: write them down.
-9. **Play line, rail still off.** Mains out, jumpers on 4, 5, 12 and 14, mains in. Tone at -40 to -20 dBFS, then `pl1 on`.
-   - Good: J4's pin 4 drops to about 0.2 V, pin 6 goes high.
+   - If 30 never reads low, take its jumper off and ask before step 10. There is a way round it with a lead to another input.
+9. **Play line, rail still off.** Mains out, jumpers on 4, 5, 12 and 14, mains in. J4's pin 4 now sits at about 5 V and pin 6 at 0.14 V. Give `tone both -30`, then `pl1 on`.
+   - Good: pin 4 drops to about 0.2 V, pin 6 goes to 3 V or more.
+   - Touch the pins from above, one at a time. If pin 6 stays low, the probe has probably joined pins 4 and 5, and the amp has muted itself: `pl1 off`, wait two seconds, `pl1 on`.
 
 ### Sound
 
 10. **36 V rail.** Mains out, jumper on 29 (31 can wait), mains in, `play`. It switches the rail on while muted, waits for J1-30, then unmutes.
-    - Good: J4's pin 29 about 4.5 V, pin 30 about 3.3 V. Each speaker terminal, from outside the case and against GND: about 18 V (6.6 V before). After `tone off` the two terminals of one channel sit within a few tenths of a volt of each other. Never bridge two terminals with a probe.
+    - Good: J4's pin 29 almost the same as the round pad +5V, pin 30 about 3.3 V. Each speaker terminal, from outside the case and against GND: about 18 V (6.6 V before). After `tone off` the two terminals of one channel sit within a few tenths of a volt of each other. Never bridge two terminals with a probe.
     - Stop: J1-30 stays low, or there is more than 1 V between a channel's two terminals (the amp chip's limit). That would push a steady current through the speaker.
 11. **Speakers on.** Mains out, speakers on, mains in, `play`. It starts quietly, at -40 dBFS. Then `tone l` and `tone r`, one side at a time.
-    - Good: a clean tone from the right speaker. A faint crackle was there on the breadboard rig too. At the end `mute`, and write down 17 and 18.
-12. **Speaker sense.** Mains out. Screw both clip leads into J8 first, then clip L+ to the left speaker's + terminal and R+ to the right one's. The clips must not touch each other, the case or any ground. Mains in, `play`.
-    - Good: `sense` shows the tone on both channels. After `mute`, 17 and 18 read as in step 11.
+    - Good: `tone l` comes only from the left speaker, `tone r` only from the right-hand one, both clean. A faint crackle was there on the breadboard rig too. At the end `mute`, then `in`, and write down 17 and 18.
+12. **Speaker sense.** Mains out. Screw the bare ends of the two clip leads into J8 first, then clip L+ to the left speaker's + terminal and R+ to the right one's. The clips must not touch each other, the case or any ground. Mains in, `play`.
+    - Good: `sense` shows the tone on both channels, around -45 dBFS and much the same on both. After `mute`, 17 and 18 in `in` are the same as in step 11.
 
 ### Only if the board has to run without USB
 
-13. **The amp's 5 V.** On USB, give `soak`. Mains out, USB out, speakers unplugged, JP1's jumper on the middle and AMP pins, mains in. Measure AMP5V at once, after one minute and after ten. Then the same with `soak play`.
-    - Good: never more than 0.25 V below step 6, and no longer falling. The DevKit's LED stays green.
+13. **The amp's 5 V.** Mains out, five minutes, speakers unplugged. Tape plug A to its header: with JP1 on AMP it must not lift. On USB, give `soak`. Then USB out, JP1's jumper on the middle and AMP pins, mains in. Measure AMP5V at once, after one minute and after nine. Then the same once more from the start with `soak play` instead of `soak`: this time the amp switches itself on.
+    - Good: never more than 0.25 V below the number from step 6, and no longer falling. The DevKit's LED stays green.
     - It sags, or the LED turns red (the ESP32 restarted): put JP1 back on USB and leave it there.
+
+### The front panel
+
+14. **LEDs and buttons.** Mains out, five minutes, USB out, JP1 on USB. Plug the amp's front-panel cable into J2, its red wire at RED WIRE ([the cable is short](#the-amp-cable)). USB in. Give `led red on`, then the same with white, orange and green. Then press each button and give `in`.
+    - Good: each LED lights in its own colour, and `in` names the button that is pressed.
 
 ### Good to know
 
 - **JP1 on USB is the normal position.** The amp's 5 V comes from one small regulator that nobody has loaded yet, and this board takes 0.25-0.4 A on average and up to 0.6 A at Wi-Fi peaks. On AMP both plugs of the cable have to be fixed so that they can't lift. With JP1 on AMP, the amp off and USB in, the 5V LED, the panel LEDs and the speaker sense are dead. That is normal.
 - **With the amp off,** don't switch the drivers on: they would push 5 V through 1k into an unpowered amp.
-- **To measure the board's current:** mains out and USB out, take JP1's jumper off, meter between its middle and AMP pins on the **10 A** socket. Afterwards put the red lead back into the V socket straight away: left in the 10 A socket, the next voltage reading is a dead short.
+- **To measure the board's current:** mains out and USB out, take JP1's jumper off and put a jumper lead on its middle pin and one on its AMP pin. Meter on A (DC), red lead in the **10 A** socket, one probe fixed to the free end of each lead with a clip or tape. Mains in, read, mains out. Afterwards put the red lead back into the V socket straight away: left in the 10 A socket, the next voltage reading is a dead short.
 - **Your own modules** on J7 and J9 can take about 100 mA from 3V3, all together. JP1's names are the ones printed under it; the "3V3" above it belongs to the DevKit's socket, and that pin isn't connected.
 - **Mic:** wire the INMP441 module by name: 3V3 to VDD, GND to GND, SCK, WS and SD to the same names, and J9's bottom GND to L/R.
 - **The speaker sense's scale follows +5V:** about 0.5 dB more on USB than on the amp's 5 V.
 
 ## Still open
 
-- **The amp header's inside width** (before buying the cable): 4.9 mm or more at the rim. The board's order doesn't depend on it.
+- **Whether the cable's plug goes into the amp's header:** the [strip test](#the-amp-cable) before buying the cable. The board's order doesn't depend on it.
 - **The test firmware** isn't written yet. It is needed from step 3 on and can be ready before the board arrives.
 - **Whether the amp's 5 V can carry this board** (step 13). It only matters if the board has to run without USB.
 - Chris still picks the music app (squeezelite vs ESPHome / Music Assistant); the board works for both.

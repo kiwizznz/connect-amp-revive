@@ -121,7 +121,7 @@ def build():
     s.lines(80, 924, [f"{len(WIRED)} leads: Molex 79758-1096 (0797581096), 300 mm, a crimped contact on both ends",
                       "2 plugs: Molex 51110-3251 (0511103251), 32-way housing with centre key",
                       "Buy 35 leads and 3 plugs, so a slip doesn't stop you. No crimping, no soldering.",
-                      "Before you buy: the amp's header must be 4.9 mm or more wide inside, at its rim.",
+                      "Before you buy: check the amp's header with a 4.8 mm wide strip of plastic (see the README).",
                       "Before you fill a plug: push it empty into the amp's header. It has to go all the way in."], 15, gap=26)
 
     # how plug B sits on the board
@@ -157,13 +157,13 @@ def build():
     plug_front(s, 60, 1216, "To test the cable, look at the FRONT of plug A, key on top",
                "The front is the side that goes on the pins. Seen from there, hole 1 is at the top left.")
     s.text(930, 1150, "Test before the cable goes near the amp", 18, weight="bold")
-    s.lines(930, 1178, ["Plug B on J1, nothing powered, no jumpers, meter on beep.",
-                        "One probe in a hole of plug A, the other probe on the board:",
+    s.lines(930, 1178, ["Plug B on J1, nothing powered, no jumpers, meter on beep. To reach into a hole of plug A, push a",
+                        "resistor's leg (about 0.5 mm) into it and touch the leg with one probe. The other probe goes on:",
                         "1-6, 11-14, 17, 18, 21, 22, 29-32: the J4 pin with the same number (printed above it).",
                         "7: the round pad AMP5V.  23 and 24: a GND pad.  15 and 16: JP2's left pin.",
-                        "8 and 25 don't beep. Meter on diode, red probe in 8, black in 25: the white OK LED glows faintly.",
                         "No beep between a hole and its neighbours, except 15 with 16 and 23 with 24.",
-                        "A resistor's leg (about 0.5 mm thick) held to the probe reaches into the holes."], 15, gap=26)
+                        "8 and 25: only on diode (on beep the UT61E lights the wrong LED). Red probe in 8, black in 25:",
+                        "the white OK LED glows faintly. Swapped, the red REV LED does."], 15, gap=26)
     s.text(1740, 1371, f"connect-amp-revive, debug board rev {D.REV}, {D.DATE}", 12, "end", color="#777")
     return s
 

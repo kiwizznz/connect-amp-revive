@@ -4,8 +4,8 @@
 
 The bare board comes from render.py. On top go the fitted parts (their body from KiCad's assembly layer) with the
 marks that JLC's viewer draws in pink: a dot at pin 1, + and - on LEDs and diodes, an arrow where a wire goes in.
-Which parts are fitted, and where J2 sits, is read from the placement file, so the picture can't promise more than
-the order does.
+This is the target JLC's preview has to meet. Which parts are fitted, and where J2 sits, is read from the placement
+file; every direction comes from the KiCad board, so the picture says nothing about the angles in that file.
 """
 import csv
 import os
@@ -140,10 +140,10 @@ for m in sorted(b.GetFootprints(), key=lambda m: m.GetReference()):
 
 # numbered rings
 NOTES = [
-    ("J2", 0, (6.2, -12.4), "J2, front-panel socket",
+    ("J2", 0, (3.6, 10.2), "J2, front-panel socket",
      ["Ten legs in the middle of their ten pads. Opening", "to the right, its front just short of the edge."]),
     ("J8", 7.2, (8.4, -6.6), "J8, screw terminal",
-     ["Its arrows come in from the LEFT board edge.", "It may seem to hang over that edge a little."]),
+     ["Its arrows come in from the LEFT board edge.", "It seems to stick out there, even more than here."]),
     ("J1", 0, (-23.4, -4.2), "J1, amp cable",
      ["Two rows of 16 pins inside the printed box, either", "way round. Or only a small chequered square: JLC", "has no drawing of it then. Also fine."]),
     ("U3", 3.6, (-5.0, 0.4), "All chips (U3, U5 to U9)",

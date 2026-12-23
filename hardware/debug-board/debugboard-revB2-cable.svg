@@ -192,7 +192,7 @@
 <text x='80' y='924' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>25 leads: Molex 79758-1096 (0797581096), 300 mm, a crimped contact on both ends</text>
 <text x='80' y='950' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>2 plugs: Molex 51110-3251 (0511103251), 32-way housing with centre key</text>
 <text x='80' y='976' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Buy 35 leads and 3 plugs, so a slip doesn't stop you. No crimping, no soldering.</text>
-<text x='80' y='1002' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Before you buy: the amp's header must be 4.9 mm or more wide inside, at its rim.</text>
+<text x='80' y='1002' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Before you buy: check the amp's header with a 4.8 mm wide strip of plastic (see the README).</text>
 <text x='80' y='1028' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Before you fill a plug: push it empty into the amp's header. It has to go all the way in.</text>
 <rect x='930' y='545' width='810' height='260' rx='6' fill='#2e7d4a' stroke='#1d5535' stroke-width='2'/>
 <text x='950' y='579' font-family='DejaVu Sans, Arial, sans-serif' font-size='18' text-anchor='start' font-weight='bold' fill='white'>Plug B on the debug board, seen from above</text>
@@ -330,13 +330,13 @@
 <rect x='797.0' y='1284.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
 <text x='816.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>32</text>
 <text x='930' y='1150' font-family='DejaVu Sans, Arial, sans-serif' font-size='18' text-anchor='start' font-weight='bold' fill='#1a1a1a'>Test before the cable goes near the amp</text>
-<text x='930' y='1178' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Plug B on J1, nothing powered, no jumpers, meter on beep.</text>
-<text x='930' y='1204' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>One probe in a hole of plug A, the other probe on the board:</text>
+<text x='930' y='1178' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Plug B on J1, nothing powered, no jumpers, meter on beep. To reach into a hole of plug A, push a</text>
+<text x='930' y='1204' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>resistor's leg (about 0.5 mm) into it and touch the leg with one probe. The other probe goes on:</text>
 <text x='930' y='1230' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>1-6, 11-14, 17, 18, 21, 22, 29-32: the J4 pin with the same number (printed above it).</text>
 <text x='930' y='1256' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>7: the round pad AMP5V.  23 and 24: a GND pad.  15 and 16: JP2's left pin.</text>
-<text x='930' y='1282' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>8 and 25 don't beep. Meter on diode, red probe in 8, black in 25: the white OK LED glows faintly.</text>
-<text x='930' y='1308' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>No beep between a hole and its neighbours, except 15 with 16 and 23 with 24.</text>
-<text x='930' y='1334' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>A resistor's leg (about 0.5 mm thick) held to the probe reaches into the holes.</text>
+<text x='930' y='1282' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>No beep between a hole and its neighbours, except 15 with 16 and 23 with 24.</text>
+<text x='930' y='1308' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>8 and 25: only on diode (on beep the UT61E lights the wrong LED). Red probe in 8, black in 25:</text>
+<text x='930' y='1334' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>the white OK LED glows faintly. Swapped, the red REV LED does.</text>
 <text x='1740' y='1371' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#777'>connect-amp-revive, debug board rev B2, 2026-12-23</text>
 <rect x='10' y='10' width='1780' height='1370' rx='0' fill='none' stroke='#999' stroke-width='1.5'/>
 </svg>
