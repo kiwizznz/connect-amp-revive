@@ -7,17 +7,22 @@ import math
 import os
 import uuid
 
+from design import DATE, REV
 from sexp import Sym as S, dump, resolved, pins as sympins
 
 PROJECT = "debugboard"
-DATE = "2026-12-14"
-REV = "B draft"
 COMPANY = "connect-amp-revive: ESP32 debug board for the Sonos ZP120 / Connect:Amp"
-ROOT_TITLE = "ESP32 debug board, rev B (draft for review)"
+ROOT_TITLE = f"ESP32 debug board, rev {REV}"
+
+
+_UN = [0]
 
 
 def U():
-    return str(uuid.uuid4())
+    """Deterministic UUIDs: the same design gives byte-identical files (clean diffs, and the
+    PCB's footprint links to the schematic symbols survive a rebuild)."""
+    _UN[0] += 1
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, f"connect-amp-revive/{PROJECT}/{_UN[0]}"))
 
 
 def eff(size=1.27, hide=False, justify=None, bold=False, italic=False):

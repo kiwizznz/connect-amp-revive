@@ -1,0 +1,342 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1800' height='1390' viewBox='0 0 1800 1390'><rect width='100%' height='100%' fill='white'/>
+<text x='40' y='52' font-family='DejaVu Sans, Arial, sans-serif' font-size='26' text-anchor='start' font-weight='bold' fill='#1a1a1a'>Amp cable for the debug board: 25 wires, the same hole number in both plugs</text>
+<text x='40' y='84' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='start' font-weight='normal' fill='#555'>Lay the two plugs side by side, wire side towards you, key at the bottom. That is how they are drawn here.</text>
+<text x='456.0' y='144' font-family='DejaVu Sans, Arial, sans-serif' font-size='19' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>Plug A: goes on the amp's header</text>
+<text x='456.0' y='170' font-family='DejaVu Sans, Arial, sans-serif' font-size='14' text-anchor='middle' font-weight='normal' fill='#555'>middle board, 32 pins; the key goes into the slot</text>
+<rect x='60' y='190' width='792' height='124' rx='4' fill='#efe7d6' stroke='#1a1a1a' stroke-width='3'/>
+<rect x='413.0' y='312.5' width='86' height='24' rx='0' fill='#efe7d6' stroke='#1a1a1a' stroke-width='3'/>
+<text x='456.0' y='331' font-family='DejaVu Sans, Arial, sans-serif' font-size='14' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>KEY</text>
+<rect x='77.0' y='258.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='96.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>1</text>
+<rect x='77.0' y='208.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='96.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>2</text>
+<rect x='125.0' y='258.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='144.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>3</text>
+<rect x='125.0' y='208.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='144.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>4</text>
+<rect x='173.0' y='258.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='192.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>5</text>
+<rect x='173.0' y='208.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='192.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>6</text>
+<rect x='221.0' y='258.0' width='38' height='38' rx='4' fill='#c00000' stroke='#c00000' stroke-width='1.5'/>
+<text x='240.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>7</text>
+<rect x='221.0' y='208.0' width='38' height='38' rx='4' fill='#c00000' stroke='#c00000' stroke-width='1.5'/>
+<text x='240.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>8</text>
+<rect x='269.0' y='258.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='275.0,264.0 301.0,290.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='275.0,290.0 301.0,264.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='288.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>9</text>
+<rect x='269.0' y='208.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='275.0,214.0 301.0,240.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='275.0,240.0 301.0,214.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='288.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>10</text>
+<rect x='317.0' y='258.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='336.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>11</text>
+<rect x='317.0' y='208.0' width='38' height='38' rx='4' fill='#1e8e3e' stroke='#1e8e3e' stroke-width='1.5'/>
+<text x='336.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>12</text>
+<rect x='365.0' y='258.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='384.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>13</text>
+<rect x='365.0' y='208.0' width='38' height='38' rx='4' fill='#1e8e3e' stroke='#1e8e3e' stroke-width='1.5'/>
+<text x='384.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>14</text>
+<rect x='413.0' y='258.0' width='38' height='38' rx='4' fill='#7a7a7a' stroke='#7a7a7a' stroke-width='1.5'/>
+<text x='432.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>15</text>
+<rect x='413.0' y='208.0' width='38' height='38' rx='4' fill='#7a7a7a' stroke='#7a7a7a' stroke-width='1.5'/>
+<text x='432.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>16</text>
+<rect x='461.0' y='258.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='480.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>17</text>
+<rect x='461.0' y='208.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='480.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>18</text>
+<rect x='509.0' y='258.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='515.0,264.0 541.0,290.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='515.0,290.0 541.0,264.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='528.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>19</text>
+<rect x='509.0' y='208.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='515.0,214.0 541.0,240.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='515.0,240.0 541.0,214.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='528.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>20</text>
+<rect x='557.0' y='258.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='576.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>21</text>
+<rect x='557.0' y='208.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='576.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>22</text>
+<rect x='605.0' y='258.0' width='38' height='38' rx='4' fill='#222222' stroke='#222222' stroke-width='1.5'/>
+<text x='624.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>23</text>
+<rect x='605.0' y='208.0' width='38' height='38' rx='4' fill='#222222' stroke='#222222' stroke-width='1.5'/>
+<text x='624.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>24</text>
+<rect x='653.0' y='258.0' width='38' height='38' rx='4' fill='#222222' stroke='#222222' stroke-width='1.5'/>
+<text x='672.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>25</text>
+<rect x='653.0' y='208.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='659.0,214.0 685.0,240.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='659.0,240.0 685.0,214.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='672.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>26</text>
+<rect x='701.0' y='258.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='707.0,264.0 733.0,290.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='707.0,290.0 733.0,264.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='720.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>27</text>
+<rect x='701.0' y='208.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='707.0,214.0 733.0,240.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='707.0,240.0 733.0,214.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='720.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>28</text>
+<rect x='749.0' y='258.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='768.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>29</text>
+<rect x='749.0' y='208.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='768.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>30</text>
+<rect x='797.0' y='258.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='816.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>31</text>
+<rect x='797.0' y='208.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='816.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>32</text>
+<text x='1344.0' y='144' font-family='DejaVu Sans, Arial, sans-serif' font-size='19' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>Plug B: goes on J1</text>
+<text x='1344.0' y='170' font-family='DejaVu Sans, Arial, sans-serif' font-size='14' text-anchor='middle' font-weight='normal' fill='#555'>debug board; the key points to the board edge</text>
+<rect x='948' y='190' width='792' height='124' rx='4' fill='#efe7d6' stroke='#1a1a1a' stroke-width='3'/>
+<rect x='1301.0' y='312.5' width='86' height='24' rx='0' fill='#efe7d6' stroke='#1a1a1a' stroke-width='3'/>
+<text x='1344.0' y='331' font-family='DejaVu Sans, Arial, sans-serif' font-size='14' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>KEY</text>
+<rect x='965.0' y='258.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='984.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>1</text>
+<rect x='965.0' y='208.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='984.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>2</text>
+<rect x='1013.0' y='258.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1032.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>3</text>
+<rect x='1013.0' y='208.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1032.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>4</text>
+<rect x='1061.0' y='258.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1080.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>5</text>
+<rect x='1061.0' y='208.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1080.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>6</text>
+<rect x='1109.0' y='258.0' width='38' height='38' rx='4' fill='#c00000' stroke='#c00000' stroke-width='1.5'/>
+<text x='1128.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>7</text>
+<rect x='1109.0' y='208.0' width='38' height='38' rx='4' fill='#c00000' stroke='#c00000' stroke-width='1.5'/>
+<text x='1128.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>8</text>
+<rect x='1157.0' y='258.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='1163.0,264.0 1189.0,290.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='1163.0,290.0 1189.0,264.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='1176.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>9</text>
+<rect x='1157.0' y='208.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='1163.0,214.0 1189.0,240.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='1163.0,240.0 1189.0,214.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='1176.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>10</text>
+<rect x='1205.0' y='258.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1224.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>11</text>
+<rect x='1205.0' y='208.0' width='38' height='38' rx='4' fill='#1e8e3e' stroke='#1e8e3e' stroke-width='1.5'/>
+<text x='1224.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>12</text>
+<rect x='1253.0' y='258.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1272.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>13</text>
+<rect x='1253.0' y='208.0' width='38' height='38' rx='4' fill='#1e8e3e' stroke='#1e8e3e' stroke-width='1.5'/>
+<text x='1272.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>14</text>
+<rect x='1301.0' y='258.0' width='38' height='38' rx='4' fill='#7a7a7a' stroke='#7a7a7a' stroke-width='1.5'/>
+<text x='1320.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>15</text>
+<rect x='1301.0' y='208.0' width='38' height='38' rx='4' fill='#7a7a7a' stroke='#7a7a7a' stroke-width='1.5'/>
+<text x='1320.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>16</text>
+<rect x='1349.0' y='258.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1368.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>17</text>
+<rect x='1349.0' y='208.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1368.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>18</text>
+<rect x='1397.0' y='258.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='1403.0,264.0 1429.0,290.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='1403.0,290.0 1429.0,264.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='1416.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>19</text>
+<rect x='1397.0' y='208.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='1403.0,214.0 1429.0,240.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='1403.0,240.0 1429.0,214.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='1416.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>20</text>
+<rect x='1445.0' y='258.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1464.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>21</text>
+<rect x='1445.0' y='208.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1464.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>22</text>
+<rect x='1493.0' y='258.0' width='38' height='38' rx='4' fill='#222222' stroke='#222222' stroke-width='1.5'/>
+<text x='1512.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>23</text>
+<rect x='1493.0' y='208.0' width='38' height='38' rx='4' fill='#222222' stroke='#222222' stroke-width='1.5'/>
+<text x='1512.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>24</text>
+<rect x='1541.0' y='258.0' width='38' height='38' rx='4' fill='#222222' stroke='#222222' stroke-width='1.5'/>
+<text x='1560.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>25</text>
+<rect x='1541.0' y='208.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='1547.0,214.0 1573.0,240.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='1547.0,240.0 1573.0,214.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='1560.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>26</text>
+<rect x='1589.0' y='258.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='1595.0,264.0 1621.0,290.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='1595.0,290.0 1621.0,264.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='1608.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>27</text>
+<rect x='1589.0' y='208.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='1595.0,214.0 1621.0,240.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='1595.0,240.0 1621.0,214.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='1608.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>28</text>
+<rect x='1637.0' y='258.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1656.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>29</text>
+<rect x='1637.0' y='208.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1656.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>30</text>
+<rect x='1685.0' y='258.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1704.0' y='283.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>31</text>
+<rect x='1685.0' y='208.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='1704.0' y='233.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>32</text>
+<path d='M96.0,296.0 C96.0,546.0 984.0,546.0 984.0,296.0' fill='none' stroke='#0b5394' stroke-width='5' stroke-linecap='round' opacity='0.75'/>
+<path d='M816.0,296.0 C816.0,446.0 1704.0,446.0 1704.0,296.0' fill='none' stroke='#0b5394' stroke-width='5' stroke-linecap='round' opacity='0.75'/>
+<text x='540' y='512' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#0b5394'>hole 1 to hole 1</text>
+<text x='1260' y='436' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#0b5394'>hole 31 to hole 31</text>
+<text x='1260' y='474' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#333'>And so on for every wire: the same place in both plugs, never mirrored.</text>
+<rect x='60' y='545' width='820' height='132' rx='8' fill='#fff5f5' stroke='#c00000' stroke-width='2'/>
+<text x='80' y='579' font-family='DejaVu Sans, Arial, sans-serif' font-size='19' text-anchor='start' font-weight='bold' fill='#c00000'>Leave these 7 holes empty in both plugs</text>
+<text x='80' y='615' font-family='DejaVu Sans, Arial, sans-serif' font-size='24' text-anchor='start' font-weight='bold' fill='#1a1a1a'>9   10   19   20   26   27   28</text>
+<text x='80' y='643' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>The amp's 14 V (19) and 3.3 V (26-28) are there. The board doesn't need them,</text>
+<text x='80' y='663' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>and a wire in one of these holes could short them if the plug ever sits wrong.</text>
+<rect x='80' y='698' width='24' height='24' rx='4' fill='#c00000' stroke='#c00000' stroke-width='2'/>
+<text x='118' y='717' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='start' font-weight='normal' fill='#1a1a1a'>amp 5 V: 7, 8</text>
+<rect x='80' y='728' width='24' height='24' rx='4' fill='#222222' stroke='#222222' stroke-width='2'/>
+<text x='118' y='747' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='start' font-weight='normal' fill='#1a1a1a'>ground: 23, 24, 25</text>
+<rect x='80' y='758' width='24' height='24' rx='4' fill='#7a7a7a' stroke='#7a7a7a' stroke-width='2'/>
+<text x='118' y='777' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='start' font-weight='normal' fill='#1a1a1a'>amp ground: 15, 16</text>
+<rect x='80' y='788' width='24' height='24' rx='4' fill='#1e8e3e' stroke='#1e8e3e' stroke-width='2'/>
+<text x='118' y='807' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='start' font-weight='normal' fill='#1a1a1a'>audio: 12 right, 14 left</text>
+<rect x='80' y='818' width='24' height='24' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='2'/>
+<text x='118' y='837' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='start' font-weight='normal' fill='#1a1a1a'>signals: the other 16</text>
+<rect x='60' y='865' width='820' height='190' rx='8' fill='none' stroke='#888' stroke-width='1.5'/>
+<text x='80' y='895' font-family='DejaVu Sans, Arial, sans-serif' font-size='18' text-anchor='start' font-weight='bold' fill='#1a1a1a'>Parts</text>
+<text x='80' y='924' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>25 leads: Molex 79758-1096 (0797581096), 300 mm, a crimped contact on both ends</text>
+<text x='80' y='950' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>2 plugs: Molex 51110-3251 (0511103251), 32-way housing with centre key</text>
+<text x='80' y='976' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Buy 35 leads and 3 plugs, so a slip doesn't stop you. No crimping, no soldering.</text>
+<text x='80' y='1002' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Before you buy: check the amp's header with a 4.8 mm wide strip of plastic (see the README).</text>
+<text x='80' y='1028' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Before you fill a plug: push it empty into the amp's header. It has to go all the way in.</text>
+<rect x='930' y='545' width='810' height='260' rx='6' fill='#2e7d4a' stroke='#1d5535' stroke-width='2'/>
+<text x='950' y='579' font-family='DejaVu Sans, Arial, sans-serif' font-size='18' text-anchor='start' font-weight='bold' fill='white'>Plug B on the debug board, seen from above</text>
+<polyline points='1073.4,637.6 1596.6,637.6 1596.6,722.4 1363.8,722.4 1363.8,735.2 1306.2,735.2 1306.2,722.4 1073.4,722.4 1073.4,637.6' fill='none' stroke='white' stroke-width='3'/>
+<rect x='1090.0' y='659.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1090.0' y='691.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1122.0' y='659.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1122.0' y='691.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1154.0' y='659.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1154.0' y='691.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1186.0' y='659.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1186.0' y='691.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1218.0' y='659.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1218.0' y='691.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1250.0' y='659.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1250.0' y='691.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1282.0' y='659.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1282.0' y='691.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1314.0' y='659.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1314.0' y='691.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1346.0' y='659.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1346.0' y='691.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1378.0' y='659.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1378.0' y='691.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1410.0' y='659.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1410.0' y='691.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1442.0' y='659.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1442.0' y='691.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1474.0' y='659.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1474.0' y='691.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1506.0' y='659.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1506.0' y='691.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1538.0' y='659.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1538.0' y='691.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1570.0' y='659.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<rect x='1570.0' y='691.0' width='10' height='10' rx='0' fill='#d9b25b' stroke='#7a5c14' stroke-width='1.5'/>
+<text x='1061.4' y='702.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='end' font-weight='bold' fill='white'>1</text>
+<text x='1061.4' y='670.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='end' font-weight='bold' fill='white'>2</text>
+<text x='1608.6' y='702.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='start' font-weight='bold' fill='white'>31</text>
+<text x='1608.6' y='670.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='start' font-weight='bold' fill='white'>32</text>
+<text x='1335.0' y='759.1999999999999' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='middle' font-weight='bold' fill='white'>KEY</text>
+<text x='1335.0' y='791' font-family='DejaVu Sans, Arial, sans-serif' font-size='14' text-anchor='middle' font-weight='normal' fill='white'>board edge</text>
+<polyline points='936,800 1734,800' fill='none' stroke='white' stroke-width='2' stroke-dasharray='10,8'/>
+<text x='930' y='836' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>The plug sits inside the printed box with its key over the printed tab, and no pin is left outside it.</text>
+<text x='930' y='860' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>J1 has no walls to guide it: check it, then fix it with hot glue and leave it on.</text>
+<text x='930' y='884' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>From then on unplug only plug A, at the amp.</text>
+<rect x='930' y='905' width='810' height='150' rx='8' fill='none' stroke='#888' stroke-width='1.5'/>
+<text x='950' y='935' font-family='DejaVu Sans, Arial, sans-serif' font-size='18' text-anchor='start' font-weight='bold' fill='#1a1a1a'>Filling the plugs</text>
+<text x='950' y='963' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>All leads are black, so do one lead at a time: hole 1 of plug A, hole 1 of plug B, then the next number.</text>
+<text x='950' y='986' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Push each contact in from the wire side until it clicks, then tug it. Expect the upper row to want it</text>
+<text x='950' y='1009' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>turned half a turn from the lower row. Ignore any 1 moulded on the plug: go by this picture.</text>
+<text x='950' y='1032' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Wrong hole? Press the contact's small metal tongue in with a needle and pull the lead out.</text>
+<polyline points='40,1090 1760,1090' fill='none' stroke='#bbb' stroke-width='1.5'/>
+<text x='60' y='1150' font-family='DejaVu Sans, Arial, sans-serif' font-size='19' text-anchor='start' font-weight='bold' fill='#1a1a1a'>To test the cable, look at the FRONT of plug A, key on top</text>
+<text x='60' y='1176' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#555'>The front is the side that goes on the pins. Seen from there, hole 1 is at the top left.</text>
+<rect x='60' y='1216' width='792' height='124' rx='4' fill='#efe7d6' stroke='#1a1a1a' stroke-width='3'/>
+<rect x='413.0' y='1193.5' width='86' height='24' rx='0' fill='#efe7d6' stroke='#1a1a1a' stroke-width='3'/>
+<text x='456.0' y='1212' font-family='DejaVu Sans, Arial, sans-serif' font-size='14' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>KEY</text>
+<rect x='77.0' y='1234.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='96.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>1</text>
+<rect x='77.0' y='1284.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='96.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>2</text>
+<rect x='125.0' y='1234.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='144.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>3</text>
+<rect x='125.0' y='1284.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='144.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>4</text>
+<rect x='173.0' y='1234.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='192.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>5</text>
+<rect x='173.0' y='1284.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='192.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>6</text>
+<rect x='221.0' y='1234.0' width='38' height='38' rx='4' fill='#c00000' stroke='#c00000' stroke-width='1.5'/>
+<text x='240.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>7</text>
+<rect x='221.0' y='1284.0' width='38' height='38' rx='4' fill='#c00000' stroke='#c00000' stroke-width='1.5'/>
+<text x='240.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>8</text>
+<rect x='269.0' y='1234.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='275.0,1240.0 301.0,1266.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='275.0,1266.0 301.0,1240.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='288.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>9</text>
+<rect x='269.0' y='1284.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='275.0,1290.0 301.0,1316.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='275.0,1316.0 301.0,1290.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='288.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>10</text>
+<rect x='317.0' y='1234.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='336.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>11</text>
+<rect x='317.0' y='1284.0' width='38' height='38' rx='4' fill='#1e8e3e' stroke='#1e8e3e' stroke-width='1.5'/>
+<text x='336.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>12</text>
+<rect x='365.0' y='1234.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='384.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>13</text>
+<rect x='365.0' y='1284.0' width='38' height='38' rx='4' fill='#1e8e3e' stroke='#1e8e3e' stroke-width='1.5'/>
+<text x='384.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>14</text>
+<rect x='413.0' y='1234.0' width='38' height='38' rx='4' fill='#7a7a7a' stroke='#7a7a7a' stroke-width='1.5'/>
+<text x='432.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>15</text>
+<rect x='413.0' y='1284.0' width='38' height='38' rx='4' fill='#7a7a7a' stroke='#7a7a7a' stroke-width='1.5'/>
+<text x='432.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>16</text>
+<rect x='461.0' y='1234.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='480.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>17</text>
+<rect x='461.0' y='1284.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='480.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>18</text>
+<rect x='509.0' y='1234.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='515.0,1240.0 541.0,1266.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='515.0,1266.0 541.0,1240.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='528.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>19</text>
+<rect x='509.0' y='1284.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='515.0,1290.0 541.0,1316.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='515.0,1316.0 541.0,1290.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='528.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>20</text>
+<rect x='557.0' y='1234.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='576.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>21</text>
+<rect x='557.0' y='1284.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='576.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>22</text>
+<rect x='605.0' y='1234.0' width='38' height='38' rx='4' fill='#222222' stroke='#222222' stroke-width='1.5'/>
+<text x='624.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>23</text>
+<rect x='605.0' y='1284.0' width='38' height='38' rx='4' fill='#222222' stroke='#222222' stroke-width='1.5'/>
+<text x='624.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>24</text>
+<rect x='653.0' y='1234.0' width='38' height='38' rx='4' fill='#222222' stroke='#222222' stroke-width='1.5'/>
+<text x='672.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>25</text>
+<rect x='653.0' y='1284.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='659.0,1290.0 685.0,1316.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='659.0,1316.0 685.0,1290.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='672.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>26</text>
+<rect x='701.0' y='1234.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='707.0,1240.0 733.0,1266.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='707.0,1266.0 733.0,1240.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='720.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>27</text>
+<rect x='701.0' y='1284.0' width='38' height='38' rx='4' fill='white' stroke='#999' stroke-width='1.5' stroke-dasharray='4,3'/>
+<polyline points='707.0,1290.0 733.0,1316.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<polyline points='707.0,1316.0 733.0,1290.0' fill='none' stroke='#ccc' stroke-width='2'/>
+<text x='720.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='normal' fill='#777'>28</text>
+<rect x='749.0' y='1234.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='768.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>29</text>
+<rect x='749.0' y='1284.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='768.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>30</text>
+<rect x='797.0' y='1234.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='816.0' y='1259.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>31</text>
+<rect x='797.0' y='1284.0' width='38' height='38' rx='4' fill='#0b5394' stroke='#0b5394' stroke-width='1.5'/>
+<text x='816.0' y='1309.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold' fill='white'>32</text>
+<text x='930' y='1150' font-family='DejaVu Sans, Arial, sans-serif' font-size='18' text-anchor='start' font-weight='bold' fill='#1a1a1a'>Test before the cable goes near the amp</text>
+<text x='930' y='1178' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>Plug B on J1, nothing powered, no jumpers, meter on beep. To reach into a hole of plug A, push a</text>
+<text x='930' y='1204' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>resistor's leg (about 0.5 mm) into it and touch the leg with one probe. The other probe goes on:</text>
+<text x='930' y='1230' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>1-6, 11-14, 17, 18, 21, 22, 29-32: the J4 pin with the same number (printed above it).</text>
+<text x='930' y='1256' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>7: the round pad AMP5V.  23 and 24: a GND pad.  15 and 16: JP2's left pin.</text>
+<text x='930' y='1282' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>No beep between a hole and its neighbours, except 15 with 16 and 23 with 24.</text>
+<text x='930' y='1308' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>8 and 25: only on diode (on beep the UT61E lights the wrong LED). Red probe in 8, black in 25:</text>
+<text x='930' y='1334' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='start' font-weight='normal' fill='#1a1a1a'>the white OK LED glows faintly. Swapped, the red REV LED does.</text>
+<text x='1740' y='1371' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#777'>connect-amp-revive, debug board rev B2, 2026-12-23</text>
+<rect x='10' y='10' width='1780' height='1370' rx='0' fill='none' stroke='#999' stroke-width='1.5'/>
+</svg>

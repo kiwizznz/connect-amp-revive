@@ -1,0 +1,117 @@
+Debug board rev B2: how to order it (written 23 Dec 2026)
+NOT ORDERED YET. Chris approves any order.
+2 layers, 100 x 100 mm, 1.6 mm, every part on the top side. Nothing is left to solder by hand.
+
+==================================================================================
+JLCPCB  (use the two files with "jlc" in their name)
+==================================================================================
+Keep the picture  debugboard-revB2-jlc-check.png  open next to JLC's page.
+
+Before you start
+  Delete the old rev B from JLC's cart if it is still there (uploaded 15 December).
+  It has faults: the front-panel plug would not have worked. Every file you upload
+  now has "revB2" in its name, and the board itself says "REV B2".
+
+1. The board
+  Upload      debugboard-revB2-gerbers.zip
+  JLC shows   2 layers, 100 x 100 mm, quantity 5, 1.6 mm, green.
+  Choose      Surface finish: HASL (with lead).
+              Not OSP: OSP forces the dearer Standard assembly.
+  Leave everything else as it is.
+  Check       The print at the lower left of the board picture says "DEBUG BOARD REV B2".
+
+2. PCB Assembly: on
+  PCBA type                 Economic
+  Assembly side             Top
+  PCBA quantity             2 (the other 3 boards come bare), or 5
+  Tooling holes             Added by JLCPCB (2 or 3 small extra holes, normal)
+  Confirm Parts Placement   Yes. In the window that opens, tick
+                            "Do not confirm automatically".
+
+3. The two files
+  BOM file    debugboard-revB2-jlc-bom.csv
+  CPL file    debugboard-revB2-jlc-cpl.csv
+
+4. The parts page: all 45 lines found and ticked
+  Never go on with a line unticked or short of parts: that part would be missing on
+  the boards, and it can't be added later.
+  - U5, the sound chip: look at this line first. JLC's sister shop LCSC had none left
+    on 22 December. If C107671 is short, search on that line for one of these and
+    pick it, in this order. All three fit and work the same:
+      C1520792  PCM5102APW   the same chip in other packing
+      C2667024  PCM5101APWR  a touch more noise, nothing you would hear
+      C131154   PCM5100APWR  the same again
+    If you took one of them, look at U5 first in step 5: its dot must be at the upper
+    right corner of the chip.
+  - J1 is C2906002, a plain 2x16 pin header with 2.0 mm pitch. If it is out of
+    stock, C19191024 does the same job. Don't take a "box header" for J1: the
+    cable's plug doesn't fit inside one.
+  - The line U1A,U1B (the two long sockets for the ESP32) may come up unticked,
+    with a note about several types of parts. Tick it.
+  - Is any other part short? Don't pick a substitute. Send Claude a screenshot.
+
+5. The placement picture: compare it with debugboard-revB2-jlc-check.png
+  Go through all six points. Points 3 to 6 matter as much as the first two: some of
+  those parts have never been in a JLC preview of this board, and if JLC draws one
+  the wrong way round, this is where it shows.
+  JLC's camera looks at the board from above its middle, so tall parts (pin headers,
+  the two long sockets, J8) look pushed outwards. That is right. Never move a part
+  by hand.
+  1  J2 (front panel, right edge): ten legs in the middle of their ten pads, the
+     opening to the right. Its front ends just before the board edge.
+  2  J8 (green screw terminal, left edge): its arrows come in from the LEFT board
+     edge. It will seem to stick out over that edge by up to about 2.5 mm, more than
+     in our picture. That is right.
+  3  J1 (bottom edge): two rows of 16 pins inside the printed box. Either way
+     round is fine. If there is only a small chequered square, JLC has no drawing
+     of this part. That is fine too.
+  4  U3, U5, U6, U7, U8, U9 (the chips): the dot next to the small triangle printed
+     on the board. U3 and U9: five legs on five pads.
+  5  D1, D2 and D6: + on the right. D3-D5 and D9-D16: + on top. If a LED shows a
+     dot instead of + and -, the dot must be where the picture shows the +.
+  6  D7, D8, D17-D28 and Q1-Q4 (three legs): one leg on each pad.
+  JP2 may be drawn as a double block. JLC's own listing says it is an ordinary pin
+  header. If it does come with short pins and its jumper sits loose, a jumper lead
+  from one pin to the other does the same job.
+  Something looks different? Don't pay. Send Claude a screenshot.
+
+6. The price, and the last page before the cart
+  About the same as JLC's quote of 15 December for rev B:
+    2 assembled  A$100 (US$65)      5 assembled  A$155 (US$100)
+  Product description (for customs): Research / Education / DIY / Entertainment, then
+  DIY. Leave the build time as it is. Save to cart: the cart must show the bare board
+  AND its assembly.
+  Shipping and 10% GST come on top at checkout. JLC charges in US dollars, and
+  coupons apply at the payment step.
+
+7. After paying
+  4 to 6 hours after you order, JLC's own final placement is in Order History, under
+  DFM Analysis, and JLC waits for your OK. Send that picture to Claude and answer JLC
+  the same day: if nobody answers in time, JLC may build the board without your OK.
+  Look at J8 first: its wire openings must still be at the left board edge.
+  If JLC writes that parts sit close to the board edge and offers edge rails, say yes:
+  two strips that you snap off.
+
+==================================================================================
+PCBWay or any other assembler  (use the other set, don't mix the two)
+==================================================================================
+  PCB              debugboard-revB2-gerbers.zip  (RS-274X gerbers, Excellon drill)
+  BOM              debugboard-revB2-assembly-bom.xlsx  (or the .csv)
+  Placement file   debugboard-revB2-centroid.csv
+  Every part has its maker and part number; the last column has the LCSC number.
+  Through-hole parts are marked THT, with a note asking for them to be fitted.
+  U1A and U1B are two 1x22 female sockets. The ESP32 board that plugs into them is
+  not part of the order.
+
+==================================================================================
+For both
+==================================================================================
+Empty on purpose, and in neither set: J11, R38, R43, R48, R53, R95.
+
+Checks on these files: KiCad's rule check finds 0 errors and 0 open connections. A
+wiring list rebuilt from the copper in the zip matches the schematic. Both parts
+lists and both placement files hold the same 195 parts.
+
+What to buy besides the board (ESP32, amp cable, jumpers, mic, standoffs) and the
+steps for the first power-up are in the README:
+https://github.com/kiwizznz/connect-amp-revive/tree/main/hardware/debug-board

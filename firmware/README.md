@@ -1,17 +1,14 @@
 # Firmware (to come)
 
-ESP32-S3 firmware for the [carrier board](../hardware/carrier/README.md).
+ESP32-S3 firmware for the [debug board](../hardware/debug-board/README.md), the next board to be built. It replaces the carrier board that this page was first written for.
 
 ## Breadboard probe (now)
 
-[`breadboard-probe/`](breadboard-probe/) is a small Arduino sketch for the [breadboard test rig](../hardware/breadboard/README.md). It runs on an ESP32-S3 or classic ESP32 dev board, logs every unknown pin and pulls one control pin at a time.
+[`breadboard-probe/`](breadboard-probe/) is a small Arduino sketch for the [breadboard test rig](../hardware/breadboard/README.md). It runs on an ESP32-S3 or classic ESP32 dev board, logs every unknown pin and pulls one control pin at a time. Don't flash it on the debug board: the pins there are different.
 
-## First job: a bring-up and mapping tool
+## Next: the test firmware for the debug board
 
-Run it with the speakers disconnected. It will:
-1. read every status pin with all outputs off;
-2. pull each control pin low in turn, one at a time, and log what changes;
-3. walk the ten front-panel lines to find the buttons, the LED and ground.
+Not written yet. What it has to do, command by command and register by register, is in [`TEST-FIRMWARE.md`](../hardware/debug-board/TEST-FIRMWARE.md). The [first power-up](../hardware/debug-board/README.md#first-power-up) of the board needs it from step 3 on.
 
 ## Then: the audio receiver
 
