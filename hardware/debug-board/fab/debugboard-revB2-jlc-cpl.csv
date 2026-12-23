@@ -74,7 +74,7 @@ D28,BAT54S,SOT-23,182.900mm,-112.700mm,Top,90.0
 F1,PTC 1.1A hold,Fuse_1206_3216Metric,119.250mm,-82.500mm,Top,270.0
 FB1,600R@100MHz,L_0603_1608Metric,119.250mm,-97.100mm,Top,270.0
 J1,2x16 2.0 mm box header,BoxHeader_2x16_P2.00mm_Vertical,150.000mm,-145.000mm,Top,0.0
-J2,PicoBlade 10-pin,Molex_PicoBlade_53261-1071_1x10-1MP_P1.25mm_Horizontal,195.800mm,-71.500mm,Top,180.0
+J2,PicoBlade 10-pin,Molex_PicoBlade_53261-1071_1x10-1MP_P1.25mm_Horizontal,195.450mm,-71.500mm,Top,180.0
 J3,Patch panel,PinHeader_2x18_P2.54mm_Vertical,149.990mm,-129.730mm,Top,0.0
 J4,Test row,PinHeader_1x20_P2.54mm_Vertical,152.530mm,-137.000mm,Top,0.0
 J5,Spare drivers,PinHeader_1x06_P2.54mm_Vertical,183.350mm,-143.500mm,Top,0.0

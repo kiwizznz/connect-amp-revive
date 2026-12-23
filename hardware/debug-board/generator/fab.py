@@ -5,11 +5,11 @@
 JLCPCB: -jlc-bom.csv and -jlc-cpl.csv hold every fitted part (Economic PCBA, top side), the
 through-hole connectors included, so nothing is left to solder by hand. U1 (the plug-in DevKit) is
 listed as its two 1x22 female headers, U1A (DevKit pads 1-22) and U1B (pads 23-44). Every part sits at
-the centre of its pads, which is where JLC's library parts have their origin (KiCad's is pin 1 for
-through-hole parts, and 0.6 mm off for J2). SMD rotations carry JLC's usual corrections. Through-hole
-parts turn like JLC's library parts: a header row runs to the right from pin 1 at 0 deg, so the angle
-is the direction from pin 1 along its row; J8's library part lies the other way round. Check J1's notch
-and J8's wire entry in JLC's placement preview before paying.
+the middle of its pads, where JLC's library parts have their origin (KiCad's is pin 1 for through-hole
+parts, and 0.95 mm off for J2). SMD rotations carry JLC's usual corrections. Through-hole parts turn
+like JLC's library parts: a header row runs to the right from pin 1 at 0 deg, so the angle is the
+direction from pin 1 along its row; J8's library part lies the other way round. Check J1's notch and
+J8's wire entry in JLC's placement preview before paying.
 
 Any other assembler (PCBWay etc.): the same gerber zip, -assembly-bom.csv/.xlsx (PCBWay's template
 columns, maker part numbers, every fitted part) and -centroid.csv (the same parts, KiCad's own
@@ -108,11 +108,12 @@ def tht(m):
 
 
 def centre(m, nums):
-    """The middle of the box around the part's pads: the origin of JLC's library parts. KiCad's own
-    origin is pin 1 on through-hole parts and the middle of the pads on SMD ones, except J2's."""
-    bs = [p.GetBoundingBox() for p in m.Pads() if nums is None or p.GetNumber() in nums]
-    return ((min(q.GetX() for q in bs) + max(q.GetRight() for q in bs)) / 2e6,
-            (min(q.GetY() for q in bs) + max(q.GetBottom() for q in bs)) / 2e6)
+    """The middle of the part's pad centres: the origin of JLC's library parts. KiCad's own origin is
+    pin 1 on through-hole parts and the same middle on SMD ones, except on J2: JLC's 15 Dec 2026 preview,
+    made with KiCad's origin, drew J2 0.96 mm too far right, and its pads' middle is 0.95 mm to the left."""
+    ps = [p.GetPosition() for p in m.Pads() if nums is None or p.GetNumber() in nums]
+    xs, ys = [p.x for p in ps], [p.y for p in ps]
+    return (min(xs) + max(xs)) / 2e6, (min(ys) + max(ys)) / 2e6
 
 
 def row_angle(m, nums):
