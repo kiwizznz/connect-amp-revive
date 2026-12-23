@@ -1,26 +1,30 @@
 #!/bin/sh
-# Regenerates the debug board (rev B): KiCad schematic, review files and the placed board.
+# Regenerates the debug board (rev B2): KiCad schematic, review files and the placed board.
 #   ../kicad/                       KiCad 7 project (schematic + board)
-#   ../debugboard-revB-schematic.pdf, -block-diagram.svg, -bom.csv
+#   ../debugboard-revB2-schematic.pdf, -block-diagram.svg, -bom.csv
 # netcheck.py stops the build if KiCad's own netlist differs from what build_kicad.py meant
 # to draw, or breaks a rule in design.py. Needs Python 3 and KiCad 7 (kicad-cli + pcbnew).
 #
 # Routing, order files and pictures (after this script):
-#   xvfb-run -a java -jar freerouting-1.9.0.jar -de ../kicad/debugboard.dsn -do routed.ses -mp 80 -mt 0
-#   (a few minutes; or use the committed ../kicad/debugboard-routed.ses, which matches this placement)
 #   python3 ses_import.py ../kicad/debugboard.kicad_pcb ../kicad/debugboard-routed.ses
 #   python3 fab.py ../kicad/debugboard.kicad_pcb /tmp/debugboard.net ../fab
-#   python3 render.py ../kicad/debugboard.kicad_pcb top ../debugboard-revB-top.png    (and bottom)
-# The placement and pre-routes are deterministic, so the committed SES fits every rebuild.
+#   python3 render.py ../kicad/debugboard.kicad_pcb top ../debugboard-revB2-top.png    (and bottom)
+# The placement (../kicad/placement.json holds the parts that a program placed) and the pre-routes are
+# deterministic, so the committed routing snapshot (.ses) fits every rebuild.
+#
+# Where the snapshot comes from: Freerouting routed rev B (a few minutes),
+#   xvfb-run -a java -jar freerouting-1.9.0.jar -de ../kicad/debugboard.dsn -do routed.ses -mp 80 -mt 0
+# and maze.py joined the few links it had left open. For rev B2 only the tracks of the changed nets were
+# redone by hand on that result, and ses_export.py wrote it back to the snapshot.
 set -e
 cd "$(dirname "$0")"
 python3 footprints.py ../kicad/debugboard.pretty
 python3 build_kicad.py ../kicad
 kicad-cli sch export netlist -o /tmp/debugboard.net ../kicad/debugboard.kicad_sch
 python3 netcheck.py /tmp/debugboard.net ../kicad/intent.json ../kicad/roles.json
-kicad-cli sch export pdf -o ../debugboard-revB-schematic.pdf ../kicad/debugboard.kicad_sch
-python3 block_diagram.py ../debugboard-revB-block-diagram.svg
-python3 bom.py ../kicad/intent.json ../debugboard-revB-bom.csv
+kicad-cli sch export pdf -o ../debugboard-revB2-schematic.pdf ../kicad/debugboard.kicad_sch
+python3 block_diagram.py ../debugboard-revB2-block-diagram.svg
+python3 bom.py ../kicad/intent.json ../debugboard-revB2-bom.csv
 python3 build_pcb.py /tmp/debugboard.net ../kicad/debugboard.kicad_pcb
 # DSN without the GND pours, so the router really routes GND (it treats pours as planes)
 python3 - <<'PY'

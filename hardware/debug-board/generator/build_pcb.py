@@ -1,18 +1,22 @@
-"""Places the debug board (rev B) and writes the unrouted board for Freerouting.
+"""Places the debug board (rev B2) and writes the board with its hand-made tracks, ready for the router's.
 
     kicad-cli sch export netlist -o /tmp/debugboard.net ../kicad/debugboard.kicad_sch
     python3 build_pcb.py /tmp/debugboard.net ../kicad/debugboard.kicad_pcb
 
 Layout (100 x 100 mm, 2 layers, all parts on top), signal flow bottom to top:
-  bottom edge   J1 (ribbon to the amp), J4 test row, J3 patch panel, test points, JP2, J5
+  bottom edge   J1 (cable to the amp), J4 test row, J3 patch panel, test points, JP2, J5
   lower band    the 12 input channels in a row, in patch-panel order
   middle        power and the speaker-sense ADC (J8, J9) on the left, drivers and their LEDs on the
                 right; front panel J2/J10 on the right edge
   top           the plug-in ESP32-S3 DevKit on two 1x22 sockets (USB ports at its right end), with
                 the DAC and the 3.3 V regulator underneath it; expander and 5 V buffer to its right
 Big parts sit at fixed spots; every small part is placed next to the pads it connects to,
-inside its block's area. Deterministic: the same netlist gives the same board.
+inside its block's area. Those spots are frozen in ../kicad/placement.json, because the search
+follows the nets: without the file, a small change in the schematic could move parts off their
+tracks. Delete the file to place from scratch (the board then has to be routed again as well).
+Deterministic: the same netlist gives the same board.
 """
+import json
 import math
 import os
 import sys
@@ -22,7 +26,10 @@ from sexp import parse, find, find1
 import design as D
 
 NET, OUT = sys.argv[1], sys.argv[2]
-FPLIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kicad", "debugboard.pretty")
+KICAD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kicad")
+FPLIB = os.path.join(KICAD, "debugboard.pretty")
+FROZEN_AT = os.path.join(KICAD, "placement.json")
+FROZEN = json.load(open(FROZEN_AT)) if os.path.exists(FROZEN_AT) else {}     # ref -> [x, y, rotation]
 MM = pcbnew.FromMM
 V = pcbnew.VECTOR2I
 W, H = 100.0, 100.0
@@ -192,8 +199,15 @@ def cost(ref, rot, x, y, anchor=None):
     return s
 
 
+auto_placed = []
+
+
 def auto(ref, region, anchor=None, rots=(0, 90, 180, 270), step=0.25, gap=0.15):
-    """Put ref inside region, as close as possible to what it connects to."""
+    """Put ref inside region, as close as possible to what it connects to (or on its frozen spot)."""
+    auto_placed.append(ref)
+    if FROZEN:
+        put(ref, *FROZEN[ref])
+        return
     _, pads = geo(ref, 0)
     pts = [p for num, dx, dy, net in pads if net and net != GNDN for p in placed_pads.get(net, [])]
     if anchor:                      # a decoupling cap etc.: search outward from its pin
@@ -243,8 +257,8 @@ put_pad("J4", "1", J3_X0, 87.0, 90)
 put_pad("J3", "1", J3_X0, J3_Y, 90)
 put_pad("J5", "1", 77.0, 93.5, 90)
 put_pad("JP2", "1", 23.0, 95.5, 90)
-# test points in a labelled grid at the bottom left
-TP_AT = {"TP1": (5.8, 80.0), "TP2": (10.3, 80.0), "TP3": (14.8, 80.0), "TP8": (19.3, 80.0),
+# test points in a labelled grid at the bottom left (TP1 and TP2, rev B's amp-rail pads, are gone)
+TP_AT = {"TP3": (14.8, 80.0), "TP8": (19.3, 80.0),
          "TP4": (5.8, 85.5), "TP5": (10.3, 85.5), "TP6": (14.8, 85.5), "TP7": (19.3, 85.5)}
 for ref, (tx_, ty_) in TP_AT.items():
     put(ref, tx_, ty_)
@@ -255,10 +269,12 @@ for ref, (tx_, ty_) in TP_AT.items():
 DK_X, DK_Y1, DK_ROW = 9.0, 26.86, 22.86
 DK_Y3 = DK_Y1 - DK_ROW
 put_pad("U1", "1", DK_X, DK_Y1, 0, reserve=False)
-DK_E0, DK_E1 = DK_X - (62.87 - 21 * 2.54) / 2, DK_X + 21 * 2.54 + (62.87 - 21 * 2.54) / 2   # the DevKit's ends
+DK_E0, DK_E1 = DK_X - (62.87 - 21 * 2.54) / 2, DK_X + 21 * 2.54 + (62.87 - 21 * 2.54) / 2   # limits for the parts under it
 for yr in (DK_Y1, DK_Y3):
     occupied.append((DK_X - 1.8, yr - 1.8, DK_X + 21 * 2.54 + 1.8, yr + 1.8, "U1 header"))   # its courtyard
-ANT = (DK_E0, DK_Y3 + 1.0, DK_X + 2.8, DK_Y1 - 1.0)      # the module's PCB antenna: no copper under it
+# The DevKit's own board runs from ~1.5 mm before pin 1 to ~8.5 mm past pin 22 (its USB ports), and the
+# module's PCB antenna sticks out to ~7.5 mm before pin 1: no copper under it, right to the board edge.
+ANT = (0.0, DK_Y3 + 1.0, DK_X + 2.8, DK_Y1 - 1.0)
 occupied.append(ANT + ("antenna keep-out",))
 UNDER = (DK_X + 3.4, DK_Y3 + 1.2, DK_E1 - 0.6, DK_Y1 - 1.2)   # free space under the DevKit
 put_pad("JP1", "1", 11.0, 31.6, 90)       # pins 1 (AMP) 2 (to fuse) 3 (USB) left to right
@@ -274,7 +290,7 @@ put("U5", 54.5, 16.6, 270)     # DAC under the DevKit, I2S pins (bottom row) fac
 put("U6", 24.75, 50.0, 0)      # speaker-sense ADC next to J8
 put("U7", 73.0, 8.6, 0)        # expander, right of the DevKit's USB end
 put("U8", 73.0, 23.0, 0)       # 5 V buffer
-# ribbon polarity LEDs in a labelled row under J5: R1, then white OK, then red REV
+# cable-check LEDs in a labelled row under J5: R1, then white OK, then red REV
 put("R1", 76.8, 97.6, 0)
 put("D1", 80.8, 97.6, 0)
 put("D2", 86.0, 97.6, 0)
@@ -297,7 +313,7 @@ for i, (func, r_ser, r_pu, c_f, d_cl, r_pd) in enumerate(cells):
     put(d_cl, cx, cy + 3.2, 270)          # BAT54S: common pin (IN_S) down, clamp pins up
     put(r_ser, cx, cy + 7.5, 90)          # 20k: amp side (pad 1) down
     put(c_f, cx - 2.3, cy + 7.0, 90)      # 1 nF: IN_S down, GND up
-    put(r_pu, cx + 1.9, cy + 10.4, 180)   # 10k pull-up pad (not fitted except IN8)
+    put(r_pu, cx + 1.9, cy + 10.4, 180)   # pull-up pad (fitted on IN8 and IN12 only)
     if r_pd:
         put(r_pd, cx + 2.3, cy + 7.0, 270)
 
@@ -364,8 +380,9 @@ for col, refs, anchor in columns:
 
 # ------------------------------------------------------------------ silkscreen
 def silk(text, x_, y_, size=0.8, rot=0, just="center", layer=pcbnew.F_SilkS, bold=False):
+    """size = letter width; letters are at least 1.0 mm high, JLC's minimum for legible text."""
     t = pcbnew.PCB_TEXT(board); t.SetText(text); t.SetLayer(layer)
-    t.SetTextSize(V(MM(size), MM(size)))
+    t.SetTextSize(V(MM(size), MM(max(size, 1.0))))
     t.SetTextThickness(MM(max(0.2, size * 0.2) if bold else max(0.15, size * 0.15)))   # JLC: 0.15 mm stroke min
     t.SetPosition(P(x_, y_)); t.SetTextAngleDegrees(rot)
     t.SetHorizJustify({"left": pcbnew.GR_TEXT_H_ALIGN_LEFT, "right": pcbnew.GR_TEXT_H_ALIGN_RIGHT,
@@ -384,7 +401,7 @@ for row, (pin, func) in enumerate(D.PATCH):
 silk("J1 PIN", J3_X0 - 2.2, J3_Y + 2.9, 1.0, just="right")
 silk("PATCH PANEL", 14.0, 74.8, 1.0, bold=True)
 silk("J1 LINE (LOWER ROW)", 14.0, 76.3, 0.8)
-silk("TO FUNCTION (UPPER)", 14.0, 77.7, 0.8)
+silk("TO FUNCTION (UPPER)", 14.0, 77.95, 0.8)
 for k, name in ((19, "G"), (20, "G")):
     silk(name, J3_X0 + (k - 1) * PITCH, 87.0 + 2.1, 1.0)
 silk("TEST", J3_X0 - 2.2, 87.0, 1.0, just="right")
@@ -393,21 +410,20 @@ for i, (func, *_rest) in enumerate(cells):
 for i, (name, _) in enumerate(LEDS):
     silk(name, LED_X0 + i * LED_DX, LED_Y + 2.5, 1.0)
 for i, txt in enumerate(["AMP", "5V", "3V3"]):
-    silk(txt, STAT_X0 + i * 3.6, STAT_Y + 2.1, 0.8)
-TP_TXT = {"TP1": "+14VA", "TP2": "AMP3V3", "TP3": "AMP5V", "TP8": "FP10", "TP4": "+5V", "TP5": "3V3",
-          "TP6": "GND", "TP7": "GND"}
+    silk(txt, STAT_X0 + i * 3.6, STAT_Y + 2.35, 0.8)
+TP_TXT = {"TP3": "AMP5V", "TP8": "FP10", "TP4": "+5V", "TP5": "3V3", "TP6": "GND", "TP7": "GND"}
 for ref, (tx_, ty_) in TP_AT.items():
     silk(TP_TXT[ref], tx_, ty_ + 2.1, 0.8)
     fps[ref].Reference().SetVisible(False)
 for pin_, txt in (("1", "AMP"), ("2", "5V"), ("3", "USB")):     # 1-2 = 5 V from the amp, 2-3 = from USB
     xj, yj = pad_at("JP1", pin_)
-    silk(txt, xj, yj + 2.0, 0.8)
+    silk(txt, xj, yj + 2.25, 0.8)
 xg, yg = pad_at("JP2", "1")
 silk("AMP GND LINK", xg + 1.27, yg - 2.1, 0.8)
 for i, txt in enumerate(["PL3", "PL4", "DH3", "DH4", "G", "G"]):
     xj, yj = pad_at("J5", str(i + 1))
     silk(txt, xj, yj - 2.0, 0.8)
-J7_TXT = ["3V3", "5V", "G", "G", "SDA", "SCL", "P16", "P17"]   # 3 chars fit the pitch
+J7_TXT = ["G", "5V", "3V3", "G", "SDA", "SCL", "P16", "P17"]   # 3 chars fit the pitch
 for i, txt in enumerate(J7_TXT):
     xj, yj = pad_at("J7", str(i + 1))
     silk(txt, xj, yj + (2.2 if i % 2 == 0 else -2.2), 0.8)
@@ -430,26 +446,29 @@ x1_, y1_ = pad_at("J1", "1")
 silk("1", x1_ - 1.6, y1_ - 1.0, 0.8)
 x2_, y2_ = pad_at("J1", "32")
 silk("32", x2_ + 1.9, y2_ + 1.0, 0.8)
-silk("AMP RIBBON (32-WAY 2.0 MM)", 50.0, 90.6, 0.8)
+silk("AMP CABLE (32-WAY 2.0 MM)", 50.0, 90.6, 0.8)
+silk("FRONT", 95.9, 7.7, 0.8); silk("PANEL", 95.9, 9.0, 0.8)
+silk("RED WIRE", 95.4, 32.1, 0.8)                        # J2's pad 1 end: the cable's red wire goes here
+silk("SPARE DRIVERS", pad_at("J5", "1")[0] + 2.5 * PITCH, pad_at("J5", "1")[1] - 3.5, 0.8)
+silk("EXPANSION", pad_at("J7", "1")[0] + 1.5 * PITCH, pad_at("J7", "2")[1] - 3.8, 0.8)
+silk("LOGIC", pad_at("J11", "8")[0] + 1.8, pad_at("J11", "8")[1], 0.8, just="left")
 d1x, d1y = pos["D1"][:2]; d2x, d2y = pos["D2"][:2]
 silk("OK", d1x + 1.45, d1y, 0.8, just="left"); silk("REV", d2x + 1.45, d2y, 0.8, just="left")
-silk("RIBBON", 75.3, 97.6, 0.8, just="right")
-# the DevKit: its outline ends, which way round it goes, and the antenna keep-out
-for xe, y0_ in ((DK_E0, 7.0), (DK_E1, DK_Y3 - 1.27)):      # the left end stops short of H1's copper
-    seg((xe, y0_), (xe, DK_Y1 + 1.27), pcbnew.F_SilkS, 0.15)
+silk("CABLE", 75.3, 97.6, 0.8, just="right")
+# the DevKit: where its own board ends, which way round it goes, and the antenna keep-out. The right end
+# is only drawn between U7 and U8, the left one between the two sockets.
+for xe, ya_, yb_ in ((DK_X - 1.65, 5.7, 25.2), (DK_X + 61.4, 13.2, 19.3)):
+    seg((xe, ya_), (xe, yb_), pcbnew.F_SilkS, 0.15)
 silk("USB", DK_E1 - 2.4, (DK_Y1 + DK_Y3) / 2 - 3.2, 1.0, rot=90, bold=True)
 silk("PORTS", DK_E1 - 2.4, (DK_Y1 + DK_Y3) / 2 + 3.4, 1.0, rot=90, bold=True)
-silk("ANTENNA", DK_E0 + 2.0, (DK_Y1 + DK_Y3) / 2, 0.8, rot=90)
+silk("ANTENNA", 4.3, (DK_Y1 + DK_Y3) / 2, 0.8, rot=90)
 silk("ESP32-S3-DEVKITC-1", 24.0, DK_Y3 + 3.2, 1.0, bold=True)
 silk("USB PORTS TO THE RIGHT", 24.0, DK_Y3 + 4.7, 0.8)
-silk("5V", DK_X + 20 * 2.54, DK_Y1 + 2.0, 0.8)
-silk("G", DK_X + 21 * 2.54, DK_Y1 + 2.0, 0.8)
-silk("3V3", DK_X + 1.27, DK_Y1 + 2.0, 0.8)
+silk("5V", DK_X + 20 * 2.54, DK_Y1 + 2.25, 0.8)
+silk("G", DK_X + 21 * 2.54, DK_Y1 + 2.25, 0.8)
+silk("3V3", DK_X + 1.27 + 1.63, DK_Y1 + 2.25, 0.8)       # beside the socket's pin-1 mark
 silk("CONNECT-AMP-REVIVE", 14.0, 72.0, 1.0, bold=True)
-silk("DEBUG BOARD REV B  2026-12", 14.0, 73.3, 0.8)
-
-
-
+silk(f"DEBUG BOARD REV {D.REV}  {D.DATE[:7]}", 14.0, 73.3, 0.8)
 
 # keep parts off the DevKit's pin-1 mark (silk, below its pin 1) and off the spot left of JP1 where
 # its reference goes
@@ -544,12 +563,31 @@ def en_strap(ref):
 
 for r in ("U3", "U9"):
     en_strap(r)
-# TP1 (+14VA test pad, in the test-pad grid) to J1-19: along the bottom edge under J1, then up
-# between the test-pad columns (the J1 fan-out leaves the router no other way through)
-xj, yj = pad_at("J1", "19")
-xt, yt = pad_at("TP1", "1")
-xv = (xt + pad_at("TP2", "1")[0]) / 2
-trk([(xj, yj), (xj, H - 1.6), (xv, H - 1.6), (xv, yt + 1.6), (xt, yt)], "AMP_14VA")
+# the amp's ground (J1-15 and 16) to JP2: one wide track along the bottom edge under J1, since it is the
+# reference for the audio
+xj, yj = pad_at("J1", "15")
+x2, y2 = pad_at("J1", "16")
+xg, yg = pad_at("JP2", "1")
+trk([(xg, yg), (xg, H - 3.8), (xg + 1.4, H - 2.4), (xj, H - 2.4), (xj, yj)], "AMP_AGND", w=1.2)
+trk([(xj, yj), (x2, y2)], "AMP_AGND", layer=pcbnew.B_Cu, w=1.0)     # POL_A runs between the rows on top
+# front panel: J10's pins run down the board in the same order as the wires of J2's cable, so each link is a
+# short run on the top layer: out of J10, up or down in its own lane, into J2's pad. The lanes are
+# nested, the longest nearest to J2; the red LED's row is close enough for a plain diagonal.
+def panel_link(wire, lane):
+    (xa, ya), (xb, yb) = pad_at("J10", str(wire)), pad_at("J2", str(11 - wire))
+    net = D.PANEL[wire]
+    assert fps["J2"].FindPadByNumber(str(11 - wire)).GetNetname() == net, wire
+    s = 1 if yb > ya else -1
+    if lane is None:
+        pts = [(xa, ya), (xa + abs(yb - ya), yb), (xb, yb)]
+    else:
+        c = 0.3                                                # corners cut at 45 degrees
+        pts = [(xa, ya), (lane - c, ya), (lane, ya + s * c), (lane, yb - s * c), (lane + c, yb), (xb, yb)]
+    trk(pts, net)
+
+
+for wire, lane in ((1, 92.75), (2, 92.25), (3, 91.75), (4, 91.25), (5, None), (8, 91.25), (9, 91.75), (10, 92.25)):
+    panel_link(wire, lane)
 # +5V from F1 down to FB1 (bottom layer between the two vias), then +5VA: bead -> C23 -> U6 VCC, and
 # C23 -> C22 (the bulk cap)
 f1x, f1y = pad_at("F1", "2")
@@ -686,12 +724,17 @@ pour(pcbnew.F_Cu, GNDN)
 
 
 # ------------------------------------------------------------------ reference designators
-# 0.8 mm text with a 0.15 mm stroke (JLC's legible minimum), each moved to the first spot around
-# its part that clears every pad, every outline and every other label. A reference with no free
+# Letters 1.0 mm high and 0.8 mm wide with a 0.15 mm stroke (JLC's legible minimum), each moved to the first
+# spot around its part that clears every pad, every outline and every other label. A reference with no free
 # spot moves to the fab layer (it stays on the assembly drawing). Fully deterministic.
 def bbmm(bb, grow=0.0):
     return (pcbnew.ToMM(bb.GetX()) - OX - grow, pcbnew.ToMM(bb.GetY()) - OY - grow,
             pcbnew.ToMM(bb.GetRight()) - OX + grow, pcbnew.ToMM(bb.GetBottom()) - OY + grow)
+
+
+def ink(t):
+    """Box around a text's strokes (KiCad's own bounding box is 0.2-0.3 mm bigger on every side)."""
+    return bbmm(t.GetEffectiveShape().BBox())
 
 
 def hits(r, obst):
@@ -725,7 +768,13 @@ for m in board.GetFootprints():
             silk_obst.append(bbmm(g.GetBoundingBox(), SILK_GAP))
 for d in board.GetDrawings():
     if d.GetLayer() == pcbnew.F_SilkS:
-        silk_obst.append(bbmm(d.GetBoundingBox(), SILK_GAP))
+        r = ink(d) if d.GetClass() == "PCB_TEXT" else bbmm(d.GetBoundingBox())
+        silk_obst.append((r[0] - SILK_GAP, r[1] - SILK_GAP, r[2] + SILK_GAP, r[3] + SILK_GAP))
+# keep two references on the left of their part: above JP1 is the DevKit's "3V3", below J5 the cable-check LEDs
+xj, yj = pad_at("JP1", "1")
+silk_obst.append((xj - 1.0, yj - 3.4, xj + 7.0, yj - 1.4))
+xj, yj = pad_at("J5", "1")
+silk_obst.append((xj + 4.3, yj + 1.9, xj + 7.9, yj + 2.6))
 # part bodies (fab outline) too: a reference printed under a part can't be read once it is fitted
 for m in board.GetFootprints():
     if m.GetReference() == "U1":
@@ -748,13 +797,13 @@ def body_of(m):
 
 def place_ref(m, size):
     t = m.Reference()
-    t.SetTextSize(V(MM(size), MM(size))); t.SetTextThickness(MM(0.15)); t.SetKeepUpright(True)
+    t.SetTextSize(V(MM(size), MM(max(size, 1.0)))); t.SetTextThickness(MM(0.15)); t.SetKeepUpright(True)
     t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER); t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
     rot = m.GetOrientationDegrees()
 
     def at(x_, y_, ang):
         t.SetTextAngle(pcbnew.EDA_ANGLE(ang - rot, pcbnew.DEGREES_T)); t.SetPosition(P(x_, y_))
-        return bbmm(t.GetBoundingBox())
+        return ink(t)
 
     r0 = at(0, 0, 0)
     tw, th = r0[2] - r0[0], r0[3] - r0[1]
@@ -800,6 +849,9 @@ for m in sorted(board.GetFootprints(), key=ref_rank):
 print("references on silk:", len([m for m in board.GetFootprints() if m.Reference().GetLayer() == pcbnew.F_SilkS
                                   and m.Reference().IsVisible()]), "; on fab only:", " ".join(moved) or "none")
 
+if not FROZEN:
+    rows = ",\n".join(f'"{r}": [{pos[r][0]:g}, {pos[r][1]:g}, {pos[r][2]:g}]' for r in auto_placed)
+    open(FROZEN_AT, "w").write("{\n" + rows + "\n}\n")
 board.BuildConnectivity()
 pcbnew.SaveBoard(OUT, board)
 # custom DRC rule: a through-hole pin with one spoke on a layer (a track blocks the others) is

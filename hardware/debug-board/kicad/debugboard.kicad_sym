@@ -39,7 +39,7 @@
         hide))
     (property
       "ki_description"
-      "2x16 2.0 mm keyed box header; a 32-way IDC ribbon goes to the middle board's 32-pin header"
+      "2x16 2.0 mm keyed box header; a 32-way cable goes to the middle board's 32-pin header"
       (at 0 0 0)
       (effects
         (font
@@ -575,7 +575,7 @@
         hide))
     (property
       "ki_description"
-      "10-pin 1.25 mm PicoBlade socket for the front-panel cable (same pinout as the old J15007)"
+      "10-pin 1.25 mm PicoBlade socket for the front-panel cable (pad n takes wire 11 - n of the old J15007)"
       (at 0 0 0)
       (effects
         (font
@@ -599,7 +599,7 @@
         (at 8.89 22.86 180)
         (length 2.54)
         (name
-          "MUTE"
+          "n.c."
           (effects
             (font
               (size 1.27 1.27))))
@@ -614,7 +614,7 @@
         (at 8.89 17.78 180)
         (length 2.54)
         (name
-          "LED_GRN"
+          "VOL-"
           (effects
             (font
               (size 1.27 1.27))))
@@ -629,7 +629,7 @@
         (at 8.89 12.7 180)
         (length 2.54)
         (name
-          "LED_ORG"
+          "VOL+"
           (effects
             (font
               (size 1.27 1.27))))
@@ -644,7 +644,7 @@
         (at 8.89 7.62 180)
         (length 2.54)
         (name
-          "LED_WHT"
+          "GND"
           (effects
             (font
               (size 1.27 1.27))))
@@ -659,7 +659,7 @@
         (at 8.89 2.54 180)
         (length 2.54)
         (name
-          "LED_RED"
+          "GND"
           (effects
             (font
               (size 1.27 1.27))))
@@ -674,7 +674,7 @@
         (at 8.89 -2.54 180)
         (length 2.54)
         (name
-          "GND"
+          "LED_RED"
           (effects
             (font
               (size 1.27 1.27))))
@@ -689,7 +689,7 @@
         (at 8.89 -7.62 180)
         (length 2.54)
         (name
-          "GND"
+          "LED_WHT"
           (effects
             (font
               (size 1.27 1.27))))
@@ -704,7 +704,7 @@
         (at 8.89 -12.7 180)
         (length 2.54)
         (name
-          "VOL+"
+          "LED_ORG"
           (effects
             (font
               (size 1.27 1.27))))
@@ -719,7 +719,7 @@
         (at 8.89 -17.78 180)
         (length 2.54)
         (name
-          "VOL-"
+          "LED_GRN"
           (effects
             (font
               (size 1.27 1.27))))
@@ -734,7 +734,7 @@
         (at 8.89 -22.86 180)
         (length 2.54)
         (name
-          "n.c."
+          "MUTE"
           (effects
             (font
               (size 1.27 1.27))))

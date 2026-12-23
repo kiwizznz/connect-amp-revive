@@ -1,8 +1,8 @@
 """Board renders for the README and the project page, in JLC-like colours (green mask, gold pads,
 white silkscreen), from the routed board.
 
-    python3 render.py ../kicad/debugboard.kicad_pcb top ../debugboard-revB-top.png
-    python3 render.py ../kicad/debugboard.kicad_pcb bottom ../debugboard-revB-bottom.png
+    python3 render.py ../kicad/debugboard.kicad_pcb top ../debugboard-revB2-top.png
+    python3 render.py ../kicad/debugboard.kicad_pcb bottom ../debugboard-revB2-bottom.png
 
 Each layer is plotted by kicad-cli as a black SVG, recoloured and stacked, then holes are drawn on
 top. The PNG needs an SVG rasteriser: rsvg-convert or inkscape if installed, or any command given

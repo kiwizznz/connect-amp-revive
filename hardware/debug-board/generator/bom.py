@@ -1,6 +1,6 @@
 """Bill of materials from the generator's part record (../kicad/intent.json).
 
-    python3 bom.py ../kicad/intent.json ../debugboard-revB-bom.csv
+    python3 bom.py ../kicad/intent.json ../debugboard-revB2-bom.csv
 
 One row per (value, footprint, LCSC, fitted), with the maker and maker part number from parts.py
 so any assembler can source the parts. DNP rows are listed so the pads are known, with Qty 0.

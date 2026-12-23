@@ -1,14 +1,20 @@
-"""Debug board (rev B): the one place that says which pin goes where.
+"""Debug board (rev B2): the one place that says which pin goes where.
 
 J1 pin numbers are the middle-board 32-pin header numbers used in docs/pin-map.md
-(they match the old CPU board's J15503 silkscreen). The board plugs into that header
-through a 32-way 2.0 mm IDC ribbon, so pin n here is pin n on the amp.
+(they match the old CPU board's J15503 silkscreen). A 32-way 2.0 mm cable (single leads in a
+2x16 housing at each end, see the README) joins the two, so pin n here is pin n on the amp.
 """
+
+# ------------------------------------------------------------------ revision
+# The title blocks, the silkscreen and every generated file name take it from here.
+REV = "B2"
+DATE = "2026-12-23"
+FILES = f"debugboard-rev{REV}"
 
 # ------------------------------------------------------------------ J1: amp header
 # kind: sig = signal line (goes to the patch panel), pwr = +5V from the amp,
-# gnd = logic ground, agnd = the amp's ground group (9-group), tp = test pad only, nc = not connected,
-# pol = ribbon polarity check only (pins 8 and 25 light a white/red LED pair and feed nothing else)
+# gnd = logic ground, agnd = the amp's ground group (9-group), nc = not connected on this board,
+# pol = cable check only (pins 8 and 25 light a white/red LED pair and feed nothing else)
 J1 = {
     1: ("sig", "FAULT", "Fault flag: low only when the amp latched a fault (13.8k pull-up to 5V, amp side)"),
     2: ("sig", "?", "Unknown, never changed in tests (13.8k pull-up to 5V, amp side)"),
@@ -18,35 +24,36 @@ J1 = {
     6: ("sig", "PLAY", "Follows play (status)"),
     7: ("pwr", "+5V", "+5V from the amp"),
     8: ("pol", "+5V", "+5V from the amp: polarity check LED only (5V is taken from pin 7)"),
-    9: ("agnd", "AGND", "Amp ground group (9, 10, 15, 16, 20)"),
-    10: ("agnd", "AGND", "Amp ground group"),
+    9: ("nc", "AGND", "Amp ground group: joined to 15 and 16 on the middle board, not used here"),
+    10: ("nc", "AGND", "Amp ground group: not used here"),
     11: ("sig", "?", "Unknown, high-Z pair with 13 (~1.8 V, follows the rail); I2C scan found nothing"),
     12: ("sig", "AUDIO_R", "Audio RIGHT in (line level, film cap on the middle board)"),
     13: ("sig", "?", "Unknown, high-Z pair with 11"),
     14: ("sig", "AUDIO_L", "Audio LEFT in"),
-    15: ("agnd", "AGND", "Amp ground group"),
-    16: ("agnd", "AGND", "Amp ground group"),
+    15: ("agnd", "AGND", "Amp ground group (9, 10, 15, 16, 20): to our ground through JP2"),
+    16: ("agnd", "AGND", "Amp ground group: to our ground through JP2"),
     17: ("sig", "SPK_L", "Left speaker present (muted: weak high = connected, strong low = out)"),
     18: ("sig", "SPK_R", "Right speaker present (muted: strong low = connected, weak high = out)"),
-    19: ("tp", "+14VA", "+14VA rail (old board's op-amps): test pad only"),
-    20: ("agnd", "AGND", "Amp ground group"),
-    21: ("sig", "THERM?", "~8.9k to ground: thermistor? Read with a 10k pull-up"),
+    19: ("nc", "+14VA", "+14VA rail (old board's op-amps): not connected, leave it out of the cable"),
+    20: ("nc", "AGND", "Amp ground group: not used here"),
+    21: ("sig", "THERM?", "~8.9k to ground: thermistor? Read with a 100k pull-up"),
     22: ("sig", "?", "Unknown"),
     23: ("gnd", "GND", "Logic ground"),
     24: ("gnd", "GND", "Logic ground"),
     25: ("pol", "GND", "Logic ground: polarity check LED only (ground is taken from 23, 24)"),
-    26: ("tp", "3V3_AMP", "Amp-board 3.3V rail: test pad only"),
-    27: ("nc", "3V3_AMP", "Amp-board 3.3V rail: not connected"),
-    28: ("nc", "3V3_AMP", "Amp-board 3.3V rail: not connected"),
+    26: ("nc", "3V3_AMP", "Amp-board 3.3V rail: not connected, leave it out of the cable"),
+    27: ("nc", "3V3_AMP", "Amp-board 3.3V rail: not connected, leave it out of the cable"),
+    28: ("nc", "3V3_AMP", "Amp-board 3.3V rail: not connected, leave it out of the cable"),
     29: ("sig", "RAIL_EN", "36V rail enable: drive HIGH = rail on (~110k to amp ground)"),
     30: ("sig", "RAIL_OK", "High when the 36V rail is on"),
     31: ("sig", "PSU?", "Unknown PSU control (~110k to amp ground); driving it high changed nothing"),
     32: ("sig", "PSU?", "2.26 V with the rail on, floats in standby"),
 }
-TP_NETS = {19: "AMP_14VA", 26: "AMP_3V3"}
-# A reversed ribbon maps pin n to pin 33 - n. Taking 5V from pin 7 alone and ground from 23 and 24
-# alone means a reversed ribbon bridges no two amp rails; pins 8 (5V) and 25 (GND) then swap ends
-# and light the red LED instead of the white one.
+# A cable turned end for end maps pin n to pin 33 - n. Taking 5V from pin 7 alone and ground from 23
+# and 24 alone means that it bridges no two amp rails; pins 8 (5V) and 25 (GND) then swap ends and
+# light the red LED instead of the white one. For the same reason the amp's ground group comes in on
+# 15 and 16 only, and the 14 V and 3.3 V rails reach nothing here: a cable crimped one hole or one
+# column off then has the fewest ways to join two rails through this board.
 POL_NETS = {8: "POL_A", 25: "POL_B"}
 
 # ------------------------------------------------------------------ patch panel
@@ -72,10 +79,16 @@ INPUT_GPIO = {1: 1, 2: 2, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 3, 9: 9, 10: 10}
 INPUTS = {f"IN{i}": ("gpio", g) for i, g in INPUT_GPIO.items()}
 INPUTS["IN11"] = ("exp", "P1_4")
 INPUTS["IN12"] = ("exp", "P1_5")
-INPUT_PULLUP_FITTED = {"IN8": "10k fitted: bias for the J1-21 thermistor"}
-# the expander (TCA6416A) has no internal pulls: 100k pull-downs keep IN11/IN12 defined
-# when their jumper is off
-INPUT_PULLDOWN = {"IN11": "100k", "IN12": "100k"}
+# Pull-ups to +3V3 on the line side of the 20k: a 10k pad on every channel, empty except for these two.
+# IN8: 100k, not 10k. J1-21 is ~8.9k to ground, so 10k would hold the ADC pin at 1.6 V, inside the
+# 1.4-2.0 V band that Espressif's datasheet wants ADC pins kept out of while the chip starts.
+# IN12: J1-30 is an open-collector output on the amp side, so it needs a pull-up to ever read high.
+INPUT_PULLUP_FITTED = {"IN8": ("100k", "bias for the J1-21 thermistor"),
+                       "IN12": ("10k", "J1-30 is an open-collector output")}
+INPUT_PULLUP_PAD = "10k"     # value of the empty pads
+# the expander (TCA6416A) has no internal pulls: pull-downs keep IN11/IN12 defined when their jumper
+# is off (IN12's is 1M, so that its 10k pull-up wins)
+INPUT_PULLDOWN = {"IN11": "100k", "IN12": "1M"}
 
 # ------------------------------------------------------------------ I/O expander (TCA6416A, I2C 0x20)
 EXPANDER = {
@@ -95,8 +108,9 @@ AHCT = [
 ]
 
 # ------------------------------------------------------------------ ESP32-S3-DevKitC-1 (plugs into U1)
-# The ESP32 is an Espressif ESP32-S3-DevKitC-1 v1.1 (N8R8; the -1U-N8R8 has a u.FL socket instead of
-# the PCB antenna) on two 1x22 female headers 22.86 mm (0.9 in) apart, so a fried one is swapped in
+# The ESP32 is an Espressif ESP32-S3-DevKitC-1 v1.1 (N16R8, or the older N8R8; the -1U versions have a
+# u.FL socket instead of the PCB antenna; not a "V" version, whose GPIO47/48 run at 1.8 V) on two
+# 1x22 female headers 22.86 mm (0.9 in) apart, so a fried one is swapped in
 # seconds. The DevKit brings its own USB ports (native USB + USB-UART), BOOT/RESET buttons, 3.3 V
 # regulator and RGB LED (GPIO38). U1's pads 1-22 are the DevKit's J1 header, pads 23-44 its J3.
 DEVKIT_J1 = ["3V3", "3V3", "RST", "GPIO4", "GPIO5", "GPIO6", "GPIO7", "GPIO15", "GPIO16", "GPIO17", "GPIO18",
@@ -126,32 +140,39 @@ NC_GPIO = {0: "BOOT button on the DevKit", 19: "the DevKit's USB D-", 20: "the D
 MODULE_GPIOS = {int(n[4:]) for n in DEVKIT.values() if n.startswith("GPIO")}
 STRAPS = {0, 3, 45, 46}
 
-# ------------------------------------------------------------------ front panel J2 (same pinout as J15007)
+# ------------------------------------------------------------------ front panel J2 and J10
+# Wire numbers of the front-panel cable, as printed next to J15007 on the old CPU board (red wire = 10).
+# J10 (2.54 mm) uses the same numbers.
 PANEL = {1: "FP_MUTE", 2: "FP_LED_G", 3: "FP_LED_O", 4: "FP_LED_W", 5: "FP_LED_R",
          6: "GND", 7: "GND", 8: "FP_VOLUP", 9: "FP_VOLDN", 10: "FP10"}
 PANEL_TEXT = {1: "MUTE", 2: "LED_GRN", 3: "LED_ORG", 4: "LED_WHT", 5: "LED_RED", 6: "GND", 7: "GND",
               8: "VOL+", 9: "VOL-", 10: "n.c."}
+# J2 is the same connector as J15007 (Molex PicoBlade 53261), but Molex counts its pads from the other
+# end than the old board's print does. The plug fits only one way up, so wire n lands on pad 11 - n.
+J2_PADS = {pad: PANEL[11 - pad] for pad in PANEL}
+J2_TEXT = {pad: PANEL_TEXT[11 - pad] for pad in PANEL}
 BUTTONS = [("FP_MUTE", "BTN_MUTE", "mute"), ("FP_VOLUP", "BTN_VOLUP", "volume up"),
            ("FP_VOLDN", "BTN_VOLDN", "volume down")]
 
 # logic-analyser header (not fitted): the I2S and I2C lines on 2.54 mm pins
 LOGIC = {1: "I2S_MCLK", 2: "I2S_BCK", 3: "I2S_LRCK", 4: "I2S_DOUT", 5: "I2S_DIN", 6: "I2C_SDA", 7: "I2C_SCL", 8: "GND"}
 
-# ------------------------------------------------------------------ expansion header J (2x4)
-EXPANSION = {1: "+3V3", 2: "+5V", 3: "GND", 4: "GND", 5: "I2C_SDA", 6: "I2C_SCL", 7: "EXP_P16", 8: "EXP_P17"}
+# ------------------------------------------------------------------ expansion header J7 (2x4)
+# +5V and +3V3 sit diagonally, each next to a GND, so a stray jumper can't join the two supplies
+EXPANSION = {1: "GND", 2: "+5V", 3: "+3V3", 4: "GND", 5: "I2C_SDA", 6: "I2C_SCL", 7: "EXP_P16", 8: "EXP_P17"}
 MIC = {1: "+3V3", 2: "GND", 3: "MIC_SCK", 4: "MIC_WS", 5: "MIC_SD", 6: "GND"}
 
 
 def check():
     sig = sorted(p for p, (k, *_) in J1.items() if k == "sig")
     assert sorted(p for p, _ in PATCH) == sig, "every signal line must be on the patch panel once"
-    # reversed ribbon (pin n -> 33 - n): no multi-pin power net of ours may join two amp rails
-    rails = {p: J1[p][0] for p in J1}
-    for kind in ("pwr", "gnd"):
-        mine = [p for p, k in rails.items() if k == kind]
-        landed = {J1[33 - p][1] for p in mine}
-        assert len(landed) == 1 or kind == "gnd" and landed <= {"AGND"}, (kind, landed)
-    assert {rails[33 - p] for p in POL_NETS} == {"pol"}, "the polarity pins must swap with each other"
+    # cable turned end for end (pin n -> 33 - n): no multi-pin power net of ours may join two amp rails
+    kinds = {p: J1[p][0] for p in J1}
+    amp_rails = {"+5V", "+14VA", "3V3_AMP", "GND", "AGND"}
+    for kind in ("pwr", "gnd", "agnd"):
+        landed = {J1[33 - p][1] for p, k in kinds.items() if k == kind} & amp_rails
+        assert len(landed) <= 1, (kind, landed)
+    assert {kinds[33 - p] for p in POL_NETS} == {"pol"}, "the polarity pins must swap with each other"
     funcs = [f for _, f in PATCH] + SPARE_DRIVERS
     assert len(funcs) == len(set(funcs))
     assert sorted(f for f in funcs if f.startswith("IN")) == sorted(INPUTS)

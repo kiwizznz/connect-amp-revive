@@ -99,10 +99,12 @@ def devkit_socket():
             poly(m, [(x0 - g, y - 1.27 - g), (x1 + g, y - 1.27 - g), (x1 + g, y + 1.27 + g), (x0 - g, y + 1.27 + g)], layer, w)
         poly(m, [(x0 - 0.5, y - 1.77), (x1 + 0.5, y - 1.77), (x1 + 0.5, y + 1.77), (x0 - 0.5, y + 1.77)],
              pcbnew.F_CrtYd, 0.05)
-    # the DevKit itself (fab layer), and pin 1 / end marks on the silkscreen
-    e0, e1 = -(62.87 - 21 * P) / 2, 21 * P + (62.87 - 21 * P) / 2
+    # the DevKit itself (fab layer): its board is not centred on its pins (~1.5 mm before pin 1, ~8.5 mm past
+    # pin 22, where the USB ports are), and the module's antenna sticks out ~7.5 mm before pin 1. Pin-1 mark
+    # on the silkscreen.
+    e0, e1 = -1.5, 61.4
     poly(m, [(e0, -ROW - 1.27), (e1, -ROW - 1.27), (e1, 1.27), (e0, 1.27)], pcbnew.F_Fab, 0.1)
-    poly(m, [(e0, -ROW + 1.6), (e0 + 6.5, -ROW + 1.6), (e0 + 6.5, -1.6), (e0, -1.6)], pcbnew.F_Fab, 0.1)
+    poly(m, [(-7.5, -ROW / 2 - 9.0), (e0, -ROW / 2 - 9.0), (e0, -ROW / 2 + 9.0), (-7.5, -ROW / 2 + 9.0)], pcbnew.F_Fab, 0.1)
     poly(m, [(-1.27, 2.0), (-1.27, 2.8), (1.27, 2.8)], pcbnew.F_SilkS, 0.12, closed=False)
     m.Reference().SetPosition(V(MM(26.67), MM(-ROW / 2)))
     m.Reference().SetLayer(pcbnew.F_Fab)

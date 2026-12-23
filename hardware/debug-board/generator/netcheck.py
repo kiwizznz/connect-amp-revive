@@ -103,8 +103,6 @@ for p, (kind, short, desc) in D.J1.items():
     want = {"sig": f"J1_{p}", "pwr": "+5V_AMP", "gnd": "GND", "agnd": "AMP_AGND"}.get(kind)
     if kind == "pol":
         want = D.POL_NETS[p]
-    if kind == "tp":
-        want = D.TP_NETS[p]
     if kind == "nc":
         if not net(J1, p).startswith("unconnected"):
             errors.append(f"J1.{p} should be unconnected")
@@ -119,10 +117,12 @@ for i, f in enumerate(D.SPARE_DRIVERS, start=1):
     expect(roles["SPAREHDR"], i, f)
 expect(roles["JP2"], 1, "AMP_AGND")
 expect(roles["JP2"], 2, "GND")
-# no amp rail can reach anything but a test pad
-for nm in ("AMP_14VA", "AMP_3V3"):
-    if len(knets[nm]) != 2:
-        errors.append(f"{nm} should only reach J1 and its test pad: {sorted(knets[nm])}")
+# the amp's 14 V and 3.3 V rails and three of its five ground pins stay off this board
+off = {p for p, (kind, *_) in D.J1.items() if kind == "nc"}
+if off != {9, 10, 19, 20, 26, 27, 28}:
+    errors.append(f"J1 pins left open are {sorted(off)}")
+if knets["AMP_AGND"] != {(J1, "15"), (J1, "16"), (roles["JP2"], "1")}:
+    errors.append(f"AMP_AGND should join only J1-15, J1-16 and JP2: {sorted(knets['AMP_AGND'])}")
 # power path: JP1 picks the source (1 = amp 5V, 3 = the DevKit's 5V pin), centre -> F1 -> +5V
 JP1, F = roles["JP1"], roles["F_IN"]
 expect(JP1, 1, "+5V_AMP")
@@ -132,23 +132,29 @@ if net(JP1, 2) != net(F, 1):
 if len(knets.get(net(JP1, 2), ())) != 2:
     errors.append(f"JP1 centre net should reach only the fuse: {sorted(knets.get(net(JP1, 2), ()))}")
 expect(F, 2, "+5V")
-# the DevKit's 5V pin: fed from +5V through the Schottky (cathode on ESP_5V), or feeds JP1
+# the DevKit's 5V pin: fed from +5V through the Schottky (cathode on ESP_5V), or feeds JP1. The two
+# 3.3 V regulators and their input capacitors hang on it too, so nothing else on 3.3 V is ever driven
+# by the ESP32 while it has no supply of its own
 DS = roles["D_ESP5V"]
 expect(DS, 1, "ESP_5V")
 expect(DS, 2, "+5V")
-vb = {(r, p) for r, p in knets["ESP_5V"]}
+LDOS = [roles["LDO"], roles["LDO_A"]]
+vb = {(r, p) for r, p in knets["ESP_5V"] if not r.startswith("C")}
 want5 = {(JP1, "3"), (DS, "1")} | {(roles["ESP32"], str(n)) for n, nm in D.DEVKIT.items() if nm == "5V"}
+want5 |= {(u, p) for u in LDOS for p in ("1", "3")}
 if vb != want5:
-    errors.append(f"ESP_5V must reach only JP1, the Schottky and the DevKit's 5V pin: {sorted(vb)}")
+    errors.append(f"ESP_5V must reach only JP1, the Schottky, the DevKit's 5V pin and both LDOs: {sorted(vb)}")
+between("ESP_5V", "GND", "10uF")
+between("ESP_5V", "GND", "1uF")
 amp5 = {r for r, p in knets["+5V_AMP"] if not r.startswith("TP")}
 if not {J1, JP1} <= amp5 or len(amp5) != 3:
     errors.append(f"+5V_AMP should reach J1-7, JP1, its LED resistor and a test pad only: {sorted(knets['+5V_AMP'])}")
 for role, out in (("LDO", "+3V3"), ("LDO_A", "+3V3A")):
-    expect(roles[role], 1, "+5V")
-    expect(roles[role], 3, "+5V")
+    expect(roles[role], 1, "ESP_5V")
+    expect(roles[role], 3, "ESP_5V")
     expect(roles[role], 5, out)
     expect(roles[role], 2, "GND")
-# ribbon polarity check: POL_A -> 1k -> X; white LED X -> POL_B, red LED POL_B -> X
+# cable check: POL_A -> 1k -> X; white LED X -> POL_B, red LED POL_B -> X
 RP, DOK, DREV = roles["R_POL"], roles["LED_POL_OK"], roles["LED_POL_REV"]
 if {net(RP, 1), net(RP, 2)} != {"POL_A", net(DOK, 2)}:
     errors.append("R_POL must join POL_A to the white LED's anode")
@@ -193,7 +199,7 @@ between("DAC_XSMT", "GND", "100k")
 a3 = {r for r, p in knets["+3V3A"]}
 if not a3 <= {DAC, roles["LDO_A"]} | {r for r in comps if r.startswith("C")}:
     errors.append(f"+3V3A must feed only the DAC's AVDD: {sorted(knets['+3V3A'])}")
-# DAC outputs: OUTx -> 470R -> node (2.2nF) -> 1k -> DAC_x (DNP 1k shunt pad)
+# DAC outputs: OUTx -> 470R -> node (2.2nF) -> 1k -> DAC_x (1.5k to GND: -6 dB)
 for num, nm in ((6, "DAC_L"), (7, "DAC_R")):
     rp = roles[f"R_{nm}"]
     node = [n for n in (net(rp, 1), net(rp, 2)) if n != nm]
@@ -202,7 +208,7 @@ for num, nm in ((6, "DAC_L"), (7, "DAC_R")):
         continue
     between(net(DAC, num), node[0], "470R")
     between(node[0], "GND", "2.2nF")
-    between(nm, "GND", "1k")
+    between(nm, "GND", "1.5k")
 # ADC: slave mode, I2S format, clocks shared with the DAC
 ADC = roles["ADC"]
 for num, w in ((3, "+5VA"), (4, "+3V3"), (2, "GND"), (5, "GND"), (10, "GND"), (11, "GND"), (12, "GND"),
@@ -282,7 +288,7 @@ for name, (kind, where) in D.INPUTS.items():
     between(f"{name}_S", "GND", "1nF")
     if name in D.INPUT_PULLDOWN:
         between(f"{name}_S", "GND", D.INPUT_PULLDOWN[name])
-    between(name, "+3V3", "10k")     # pad (fitted only on IN8)
+    between(name, "+3V3", D.INPUT_PULLUP_FITTED.get(name, (D.INPUT_PULLUP_PAD,))[0])
     dio = [r for (r, p), nm in pin2net.items() if nm == f"{name}_S" and p == "3" and comps[r]["value"] == "BAT54S"]
     if len(dio) != 1:
         errors.append(f"{name}: expected one BAT54S clamp, found {dio}")
@@ -297,9 +303,9 @@ for name in D.INPUTS:
 # logic-analyser header
 for pin, n in D.LOGIC.items():
     expect(roles["LOGIC"], pin, n)
-# front panel
+# front panel: J10 pin n = wire n of the panel cable, J2 pad n = wire 11 - n
 for p, n in D.PANEL.items():
-    expect("J2", p, n)
+    expect("J2", 11 - p, n)
     expect(roles["J2ALT"], p, n)
 for fp, btn, _ in D.BUTTONS:
     between(fp, btn, "1k")

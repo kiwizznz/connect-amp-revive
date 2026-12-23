@@ -1,5 +1,6 @@
 """Maker and maker part number for every LCSC number the board uses, so the BOM works at any
-assembler (PCBWay, Eurocircuits, ...), not only JLCPCB. Checked on lcsc.com on 15 Dec 2026.
+assembler (PCBWay, Eurocircuits, ...), not only JLCPCB. Checked on lcsc.com on 15 Dec 2026
+(C22843 on jlcpcb.com on 23 Dec 2026).
 
     LCSC number -> (manufacturer, manufacturer part number, description)
 """
@@ -20,6 +21,7 @@ PARTS = {
     "C22962": ("UNI-ROYAL", "0603WAF2200T5E", "Resistor 220R 1% 0.1W 0603"),
     "C23179": ("UNI-ROYAL", "0603WAF4700T5E", "Resistor 470R 1% 0.1W 0603"),
     "C21190": ("UNI-ROYAL", "0603WAF1001T5E", "Resistor 1k 1% 0.1W 0603"),
+    "C22843": ("UNI-ROYAL", "0603WAF1501T5E", "Resistor 1.5k 1% 0.1W 0603"),
     "C4190": ("UNI-ROYAL", "0603WAF2201T5E", "Resistor 2.2k 1% 0.1W 0603"),
     "C23162": ("UNI-ROYAL", "0603WAF4701T5E", "Resistor 4.7k 1% 0.1W 0603"),
     "C25804": ("UNI-ROYAL", "0603WAF1002T5E", "Resistor 10k 1% 0.1W 0603"),

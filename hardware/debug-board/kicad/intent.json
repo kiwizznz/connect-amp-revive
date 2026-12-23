@@ -137,35 +137,6 @@
    ]
   },
   {
-   "net": "AMP_AGND",
-   "pins": [
-    [
-     "J1",
-     "10"
-    ],
-    [
-     "J1",
-     "15"
-    ],
-    [
-     "J1",
-     "16"
-    ],
-    [
-     "J1",
-     "20"
-    ],
-    [
-     "J1",
-     "9"
-    ],
-    [
-     "JP2",
-     "1"
-    ]
-   ]
-  },
-  {
    "net": "J1_11",
    "pins": [
     [
@@ -234,6 +205,23 @@
    ]
   },
   {
+   "net": "AMP_AGND",
+   "pins": [
+    [
+     "J1",
+     "15"
+    ],
+    [
+     "J1",
+     "16"
+    ],
+    [
+     "JP2",
+     "1"
+    ]
+   ]
+  },
+  {
    "net": "J1_17",
    "pins": [
     [
@@ -264,19 +252,6 @@
     [
      "J4",
      "12"
-    ]
-   ]
-  },
-  {
-   "net": "AMP_14VA",
-   "pins": [
-    [
-     "J1",
-     "19"
-    ],
-    [
-     "TP1",
-     "1"
     ]
    ]
   },
@@ -595,11 +570,11 @@
     ],
     [
      "J2",
-     "6"
+     "4"
     ],
     [
      "J2",
-     "7"
+     "5"
     ],
     [
      "J4",
@@ -619,7 +594,7 @@
     ],
     [
      "J7",
-     "3"
+     "1"
     ],
     [
      "J7",
@@ -849,19 +824,6 @@
     [
      "J1",
      "25"
-    ]
-   ]
-  },
-  {
-   "net": "AMP_3V3",
-   "pins": [
-    [
-     "J1",
-     "26"
-    ],
-    [
-     "TP2",
-     "1"
     ]
    ]
   },
@@ -1325,6 +1287,14 @@
    "net": "ESP_5V",
    "pins": [
     [
+     "C13",
+     "1"
+    ],
+    [
+     "C3",
+     "1"
+    ],
+    [
      "D6",
      "1"
     ],
@@ -1335,6 +1305,22 @@
     [
      "U1",
      "21"
+    ],
+    [
+     "U3",
+     "1"
+    ],
+    [
+     "U3",
+     "3"
+    ],
+    [
+     "U9",
+     "1"
+    ],
+    [
+     "U9",
+     "3"
     ]
    ]
   },
@@ -1359,15 +1345,7 @@
      "1"
     ],
     [
-     "C13",
-     "1"
-    ],
-    [
      "C2",
-     "1"
-    ],
-    [
-     "C3",
      "1"
     ],
     [
@@ -1415,24 +1393,8 @@
      "1"
     ],
     [
-     "U3",
-     "1"
-    ],
-    [
-     "U3",
-     "3"
-    ],
-    [
      "U8",
      "20"
-    ],
-    [
-     "U9",
-     "1"
-    ],
-    [
-     "U9",
-     "3"
     ]
    ]
   },
@@ -1542,7 +1504,7 @@
     ],
     [
      "J7",
-     "1"
+     "3"
     ],
     [
      "J9",
@@ -3182,7 +3144,7 @@
     ],
     [
      "J2",
-     "2"
+     "9"
     ],
     [
      "R59",
@@ -3199,7 +3161,7 @@
     ],
     [
      "J2",
-     "3"
+     "8"
     ],
     [
      "R60",
@@ -3216,7 +3178,7 @@
     ],
     [
      "J2",
-     "4"
+     "7"
     ],
     [
      "R61",
@@ -3233,7 +3195,7 @@
     ],
     [
      "J2",
-     "5"
+     "6"
     ],
     [
      "R62",
@@ -3294,43 +3256,18 @@
    ]
   },
   {
-   "net": "FP_MUTE",
+   "net": "FP10",
    "pins": [
     [
      "J10",
-     "1"
+     "10"
     ],
     [
      "J2",
      "1"
     ],
     [
-     "R101",
-     "2"
-    ],
-    [
-     "R102",
-     "1"
-    ]
-   ]
-  },
-  {
-   "net": "FP_VOLUP",
-   "pins": [
-    [
-     "J10",
-     "8"
-    ],
-    [
-     "J2",
-     "8"
-    ],
-    [
-     "R103",
-     "2"
-    ],
-    [
-     "R104",
+     "TP8",
      "1"
     ]
    ]
@@ -3344,7 +3281,7 @@
     ],
     [
      "J2",
-     "9"
+     "2"
     ],
     [
      "R105",
@@ -3357,18 +3294,43 @@
    ]
   },
   {
-   "net": "FP10",
+   "net": "FP_VOLUP",
    "pins": [
     [
      "J10",
-     "10"
+     "8"
+    ],
+    [
+     "J2",
+     "3"
+    ],
+    [
+     "R103",
+     "2"
+    ],
+    [
+     "R104",
+     "1"
+    ]
+   ]
+  },
+  {
+   "net": "FP_MUTE",
+   "pins": [
+    [
+     "J10",
+     "1"
     ],
     [
      "J2",
      "10"
     ],
     [
-     "TP8",
+     "R101",
+     "2"
+    ],
+    [
+     "R102",
      "1"
     ]
    ]
@@ -3377,11 +3339,31 @@
  "nc": [
   [
    "J1",
+   "10"
+  ],
+  [
+   "J1",
+   "19"
+  ],
+  [
+   "J1",
+   "20"
+  ],
+  [
+   "J1",
+   "26"
+  ],
+  [
+   "J1",
    "27"
   ],
   [
    "J1",
    "28"
+  ],
+  [
+   "J1",
+   "9"
   ],
   [
    "U1",
@@ -3527,22 +3509,6 @@
    },
    "in_bom": true,
    "fp": "LED_SMD:LED_0603_1608Metric"
-  },
-  "TP1": {
-   "lib": "Connector:TestPoint",
-   "value": "AMP +14VA (J1-19)",
-   "dnp": false,
-   "fields": {},
-   "in_bom": false,
-   "fp": "TestPoint:TestPoint_Pad_D1.5mm"
-  },
-  "TP2": {
-   "lib": "Connector:TestPoint",
-   "value": "AMP 3.3V (J1-26)",
-   "dnp": false,
-   "fields": {},
-   "in_bom": false,
-   "fp": "TestPoint:TestPoint_Pad_D1.5mm"
   },
   "H1": {
    "lib": "Mechanical:MountingHole",
@@ -3775,7 +3741,7 @@
    "value": "ESP32-S3-DevKitC-1 (plug-in)",
    "dnp": false,
    "fields": {
-    "MPN": "Espressif ESP32-S3-DevKitC-1-N8R8 (or -1U-N8R8) on 2x 1x22 2.54 mm female headers"
+    "MPN": "Espressif ESP32-S3-DevKitC-1-N16R8 (or N8R8) on 2x 1x22 2.54 mm female headers"
    },
    "in_bom": true,
    "fp": "debugboard:ESP32-S3-DevKitC-1_Socket"
@@ -3913,20 +3879,20 @@
   },
   "C9": {
    "lib": "Device:C",
-   "value": "100nF",
+   "value": "2.2uF",
    "dnp": false,
    "fields": {
-    "LCSC": "C14663"
+    "LCSC": "C23630"
    },
    "in_bom": true,
    "fp": "Capacitor_SMD:C_0603_1608Metric"
   },
   "C10": {
    "lib": "Device:C",
-   "value": "100nF",
+   "value": "2.2uF",
    "dnp": false,
    "fields": {
-    "LCSC": "C14663"
+    "LCSC": "C23630"
    },
    "in_bom": true,
    "fp": "Capacitor_SMD:C_0603_1608Metric"
@@ -4043,10 +4009,10 @@
   },
   "R19": {
    "lib": "Device:R",
-   "value": "1k",
-   "dnp": true,
+   "value": "1.5k",
+   "dnp": false,
    "fields": {
-    "LCSC": "C21190"
+    "LCSC": "C22843"
    },
    "in_bom": true,
    "fp": "Resistor_SMD:R_0603_1608Metric"
@@ -4083,10 +4049,10 @@
   },
   "R22": {
    "lib": "Device:R",
-   "value": "1k",
-   "dnp": true,
+   "value": "1.5k",
+   "dnp": false,
    "fields": {
-    "LCSC": "C21190"
+    "LCSC": "C22843"
    },
    "in_bom": true,
    "fp": "Resistor_SMD:R_0603_1608Metric"
@@ -4153,10 +4119,10 @@
   },
   "C24": {
    "lib": "Device:C",
-   "value": "100nF",
+   "value": "2.2uF",
    "dnp": false,
    "fields": {
-    "LCSC": "C14663"
+    "LCSC": "C23630"
    },
    "in_bom": true,
    "fp": "Capacitor_SMD:C_0603_1608Metric"
@@ -5254,10 +5220,10 @@
   },
   "R89": {
    "lib": "Device:R",
-   "value": "10k",
+   "value": "100k",
    "dnp": false,
    "fields": {
-    "LCSC": "C25804"
+    "LCSC": "C25803"
    },
    "in_bom": true,
    "fp": "Resistor_SMD:R_0603_1608Metric"
@@ -5425,7 +5391,7 @@
   "R98": {
    "lib": "Device:R",
    "value": "10k",
-   "dnp": true,
+   "dnp": false,
    "fields": {
     "LCSC": "C25804"
    },
@@ -5464,10 +5430,10 @@
   },
   "R100": {
    "lib": "Device:R",
-   "value": "100k",
+   "value": "1M",
    "dnp": false,
    "fields": {
-    "LCSC": "C25803"
+    "LCSC": "C22935"
    },
    "in_bom": true,
    "fp": "Resistor_SMD:R_0603_1608Metric"

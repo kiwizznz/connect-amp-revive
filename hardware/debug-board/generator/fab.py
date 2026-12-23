@@ -4,15 +4,16 @@
 
 JLCPCB: -jlc-bom.csv and -jlc-cpl.csv hold every fitted part (Economic PCBA, top side), the
 through-hole connectors included, so nothing is left to solder by hand. U1 (the plug-in DevKit) is
-listed as its two 1x22 female headers, U1A (DevKit pads 1-22) and U1B (pads 23-44). SMD rotations
-carry JLC's usual corrections. Through-hole parts sit at the centre of their pads (KiCad's origin
-is pin 1) and turn like JLC's library parts: a header row runs to the right from pin 1 at 0 deg, so
-the angle is the direction from pin 1 along its row. Check J1's notch and J8's wire entry in JLC's
-placement preview before paying.
+listed as its two 1x22 female headers, U1A (DevKit pads 1-22) and U1B (pads 23-44). Every part sits at
+the centre of its pads, which is where JLC's library parts have their origin (KiCad's is pin 1 for
+through-hole parts, and 0.6 mm off for J2). SMD rotations carry JLC's usual corrections. Through-hole
+parts turn like JLC's library parts: a header row runs to the right from pin 1 at 0 deg, so the angle
+is the direction from pin 1 along its row; J8's library part lies the other way round. Check J1's notch
+and J8's wire entry in JLC's placement preview before paying.
 
 Any other assembler (PCBWay etc.): the same gerber zip, -assembly-bom.csv/.xlsx (PCBWay's template
 columns, maker part numbers, every fitted part) and -centroid.csv (the same parts, KiCad's own
-rotations, same origin as the gerbers; through-hole parts at the centre of their pads).
+rotations, same origin as the gerbers; parts at the centre of their pads).
 
 The two sets don't mix: JLC's BOM goes with JLC's CPL, the assembly BOM with the centroid. DNP pads
 are in neither (they stay empty on purpose; the full BOM lists them). Each pair is checked below to
@@ -20,6 +21,7 @@ hold exactly the same designators.
 """
 import collections
 import csv
+import datetime
 import math
 import os
 import shutil
@@ -29,11 +31,13 @@ import zipfile
 import pcbnew
 from sexp import parse, find, find1
 import bom as BOM
+import design as D
 
 src, netf, out = sys.argv[1:4]
 out = os.path.abspath(out)      # KiCad resolves a relative plot directory against the board's folder
 os.makedirs(out, exist_ok=True)
-NAME = "debugboard-revB"
+NAME = D.FILES
+DAY = datetime.datetime.strptime(D.DATE, "%Y-%m-%d")
 
 LCSC = {}
 for c in find(find1(parse(open(netf).read())[0], "components"), "comp"):
@@ -65,7 +69,7 @@ dw.SetFormat(True)
 dw.CreateDrillandMapFilesSet(gdir, True, False)
 with zipfile.ZipFile(os.path.join(out, f"{NAME}-gerbers.zip"), "w", zipfile.ZIP_DEFLATED) as z:
     for f in sorted(os.listdir(gdir)):
-        zi = zipfile.ZipInfo(f, date_time=(2026, 12, 15, 0, 0, 0))   # stable zip bytes
+        zi = zipfile.ZipInfo(f, date_time=DAY.timetuple()[:6])   # stable zip bytes
         zi.compress_type = zipfile.ZIP_DEFLATED
         z.writestr(zi, open(os.path.join(gdir, f), "rb").read())
 
@@ -104,27 +108,27 @@ def tht(m):
 
 
 def centre(m, nums):
-    """Footprint origin for SMD parts (KiCad puts it at the part's centre); for through-hole parts
-    the centre of the pads (KiCad's origin is pin 1, the assembler's is the middle of the part)."""
-    if not tht(m):
-        p = m.GetPosition()
-        return p.x / 1e6, p.y / 1e6
-    ps = [p.GetPosition() for p in m.Pads() if nums is None or p.GetNumber() in nums]
-    xs, ys = [p.x for p in ps], [p.y for p in ps]
-    return (min(xs) + max(xs)) / 2e6, (min(ys) + max(ys)) / 2e6
+    """The middle of the box around the part's pads: the origin of JLC's library parts. KiCad's own
+    origin is pin 1 on through-hole parts and the middle of the pads on SMD ones, except J2's."""
+    bs = [p.GetBoundingBox() for p in m.Pads() if nums is None or p.GetNumber() in nums]
+    return ((min(q.GetX() for q in bs) + max(q.GetRight() for q in bs)) / 2e6,
+            (min(q.GetY() for q in bs) + max(q.GetBottom() for q in bs)) / 2e6)
 
 
 def row_angle(m, nums):
-    """JLC rotation of a through-hole connector: JLC's header, socket and terminal parts lie with
-    their row running to the right from pin 1 at 0 deg, so the angle (counter-clockwise, y up) is the
-    direction from pin 1 to the next pin in the same row (pin 3 on a 2-row odd/even header)."""
+    """JLC rotation of a through-hole connector: JLC's header and socket parts lie with their row
+    running to the right from pin 1 at 0 deg, so the angle (counter-clockwise, y up) is the direction
+    from pin 1 to the next pin in the same row (pin 3 on a 2-row odd/even header). J8's library part
+    (screw terminal C8465) has its wire openings at the top at 0 deg, KiCad's has them at the bottom:
+    half a turn more. JLC's 15 Dec 2026 preview without it drew the openings facing into the board."""
     pads = {p.GetNumber(): p.GetPosition() for p in m.Pads()}
     nums = nums or sorted((n for n in pads if n.isdigit()), key=int)
     first = nums[0]
     # two rows (odd/even numbering) when some pad is off pin 1's line in both x and y
     rows2 = any(abs(pads[n].x - pads[first].x) > 1000 and abs(pads[n].y - pads[first].y) > 1000 for n in nums)
     a, c = pads[first], pads[str(int(first) + (2 if rows2 else 1))]
-    return math.degrees(math.atan2(-(c.y - a.y), c.x - a.x)) % 360
+    half = 180 if "TerminalBlock_Phoenix_MKDS" in m.GetFPID().GetLibItemName().wx_str() else 0
+    return (math.degrees(math.atan2(-(c.y - a.y), c.x - a.x)) + half) % 360
 
 
 for ref, val, fp, code, m, nums in parts():
@@ -159,7 +163,6 @@ with open(os.path.join(out, f"{NAME}-assembly-bom.csv"), "w", newline="") as f:
     w.writeheader()
     w.writerows(arows)
 try:
-    import datetime
     import openpyxl
     from openpyxl.styles import Font, Alignment
     wb = openpyxl.Workbook()
@@ -176,7 +179,7 @@ try:
         for c in row:
             c.alignment = Alignment(wrap_text=True, vertical="top")
     wb.properties.creator = "connect-amp-revive"
-    wb.properties.created = wb.properties.modified = datetime.datetime(2026, 12, 15)
+    wb.properties.created = wb.properties.modified = DAY
     wb.save(os.path.join(out, f"{NAME}-assembly-bom.xlsx"))
 except ImportError:
     print("openpyxl missing: no .xlsx BOM")

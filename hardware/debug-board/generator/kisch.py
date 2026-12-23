@@ -7,13 +7,12 @@ import math
 import os
 import uuid
 
+from design import DATE, REV
 from sexp import Sym as S, dump, resolved, pins as sympins
 
 PROJECT = "debugboard"
-DATE = "2026-12-15"
-REV = "B"
 COMPANY = "connect-amp-revive: ESP32 debug board for the Sonos ZP120 / Connect:Amp"
-ROOT_TITLE = "ESP32 debug board, rev B"
+ROOT_TITLE = f"ESP32 debug board, rev {REV}"
 
 
 _UN = [0]
