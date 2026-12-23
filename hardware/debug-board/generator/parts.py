@@ -1,6 +1,6 @@
 """Maker and maker part number for every LCSC number the board uses, so the BOM works at any
 assembler (PCBWay, Eurocircuits, ...), not only JLCPCB. Checked on lcsc.com on 15 Dec 2026
-(C22843 on jlcpcb.com on 23 Dec 2026).
+(C22843 and C2906002 on jlcpcb.com on 23 Dec 2026).
 
     LCSC number -> (manufacturer, manufacturer part number, description)
 """
@@ -46,9 +46,9 @@ PARTS = {
     "C484743": ("Texas Instruments", "SN74AHCT244PWR", "Octal buffer, 3-state, TTL inputs, TSSOP-20"),
     # connectors
     "C564042": ("Molex", "53261-1071", "PicoBlade 1.25 mm 10-pin header, right angle, SMD"),
-    # J1: JLC lists the Kinghelm KH-2.0DC3-2X16P-H5.7 (C53058878) as Standard-PCBA only, so the
-    # Economic order uses this one (same 2.0 mm 2x16 box header, same holes)
-    "C56524906": ("YIXINYING", "YXY-JN2.0-32PIN-DIP-H5.7", "2.0 mm 2x16 shrouded (box) header, vertical, THT"),
+    # J1: a plain header, because the cable's plug is too wide for a 2.0 mm box header (footprints.py).
+    # HDGC HDGCPH20-PZ2-16 (C19191024) is the same part from another maker
+    "C2906002": ("HCTL", "PZ200-2-16-Z", "2.0 mm 2x16 pin header, 4 mm pins, vertical, THT"),
     "C50981": ("BOOMELE", "2.54-1*20P", "2.54 mm 1x20 pin header, vertical, THT"),
     "C57369": ("BOOMELE", "2.54-1*10P", "2.54 mm 1x10 pin header, vertical, THT"),
     "C37208": ("BOOMELE", "2.54-1x6P", "2.54 mm 1x6 pin header, vertical, THT"),

@@ -2,10 +2,10 @@
 
     python3 footprints.py ../kicad/debugboard.pretty
 
-BoxHeader_2x16_P2.00mm_Vertical: a keyed 2.0 mm 2x16 IDC box header (DC3 style, body 39.4 x 6.4 mm).
-KiCad 7 only has 2.54 mm IDC headers, so this one starts from the plain 2.0 mm pin header and adds
-the shroud outline, the key notch (on the odd-pin side, as KiCad draws its 2.54 mm IDC headers) and
-a pin 1 arrow. A plain 2.0 mm 2x16 pin header fits the same holes. Pads are 1.25 mm (0.8 mm drill)
+PinHeader_2x16_P2.00mm_CablePlug: J1, KiCad's plain 2.0 mm 2x16 pin header with the outline of the cable's
+plug printed around it (Molex 51110-3251, 32.2 x 4.8 mm, its key on the odd-pin side, as on the amp's own
+header) and a pin 1 arrow. There is no shroud on purpose: 2.0 mm box headers of the common kind are 4.4 mm
+wide inside (Sullins SBH21, Adam Tech 2BHR), so that plug doesn't go in. Pads are 1.25 mm (0.8 mm drill),
 so a 0.25 mm track passes between two pads with 0.2 mm clearance.
 
 ESP32-S3-DevKitC-1_Socket: two 1x22 2.54 mm female headers for a plug-in ESP32-S3-DevKitC-1 v1.1,
@@ -41,32 +41,33 @@ def poly(m, pts, layer, w, closed=True):
         line(m, a, b, layer, w)
 
 
-def box_header_2x16():
+def amp_header_2x16():
+    name = "PinHeader_2x16_P2.00mm_CablePlug"
     m = pcbnew.FootprintLoad("/usr/share/kicad/footprints/Connector_PinHeader_2.00mm.pretty",
                              "PinHeader_2x16_P2.00mm_Vertical")
-    for g in list(m.GraphicalItems()):
-        if g.GetClass() == "FP_SHAPE":
-            m.Remove(g)
+    for g in list(m.GraphicalItems()):         # keep only the header's own outline on the fab layer
+        if g.GetLayer() in (pcbnew.F_SilkS, pcbnew.F_CrtYd):
+            m.Delete(g)
     for p in m.Pads():
         p.SetSize(V(MM(1.25), MM(1.25)))
-    m.SetFPID(pcbnew.LIB_ID("debugboard", "BoxHeader_2x16_P2.00mm_Vertical"))
-    m.SetValue("BoxHeader_2x16_P2.00mm_Vertical")
-    m.SetDescription("Keyed 2.0 mm pitch 2x16 IDC box header (shrouded), vertical, THT. "
-                     "Body 39.4 x 6.4 mm, key notch on the odd-pin side. A plain 2x16 2.0 mm pin header fits too.")
-    m.SetKeywords("IDC box header shrouded 2.0mm 2x16 32 pin keyed")
+    m.SetFPID(pcbnew.LIB_ID("debugboard", name))
+    m.SetValue(name)
+    m.SetDescription("2.0 mm pitch 2x16 pin header, vertical, THT, with the outline of its cable plug "
+                     "(Molex 51110-3251, 32.2 x 4.8 mm, key on the odd-pin side)")
+    m.SetKeywords("pin header 2.0mm 2x16 32 pin Milli-Grid cable")
     # pins: odd at x = 0, even at x = 2, rows 2.0 mm apart from y = 0 to 30
-    x0, x1, y0, y1 = -2.2, 4.2, -4.7, 34.7
-    nt0, nt1, nd = 13.0, 17.0, 0.9       # key notch: 4 mm wide, centred, on the odd-pin side
-    for layer, w, g in ((pcbnew.F_SilkS, 0.12, 0.11), (pcbnew.F_Fab, 0.1, 0.0)):
+    x0, x1, y0, y1 = -1.4, 3.4, -1.1, 31.1     # the plug, centred on the pins
+    kt0, kt1, kd = 13.2, 16.8, 0.8             # its key: centred, on the odd-pin side
+    # printed 0.25 mm outside the plug, so the line shows when the plug is in and centred
+    for layer, w, g in ((pcbnew.F_SilkS, 0.15, 0.25), (pcbnew.F_Fab, 0.1, 0.0)):
         a0, a1, b0, b1 = x0 - g, x1 + g, y0 - g, y1 + g
-        poly(m, [(a0, nt1), (a0, b1), (a1, b1), (a1, b0), (a0, b0), (a0, nt0)], layer, w, closed=False)
-        poly(m, [(a0, nt0), (a0 + nd, nt0), (a0 + nd, nt1), (a0, nt1)], layer, w, closed=False)
-    # pin 1 arrow outside the body
-    poly(m, [(-3.4, -0.5), (-2.7, 0.0), (-3.4, 0.5)], pcbnew.F_SilkS, 0.12)
-    poly(m, [(x0 - 0.5, y0 - 0.5), (x1 + 0.5, y0 - 0.5), (x1 + 0.5, y1 + 0.5), (x0 - 0.5, y1 + 0.5)],
+        poly(m, [(a0, kt0), (a0 - kd, kt0), (a0 - kd, kt1), (a0, kt1), (a0, b1), (a1, b1), (a1, b0), (a0, b0)], layer, w)
+    # pin 1 arrow outside the plug
+    poly(m, [(-3.4, -0.5), (-2.7, 0.0), (-3.4, 0.5)], pcbnew.F_SilkS, 0.15)
+    poly(m, [(x0 - kd - 0.5, y0 - 0.5), (x1 + 0.5, y0 - 0.5), (x1 + 0.5, y1 + 0.5), (x0 - kd - 0.5, y1 + 0.5)],
          pcbnew.F_CrtYd, 0.05)
-    m.Reference().SetPosition(V(MM(1.0), MM(-5.8)))
-    m.Value().SetPosition(V(MM(1.0), MM(35.8)))
+    m.Reference().SetPosition(V(MM(1.0), MM(-4.4)))
+    m.Value().SetPosition(V(MM(1.0), MM(34.4)))
     m.Value().SetLayer(pcbnew.F_Fab)
     return m
 
@@ -116,12 +117,12 @@ def devkit_socket():
 if __name__ == "__main__":
     lib = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "../kicad/debugboard.pretty")
     os.makedirs(lib, exist_ok=True)
-    for m, fname in ((box_header_2x16(), "BoxHeader_2x16_P2.00mm_Vertical"),
+    for m, fname in ((amp_header_2x16(), "PinHeader_2x16_P2.00mm_CablePlug"),
                      (devkit_socket(), "ESP32-S3-DevKitC-1_Socket")):
         pcbnew.FootprintSave(lib, m)
         f = os.path.join(lib, fname + ".kicad_mod")
         n = iter(range(10 ** 6))
-        seed = "connect-amp-revive/debugboard/fp/" + ("" if fname.startswith("BoxHeader") else fname + "/")
+        seed = "connect-amp-revive/debugboard/fp/" + ("" if fname.startswith("PinHeader_2x16") else fname + "/")
         txt = re.sub(r"\(tstamp [0-9a-f-]+\)", lambda _: "(tstamp %s)" % uuid.uuid5(
             uuid.NAMESPACE_URL, seed + str(next(n))), open(f).read())
         open(f, "w").write(txt)        # stable tstamps, so a rebuild doesn't change the file

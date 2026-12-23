@@ -38,7 +38,7 @@ C0805 = "Capacitor_SMD:C_0805_2012Metric"
 LED0603 = "LED_SMD:LED_0603_1608Metric"
 SOT23 = "Package_TO_SOT_SMD:SOT-23"
 TP_FP = "TestPoint:TestPoint_Pad_D1.5mm"
-FP_J1 = "debugboard:BoxHeader_2x16_P2.00mm_Vertical"   # generator/footprints.py
+FP_J1 = "debugboard:PinHeader_2x16_P2.00mm_CablePlug"   # generator/footprints.py
 FP_J2 = "Connector_Molex:Molex_PicoBlade_53261-1071_1x10-1MP_P1.25mm_Horizontal"
 FP_DEVKIT = "debugboard:ESP32-S3-DevKitC-1_Socket"   # generator/footprints.py
 FP_TERM = "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
@@ -96,7 +96,7 @@ def led_chain(s, top, x, y, rval, color, net=None):
 # ------------------------------------------------------------------ custom symbols
 register("debugboard:J1_Amp_2x16", box_symbol(
     "J1_Amp_2x16", "J", [], [(p, D.J1[p][1]) for p in range(1, 33)], width=17.78,
-    desc="2x16 2.0 mm keyed box header; a 32-way cable goes to the middle board's 32-pin header"))
+    desc="2x16 2.0 mm pin header; a 32-way cable goes to the middle board's 32-pin header"))
 register("debugboard:J2_FrontPanel_10", box_symbol(
     "J2_FrontPanel_10", "J", [], [(p, D.J2_TEXT[p]) for p in range(1, 11)], width=12.7, pitch=5.08,
     desc="10-pin 1.25 mm PicoBlade socket for the front-panel cable (pad n takes wire 11 - n of the old J15007)"))
@@ -114,8 +114,8 @@ register("debugboard:PCM1808", box_symbol(
 def sheet_amp():
     s = Sheet("Amp connector and patch panel", "amp_patch.kicad_sch",
               "1. Amp connector J1, patch panel J3, test headers J4/J5")
-    j1 = s.P("debugboard:J1_Amp_2x16", "J", "2x16 2.0 mm box header", FP_J1, 50.8, 106.68, ref="J1",
-             lcsc="C56524906", mpn="YIXINYING YXY-JN2.0-32PIN-DIP-H5.7: 2.0 mm 2x16 keyed IDC box header, THT", role="J1",
+    j1 = s.P("debugboard:J1_Amp_2x16", "J", "2x16 2.0 mm pin header", FP_J1, 50.8, 106.68, ref="J1",
+             lcsc="C2906002", mpn="HCTL PZ200-2-16-Z: 2.0 mm 2x16 pin header, THT", role="J1",
              ref_at=(43.18, 63.5), val_at=(43.18, 149.86))
     for p in range(1, 33):
         kind, short, desc = D.J1[p]
@@ -134,9 +134,9 @@ def sheet_amp():
             s.stub(j1, p, "AMP_AGND")
         s.text((x + 22.86, y - 0.9), desc, 1.27)
     s.text((25.4, 22.86), "J1 pin functions: evidence for each one is in docs/pin-map.md.", 2.0, True)
-    s.text((25.4, 27.94), "J1 is a keyed box header. A 32-way 2.0 mm cable (README) joins it to the middle board's\n"
-                          "32-pin header, same hole number at both ends. Leave out holes 9, 10, 19, 20 and 26-28.\n"
-                          "Turned end for end, it lights the red LED below and shorts nothing (see 'Cable check').", 1.524)
+    s.text((25.4, 27.94), "J1 is a plain 2.0 mm pin header. A 32-way cable (README) joins it to the middle board's 32-pin\n"
+                          "header, same hole number at both ends. Leave out holes 9, 10, 19, 20 and 26-28. The plug sits\n"
+                          "inside the printed box, key towards the board edge ('Cable check' below shows if it is turned).", 1.524)
 
     # patch panel
     XP, YP = 248.92, 106.68

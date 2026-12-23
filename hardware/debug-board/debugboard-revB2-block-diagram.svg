@@ -36,7 +36,7 @@
 <text x='1085' y='135' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='middle' font-weight='bold' fill='#0b5394'>Debug board (this design): on standoffs outside the case, lid off</text>
 <rect x='450' y='180' width='290' height='175' rx='8' fill='#e8f0fe' stroke='#1a1a1a' stroke-width='2'/>
 <text x='595.0' y='204' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' text-anchor='middle' font-weight='bold' fill='#1a1a1a'>J1 + patch panel J3</text>
-<text x='462' y='228' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>J1: keyed 2x16 2.0 mm box header</text>
+<text x='462' y='228' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>J1: 2x16 2.0 mm pin header</text>
 <text x='462' y='245' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>J3: 18 jumpers join each J1 line</text>
 <text x='462' y='262' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>  to its default function</text>
 <text x='462' y='279' font-family='DejaVu Sans, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1a1a1a'>J4: every J1 line on a test pin</text>

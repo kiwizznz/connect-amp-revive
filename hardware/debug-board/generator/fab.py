@@ -8,8 +8,8 @@ listed as its two 1x22 female headers, U1A (DevKit pads 1-22) and U1B (pads 23-4
 the middle of its pads, where JLC's library parts have their origin (KiCad's is pin 1 for through-hole
 parts, and 0.95 mm off for J2). SMD rotations carry JLC's usual corrections. Through-hole parts turn
 like JLC's library parts: a header row runs to the right from pin 1 at 0 deg, so the angle is the
-direction from pin 1 along its row; J8's library part lies the other way round. Check J1's notch and
-J8's wire entry in JLC's placement preview before paying.
+direction from pin 1 along its row; J8's library part lies the other way round. Check J8's
+wire entry in JLC's placement preview before paying.
 
 Any other assembler (PCBWay etc.): the same gerber zip, -assembly-bom.csv/.xlsx (PCBWay's template
 columns, maker part numbers, every fitted part) and -centroid.csv (the same parts, KiCad's own

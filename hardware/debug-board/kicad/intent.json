@@ -3425,14 +3425,14 @@
  "parts": {
   "J1": {
    "lib": "debugboard:J1_Amp_2x16",
-   "value": "2x16 2.0 mm box header",
+   "value": "2x16 2.0 mm pin header",
    "dnp": false,
    "fields": {
-    "LCSC": "C56524906",
-    "MPN": "YIXINYING YXY-JN2.0-32PIN-DIP-H5.7: 2.0 mm 2x16 keyed IDC box header, THT"
+    "LCSC": "C2906002",
+    "MPN": "HCTL PZ200-2-16-Z: 2.0 mm 2x16 pin header, THT"
    },
    "in_bom": true,
-   "fp": "debugboard:BoxHeader_2x16_P2.00mm_Vertical"
+   "fp": "debugboard:PinHeader_2x16_P2.00mm_CablePlug"
   },
   "J3": {
    "lib": "Connector_Generic:Conn_02x18_Odd_Even",

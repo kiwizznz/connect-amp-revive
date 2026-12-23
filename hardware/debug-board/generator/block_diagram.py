@@ -86,7 +86,7 @@ def build():
            color=BLUE)
     # column 1: amp side
     s.blk(450, 180, 290, 175, "J1 + patch panel J3", [
-        "J1: keyed 2x16 2.0 mm box header", "J3: 18 jumpers join each J1 line",
+        "J1: 2x16 2.0 mm pin header", "J3: 18 jumpers join each J1 line",
         "  to its default function", "J4: every J1 line on a test pin",
         "Cable LEDs: white = right way,", "  red = reversed, switch off"], "#e8f0fe")
     s.blk(450, 380, 290, 180, "Amp drivers", [

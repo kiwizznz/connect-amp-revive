@@ -73,7 +73,7 @@ D27,BAT54S,SOT-23,107.900,-112.700,270.0,Top,SMD
 D28,BAT54S,SOT-23,182.900,-112.700,270.0,Top,SMD
 F1,PTC 1.1A hold,Fuse_1206_3216Metric,119.250,-82.500,270.0,Top,SMD
 FB1,600R@100MHz,L_0603_1608Metric,119.250,-97.100,270.0,Top,SMD
-J1,2x16 2.0 mm box header,BoxHeader_2x16_P2.00mm_Vertical,150.000,-145.000,90.0,Top,THT
+J1,2x16 2.0 mm pin header,PinHeader_2x16_P2.00mm_CablePlug,150.000,-145.000,90.0,Top,THT
 J2,PicoBlade 10-pin,Molex_PicoBlade_53261-1071_1x10-1MP_P1.25mm_Horizontal,195.450,-71.500,90.0,Top,SMD
 J3,Patch panel,PinHeader_2x18_P2.54mm_Vertical,149.990,-129.730,90.0,Top,THT
 J4,Test row,PinHeader_1x20_P2.54mm_Vertical,152.530,-137.000,90.0,Top,THT

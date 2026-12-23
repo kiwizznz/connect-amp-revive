@@ -442,11 +442,11 @@ silk("NO GND!", 5.6, 58.0, 0.8)
 for i, txt in enumerate(["MCLK", "BCK", "LRCK", "DOUT", "DIN", "SDA", "SCL", "GND"]):
     xj, yj = pad_at("J11", str(i + 1))
     silk(txt, xj, yj + 1.5, 0.8, rot=90, just="right")      # reads upward, ends under its pin
-x1_, y1_ = pad_at("J1", "1")
-silk("1", x1_ - 1.6, y1_ - 1.0, 0.8)
-x2_, y2_ = pad_at("J1", "32")
-silk("32", x2_ + 1.9, y2_ + 1.0, 0.8)
+for pin_, dx in (("1", -2.5), ("2", -2.5), ("31", 2.8), ("32", 2.8)):      # outside the plug's outline
+    xj, yj = pad_at("J1", pin_)
+    silk(pin_, xj + dx, yj, 0.8)
 silk("AMP CABLE (32-WAY 2.0 MM)", 50.0, 90.6, 0.8)
+silk("KEY", 52.4, 98.6, 0.8, just="left")            # beside the outline's tab: the plug's key goes there
 silk("FRONT", 95.9, 7.7, 0.8); silk("PANEL", 95.9, 9.0, 0.8)
 silk("RED WIRE", 95.4, 32.1, 0.8)                        # J2's pad 1 end: the cable's red wire goes here
 silk("SPARE DRIVERS", pad_at("J5", "1")[0] + 2.5 * PITCH, pad_at("J5", "1")[1] - 3.5, 0.8)

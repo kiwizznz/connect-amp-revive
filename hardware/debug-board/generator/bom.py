@@ -15,7 +15,7 @@ import sys
 
 from parts import PARTS, GENERIC, DEVKIT_SOCKET, DEVKIT_NOTE
 
-THT_FP = ("PinHeader", "BoxHeader", "TerminalBlock", "DevKitC-1_Socket")
+THT_FP = ("PinHeader", "TerminalBlock", "DevKitC-1_Socket")
 
 
 def natural(ref):

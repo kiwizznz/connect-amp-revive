@@ -2131,7 +2131,7 @@
           hide))
       (property
         "ki_description"
-        "2x16 2.0 mm keyed box header; a 32-way cable goes to the middle board's 32-pin header"
+        "2x16 2.0 mm pin header; a 32-way cable goes to the middle board's 32-pin header"
         (at 0 0 0)
         (effects
           (font
@@ -3717,7 +3717,7 @@
       (justify left top))
     (uuid "a7d4deb3-59d9-5e88-b1ec-c461ec670c50"))
   (text
-    "J1 is a keyed box header. A 32-way 2.0 mm cable (README) joins it to the middle board's\n32-pin header, same hole number at both ends. Leave out holes 9, 10, 19, 20 and 26-28.\nTurned end for end, it lights the red LED below and shorts nothing (see 'Cable check')."
+    "J1 is a plain 2.0 mm pin header. A 32-way cable (README) joins it to the middle board's 32-pin\nheader, same hole number at both ends. Leave out holes 9, 10, 19, 20 and 26-28. The plug sits\ninside the printed box, key towards the board edge ('Cable check' below shows if it is turned)."
     (at 25.4 27.94 0)
     (effects
       (font
@@ -5742,7 +5742,7 @@
         (justify left)))
     (property
       "Value"
-      "2x16 2.0 mm box header"
+      "2x16 2.0 mm pin header"
       (at 43.18 149.86 0)
       (effects
         (font
@@ -5750,7 +5750,7 @@
         (justify left)))
     (property
       "Footprint"
-      "debugboard:BoxHeader_2x16_P2.00mm_Vertical"
+      "debugboard:PinHeader_2x16_P2.00mm_CablePlug"
       (at 50.8 106.68 0)
       (effects
         (font
@@ -5768,7 +5768,7 @@
         hide))
     (property
       "LCSC"
-      "C56524906"
+      "C2906002"
       (at 50.8 106.68 0)
       (effects
         (font
@@ -5777,7 +5777,7 @@
         hide))
     (property
       "MPN"
-      "YIXINYING YXY-JN2.0-32PIN-DIP-H5.7: 2.0 mm 2x16 keyed IDC box header, THT"
+      "HCTL PZ200-2-16-Z: 2.0 mm 2x16 pin header, THT"
       (at 50.8 106.68 0)
       (effects
         (font

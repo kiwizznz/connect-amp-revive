@@ -39,7 +39,7 @@
         hide))
     (property
       "ki_description"
-      "2x16 2.0 mm keyed box header; a 32-way cable goes to the middle board's 32-pin header"
+      "2x16 2.0 mm pin header; a 32-way cable goes to the middle board's 32-pin header"
       (at 0 0 0)
       (effects
         (font
